@@ -1,6 +1,7 @@
 import { detectCasualIntent } from '~/utils/styles'
 import type { StyleSuggestion } from '~/utils/styleSuggestions'
 import { useTTS } from '~/composables/useTTS'
+import { online } from '~/composables/useOnline'
 
 /** /api/agent 的响应，契约见 docs/api.md 第 1 节 */
 export interface AgentReply {
@@ -271,6 +272,7 @@ export function useAgent() {
       }
 
       case 'generate_image': {
+        if (!online.value) return '生成失败：当前离线，联网后才能生成作品'
         // 换风格重绘会传 lastSketchBase64，复用生成当前作品的那张草图；
         // 普通入口没传时才现场导出（导出的图已经裁白边 + 二值化，适合模型识别）。
         const providedSketch = typeof args.sketchBase64 === 'string'

@@ -8,15 +8,13 @@
         ref="canvasEl"
         width="800"
         height="600"
-        class="block w-full cursor-crosshair touch-none rounded-xl border border-line bg-[#fffdf8]"
-        @mousedown="onMouseDown"
-        @mousemove="onMouseMove"
-        @mouseup="onPointerUp"
-        @mouseleave="onPointerUp"
-        @touchstart.prevent="onTouchStart"
-        @touchmove.prevent="onTouchMove"
-        @touchend.prevent="onPointerUp"
-        @touchcancel.prevent="onPointerUp"
+        class="block w-full cursor-crosshair touch-none select-none rounded-xl border border-line bg-[#fffdf8]"
+        @pointerdown="onPointerDown"
+        @pointermove="onPointerMove"
+        @pointerup="onPointerUp"
+        @pointercancel="onPointerCancel"
+        @contextmenu.prevent
+        @dragstart.prevent
       />
 
       <!-- 悬停准星：手在哪光标在哪，捏合时收成实心小点。
@@ -129,12 +127,15 @@ import { DEFAULT_TONE, INSIGHT_TONES } from '~/utils/insight'
 import type { Insight, InsightToneKey } from '~/utils/insight'
 import type { StyleSuggestion } from '~/utils/styleSuggestions'
 import { useTTS } from '~/composables/useTTS'
-import { buildStoryCardDataUrl } from '~/utils/storyCard'
+import { useCanvasInput } from '~/composables/useCanvasInput'
+import { online } from '~/composables/useOnline'
+import { buildShareCardDataUrl, buildStoryCardDataUrl } from '~/utils/storyCard'
+import type { ShareCardFormat } from '~/utils/storyCard'
 import { saveStoryCardToArchive } from '~/utils/archive'
 import { buildStoryCaption, condenseInsight } from '~/utils/storyCaption'
 
 const brush = useBrushStore()
-const gesture = useGestureStore()
+const inputAdapter = useCanvasInput()
 const agent = useAgentStore()
 const ui = useUIStore()
 
@@ -157,11 +158,16 @@ const canRedo = computed(() => historyIndex.value >= 0 && historyIndex.value < h
 
 const canvasEl = ref<HTMLCanvasElement | null>(null)
 
+/** 触控/鼠标 Pointer Events 的落笔状态；与手势状态互斥使用 */
+const pointerDrawing = ref(false)
+let pointerActive = false
+let activePointerId: number | null = null
+
 /** 悬停准星的 DOM 元素与显示状态 */
 const cursorEl = ref<HTMLDivElement | null>(null)
 const cursorVisible = ref(false)
-/** 捏合时准星收成实心小点，其余时间是大空心圈 */
-const cursorDrawing = computed(() => gesture.state === 'drawing')
+/** 捏合/按下时准星收成实心小点，其余时间是大空心圈 */
+const cursorDrawing = computed(() => inputAdapter.state.value === 'drawing' || pointerDrawing.value)
 
 /** 视觉插值系数：0.35 在 60FPS 下 3 帧到 72%、6 帧到 92%，跟手又不抖 */
 const CURSOR_LERP = 0.7
@@ -183,7 +189,7 @@ function stepCursor() {
   const el = cursorEl.value
   if (!el) return
 
-  const target = gesture.hoverPoint
+  const target = inputAdapter.hoverPoint.value
 
   // 手不在画面里：隐藏。下次出现时先对齐再显示，避免从旧位置滑过来
   if (!target) {
@@ -373,6 +379,9 @@ function restoreSnapshot(entry: HistoryEntry) {
     ctx?.drawImage(image, 0, 0)
 
     drawing = false
+    pointerActive = false
+    activePointerId = null
+    pointerDrawing.value = false
     strokeDirty = false
     lastPoint = null
     lastGesturePoint = null
@@ -714,6 +723,10 @@ async function triggerSuggestionGenerate() {
     showSuggestionNotice('AI 正在忙，稍等一下再生成')
     return
   }
+  if (!online.value) {
+    showSuggestionNotice('当前离线，联网后才能生成作品')
+    return
+  }
 
   // 和 👍 共用一个“先到先得”的锁：如果 thumbs-up 已经在准备，这里直接退出，
   // 避免两个入口同时走 analyze + generate。
@@ -810,6 +823,10 @@ const degradeText = computed(() => {
  */
 async function analyzeSketch() {
   if (analyzing.value) return
+  if (!online.value) {
+    insightError.value = '当前离线，联网后才能让 AI 猜画'
+    return
+  }
 
   const imageBase64 = exportSketch()
   if (!imageBase64) {
@@ -910,6 +927,20 @@ async function buildStoryCard(): Promise<{ dataUrl: string, styleTitle: string, 
   // 没有 AI 解读时，按画面留白/冷暖/风格现编一句；不再固定成同一句。
   const caption = insightStoryText.value || buildStoryCaption(canvas, styleTitle)
   const dataUrl = await buildStoryCardDataUrl(sketch, generated, caption, styleTitle)
+
+  return { dataUrl, styleTitle, caption }
+}
+
+/** 生成竖版/方形分享卡，供 ResultSheet 的分享入口使用 */
+async function buildShareCard(format: ShareCardFormat): Promise<{ dataUrl: string, styleTitle: string, caption: string } | null> {
+  const generated = agent.generatedImage
+  const canvas = canvasEl.value
+  if (!generated || !canvas) return null
+
+  const sketch = canvas.toDataURL('image/png')
+  const styleTitle = currentStyleTitle.value
+  const caption = insightStoryText.value || buildStoryCaption(canvas, styleTitle)
+  const dataUrl = await buildShareCardDataUrl(sketch, generated, caption, styleTitle, format)
 
   return { dataUrl, styleTitle, caption }
 }
@@ -1094,14 +1125,14 @@ async function toDataUrl(url: string) {
  * CameraPreview 存的是按视频画面归一化的 0–1 坐标，这里乘画布自身宽高重新映射，
  * 所以画布和视频宽高比不一样也不会错位。
  */
-watch(() => gesture.lastPoint, (point) => {
+watch(inputAdapter.lastPoint, (point) => {
   const canvas = canvasEl.value
-  if (!ctx || !canvas) return
+  if (!ctx || !canvas || pointerActive) return
 
   // 手离开画面、或还没进入绘制状态：断开笔画，下次重新起笔。
   // 状态不是 drawing 时也断开：CameraPreview 会把 lastPoint 置空，但抬笔那一帧两者可能
   // 先后到达，这里兜一层，免得画出一条横贯画布的长线。
-  if (!point || gesture.state !== 'drawing') {
+  if (!point || inputAdapter.state.value !== 'drawing') {
     if (lastGesturePoint) {
       // 手势抬笔：这里没有 pointerup，必须在离开 drawing 状态时补一张快照
       finishStrokeSnapshot()
@@ -1120,7 +1151,8 @@ watch(() => gesture.lastPoint, (point) => {
 })
 
 // 手势没有 pointerup，状态从 drawing 退出时补一次快照；strokeDirty 保证不会重复保存
-watch(() => gesture.state, (state, previous) => {
+watch(inputAdapter.state, (state, previous) => {
+  if (pointerActive) return
   if (previous === 'drawing' && state !== 'drawing') {
     finishStrokeSnapshot()
     lastGesturePoint = null
@@ -1133,7 +1165,7 @@ watch(() => gesture.state, (state, previous) => {
  * 只是把当时那个数字当快照传进去，之后计数器再怎么变都不会再触发。
  * AI 的 clear 动作走的也是这条通路。
  */
-watch(() => gesture.clearRequested, () => {
+watch(inputAdapter.clearRequested, () => {
   clear()
 })
 
@@ -1201,33 +1233,64 @@ function continueStroke(clientX: number, clientY: number) {
   lastPoint = point
 }
 
-function onMouseDown(event: MouseEvent) {
+/** 触控/鼠标统一走 Pointer Events：鼠标左键、触控和手写笔同一套逻辑 */
+function onPointerDown(event: PointerEvent) {
+  if (pointerActive) return
+  if (event.pointerType === 'mouse' && event.button !== 0) return
+  // 手势正在落笔时，不让手指误触抢走当前笔画；手势没在画时仍允许指针兜底
+  if (inputAdapter.handEnabled.value && inputAdapter.state.value === 'drawing') return
+
+  event.preventDefault()
+  pointerActive = true
+  activePointerId = event.pointerId
+  pointerDrawing.value = true
+
+  try {
+    canvasEl.value?.setPointerCapture(event.pointerId)
+  }
+  catch {
+    // 某些浏览器不提供 pointer capture，仍可正常绘制
+  }
+
   startStroke(event.clientX, event.clientY)
 }
 
-function onMouseMove(event: MouseEvent) {
+function onPointerMove(event: PointerEvent) {
+  if (!pointerActive || event.pointerId !== activePointerId) return
+  event.preventDefault()
   continueStroke(event.clientX, event.clientY)
 }
 
-function onTouchStart(event: TouchEvent) {
-  const touch = event.touches[0]
-  if (!touch) return
+function endPointerStroke() {
+  if (!pointerActive) return
 
-  startStroke(touch.clientX, touch.clientY)
-}
+  const id = activePointerId
+  pointerActive = false
+  activePointerId = null
+  pointerDrawing.value = false
+  if (id !== null) {
+    try {
+      canvasEl.value?.releasePointerCapture(id)
+    }
+    catch {
+      // 捕获可能已自动释放
+    }
+  }
 
-function onTouchMove(event: TouchEvent) {
-  const touch = event.touches[0]
-  if (!touch) return
-
-  continueStroke(touch.clientX, touch.clientY)
-}
-
-/** 松手/移出画布都要结束当前笔画，否则鼠标在画布外松开后会一直画 */
-function onPointerUp() {
   finishStrokeSnapshot()
   drawing = false
   lastPoint = null
+}
+
+/** 松手结束当前笔画；pointer capture 保证鼠标在画布外松开也能收到 up */
+function onPointerUp(event: PointerEvent) {
+  if (activePointerId !== null && event.pointerId !== activePointerId) return
+  endPointerStroke()
+}
+
+function onPointerCancel(event: PointerEvent) {
+  if (activePointerId !== null && event.pointerId !== activePointerId) return
+  endPointerStroke()
 }
 
 /** 清空画布，供父组件通过模板 ref 调用 */
@@ -1238,6 +1301,9 @@ function clear() {
   ctx.clearRect(0, 0, canvas.width, canvas.height)
 
   drawing = false
+  pointerActive = false
+  activePointerId = null
+  pointerDrawing.value = false
   strokeDirty = false
   lastPoint = null
   lastGesturePoint = null
@@ -1250,7 +1316,7 @@ function clear() {
   saveSnapshot(true)
 }
 
-defineExpose({ clear, undo, redo, canUndo, canRedo, exportSketch, buildStoryCard, archiveStoryCard, pasteGenerated, importImage })
+defineExpose({ clear, undo, redo, canUndo, canRedo, exportSketch, buildStoryCard, buildShareCard, archiveStoryCard, pasteGenerated, importImage })
 </script>
 
 <style scoped>

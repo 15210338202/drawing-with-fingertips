@@ -1,7 +1,9 @@
 <script setup lang="ts">
 import { useAppStore } from '~/stores/app'
+import { useInputStore } from '~/stores/input'
 
 const appStore = useAppStore()
+const inputStore = useInputStore()
 
 /**
  * 等 hydration 完成后再读 localStorage。
@@ -11,6 +13,7 @@ const appStore = useAppStore()
 onMounted(() => {
   appStore.initSensoryMode()
   appStore.initAutoStartCamera()
+  inputStore.initMode()
 })
 </script>
 
@@ -19,6 +22,7 @@ onMounted(() => {
     class="min-h-screen bg-paper text-ink"
     :class="{ 'sensory-friendly': appStore.isSensoryFriendly }"
   >
+    <OfflineBanner />
     <NuxtPage />
     <GestureNotice />
     <ToastHost />

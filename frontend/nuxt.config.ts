@@ -12,6 +12,15 @@ export default defineNuxtConfig({
         { name: 'viewport', content: 'width=device-width, initial-scale=1, viewport-fit=cover' },
         { name: 'description', content: '用手势把心里的画面画出来，一个安静、低刺激的创作空间。' },
         { name: 'theme-color', content: '#f6f1e7' },
+        { name: 'mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-capable', content: 'yes' },
+        { name: 'apple-mobile-web-app-status-bar-style', content: 'default' },
+        { name: 'apple-mobile-web-app-title', content: '指尖绘迹' },
+      ],
+      link: [
+        { rel: 'manifest', href: '/manifest.webmanifest' },
+        { rel: 'icon', type: 'image/png', sizes: '192x192', href: '/icons/icon-192.png' },
+        { rel: 'apple-touch-icon', sizes: '180x180', href: '/icons/apple-touch-icon.png' },
       ],
       // 这个脚本必须在 Nuxt / Pinia / Vue Router 之前执行。
       // Pinia 4 和 Vue Router 5 的运行时都会直接调用 Object.hasOwn，

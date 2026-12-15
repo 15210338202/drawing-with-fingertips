@@ -2,8 +2,10 @@
   <aside class="rounded-card border border-line bg-surface p-3 shadow-soft">
     <div class="flex items-center justify-between px-1">
       <h2 class="text-xs font-semibold tracking-[0.18em] text-muted">工具</h2>
-      <span class="text-[11px] text-muted/80">手势优先</span>
+      <span class="text-[11px] text-muted/80">输入自适应</span>
     </div>
+
+    <InputModeSwitch class="mt-3" />
 
     <div class="mt-3 space-y-2">
       <div

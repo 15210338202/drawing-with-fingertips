@@ -185,48 +185,58 @@ function drawFrame(
   ctx.restore()
 }
 
-function drawPaperTexture(ctx: CanvasRenderingContext2D) {
+function drawPaperTexture(
+  ctx: CanvasRenderingContext2D,
+  width = CARD_WIDTH,
+  height = CARD_HEIGHT,
+) {
   // 不用随机数：同样的画每次导出纹理一致，也避免大量 fill 拖慢导出。
   ctx.save()
   ctx.globalAlpha = 0.028
   ctx.strokeStyle = '#8d765c'
   ctx.lineWidth = 1
 
-  for (let i = 0; i < 22; i++) {
+  for (let i = 0; i < 64; i++) {
     const y = 18 + i * 31
+    if (y > height - 16) break
     ctx.beginPath()
     ctx.moveTo(30, y)
-    ctx.bezierCurveTo(280, y - 4, 620, y + 5, 970, y - 1)
+    ctx.bezierCurveTo(width * 0.28, y - 4, width * 0.62, y + 5, width - 30, y - 1)
     ctx.stroke()
   }
 
-  for (let i = 0; i < 16; i++) {
+  for (let i = 0; i < 40; i++) {
     const x = 40 + i * 58
+    if (x > width - 20) break
     ctx.beginPath()
     ctx.moveTo(x, 16)
-    ctx.lineTo(x + 2, 684)
+    ctx.lineTo(x + 2, height - 16)
     ctx.stroke()
   }
 
   ctx.restore()
 }
 
-function drawBackground(ctx: CanvasRenderingContext2D) {
-  const gradient = ctx.createLinearGradient(0, 0, CARD_WIDTH, CARD_HEIGHT)
+function drawBackground(
+  ctx: CanvasRenderingContext2D,
+  width = CARD_WIDTH,
+  height = CARD_HEIGHT,
+) {
+  const gradient = ctx.createLinearGradient(0, 0, width, height)
   gradient.addColorStop(0, '#FBF8F2')
   gradient.addColorStop(0.52, '#F7F2E8')
   gradient.addColorStop(1, '#F3EDE2')
   ctx.fillStyle = gradient
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
+  ctx.fillRect(0, 0, width, height)
 
   // 右上角一层很淡的暖光，让纸面不显得死板
-  const glow = ctx.createRadialGradient(840, 80, 20, 840, 80, 360)
+  const glow = ctx.createRadialGradient(width - 160, 80, 20, width - 160, 80, 360)
   glow.addColorStop(0, 'rgba(255, 236, 198, 0.46)')
   glow.addColorStop(1, 'rgba(255, 236, 198, 0)')
   ctx.fillStyle = glow
-  ctx.fillRect(0, 0, CARD_WIDTH, CARD_HEIGHT)
+  ctx.fillRect(0, 0, width, height)
 
-  drawPaperTexture(ctx)
+  drawPaperTexture(ctx, width, height)
 }
 
 function drawHeader(ctx: CanvasRenderingContext2D, styleTitle: string, createdAt: Date) {
@@ -320,6 +330,116 @@ export async function buildStoryCardDataUrl(
   ctx.font = `17px ${FONT_FAMILY}`
   wrapText(ctx, `“${text}”`, 50, 504, 330, 27, 6)
 
+  return canvas.toDataURL('image/png')
+}
+
+export type ShareCardFormat = 'portrait' | 'square'
+
+interface ShareCardSize {
+  width: number
+  height: number
+}
+
+const SHARE_CARD_SIZES: Record<ShareCardFormat, ShareCardSize> = {
+  portrait: { width: 1080, height: 1440 }, // 3:4 竖版
+  square: { width: 1080, height: 1080 }, // 1:1 方形
+}
+
+function drawShareHeader(ctx: CanvasRenderingContext2D, styleTitle: string, width: number) {
+  ctx.fillStyle = '#3F3A34'
+  ctx.font = `700 38px ${FONT_FAMILY}`
+  ctx.textBaseline = 'alphabetic'
+  ctx.fillText('指尖绘迹 · 分享卡', 60, 76)
+
+  const style = styleTitle.trim().slice(0, 22) || '自由创作'
+  const date = new Date().toLocaleDateString('zh-CN', {
+    year: 'numeric',
+    month: '2-digit',
+    day: '2-digit',
+  })
+  ctx.fillStyle = '#90877C'
+  ctx.font = `20px ${FONT_FAMILY}`
+  ctx.fillText(`${date}  ·  ${style}`, 62, 114)
+
+  ctx.strokeStyle = 'rgba(150, 132, 110, 0.26)'
+  ctx.lineWidth = 1
+  ctx.beginPath()
+  ctx.moveTo(60, 138)
+  ctx.lineTo(width - 60, 138)
+  ctx.stroke()
+}
+
+function drawShareFooter(ctx: CanvasRenderingContext2D, width: number, height: number) {
+  ctx.fillStyle = '#8C8378'
+  ctx.font = `20px ${FONT_FAMILY}`
+  ctx.textAlign = 'left'
+  ctx.fillText('AI 艺术演绎', 60, height - 34)
+
+  ctx.fillStyle = '#D96C5F'
+  ctx.font = `700 27px ${FONT_FAMILY}`
+  ctx.textAlign = 'right'
+  ctx.fillText('✦ 指尖绘迹', width - 60, height - 34)
+  ctx.textAlign = 'left'
+}
+
+/**
+ * 生成社交分享卡（1080×1440 竖版 / 1080×1080 方形）。
+ * 与档案故事卡分开版式：分享卡以生成图为主视觉，草图缩成小印章，文案截短更易读。
+ */
+export async function buildShareCardDataUrl(
+  sketchBase64: string,
+  generatedBase64: string,
+  aiText: string,
+  styleTitle: string,
+  format: ShareCardFormat = 'portrait',
+): Promise<string> {
+  if (!sketchBase64) throw new Error('缺少草图')
+  if (!generatedBase64) throw new Error('缺少生成图')
+
+  const { width, height } = SHARE_CARD_SIZES[format]
+  const [sketch, generated] = await Promise.all([
+    loadImage(sketchBase64),
+    loadImage(generatedBase64),
+  ])
+
+  const canvas = document.createElement('canvas')
+  canvas.width = width
+  canvas.height = height
+  const ctx = canvas.getContext('2d')
+  if (!ctx) throw new Error('当前浏览器不支持 Canvas')
+
+  drawBackground(ctx, width, height)
+  drawShareHeader(ctx, styleTitle, width)
+
+  const portrait = format === 'portrait'
+  const imageTop = 170
+  const imageHeight = portrait ? 760 : 560
+  drawFrame(ctx, 60, imageTop, width - 120, imageHeight, 28, generated, 'cover')
+
+  const sketchSize = portrait ? 240 : 220
+  const sketchTop = portrait ? 980 : 790
+  drawFrame(ctx, 60, sketchTop, sketchSize, sketchSize, 16, sketch, 'contain')
+  ctx.fillStyle = '#6F675D'
+  ctx.font = `600 18px ${FONT_FAMILY}`
+  ctx.fillText('原始涂鸦', 62, sketchTop + sketchSize + 34)
+
+  const text = (aiText.trim() || '这幅画里，藏着你此刻的小小心情。')
+    .replace(/^[“”"]+|[“”"]+$/g, '')
+  const textX = portrait ? 350 : 330
+  const textTop = portrait ? 996 : 806
+  ctx.fillStyle = '#4A443D'
+  ctx.font = `${portrait ? 26 : 24}px ${FONT_FAMILY}`
+  wrapText(
+    ctx,
+    `“${text}”`,
+    textX,
+    textTop,
+    width - textX - 60,
+    portrait ? 42 : 38,
+    portrait ? 6 : 5,
+  )
+
+  drawShareFooter(ctx, width, height)
   return canvas.toDataURL('image/png')
 }
 
