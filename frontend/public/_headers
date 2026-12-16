@@ -1,0 +1,8 @@
+# 发往 Cloudflare Pages 的静态响应头；构建时原样复制到 dist/。
+# 模型/WASM 体积大、版本固定，允许浏览器与边缘缓存，避免每次加载都重新拉取。
+/vendor/*
+  Cache-Control: public, max-age=31536000, immutable
+/wasm/*
+  Cache-Control: public, max-age=31536000, immutable
+/models/*
+  Cache-Control: public, max-age=31536000, immutable
