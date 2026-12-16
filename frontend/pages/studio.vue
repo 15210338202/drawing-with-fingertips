@@ -153,7 +153,6 @@ import DrawingCanvas from '~/components/DrawingCanvas.vue'
 import SettingsDrawer from '~/components/SettingsDrawer.vue'
 import ResultSheet from '~/components/ResultSheet.vue'
 import ShareSheet from '~/components/ShareSheet.vue'
-import { useMediaQuery } from '@vueuse/core'
 import { useUIStore } from '~/stores/ui'
 import { useInputStore } from '~/stores/input'
 import { downloadStoryCardDataUrl } from '~/utils/storyCard'
@@ -173,7 +172,21 @@ interface CanvasHandle {
 const ui = useUIStore()
 const agent = useAgentStore()
 const inputStore = useInputStore()
-const isDesktop = useMediaQuery('(min-width: 1280px)')
+// 首屏 SSR 与客户端都先按移动布局渲染，挂载后再读取断点，
+// 避免桌面浏览器在 hydration 阶段出现左右栏节点不一致。
+const isDesktop = ref(false)
+let desktopQuery: MediaQueryList | null = null
+function updateDesktop(event?: MediaQueryListEvent) {
+  isDesktop.value = event?.matches ?? desktopQuery?.matches ?? false
+}
+onMounted(() => {
+  desktopQuery = window.matchMedia('(min-width: 1280px)')
+  updateDesktop()
+  desktopQuery.addEventListener('change', updateDesktop)
+})
+onBeforeUnmount(() => {
+  desktopQuery?.removeEventListener('change', updateDesktop)
+})
 const toolSheetOpen = ref(false)
 const assistantOpen = ref(false)
 const canvasRef = ref<CanvasHandle | null>(null)
