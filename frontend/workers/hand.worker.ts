@@ -30,9 +30,10 @@ const CDN_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_land
  * 再把 vision_bundle.js 拷到 public/vendor/，代码不用改。
  */
 const LOCAL_WASM_PATH = '/wasm'
-const CDN_WASM_PATH = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.0/wasm'
+// 线上实测 jsdelivr 在当前网络不可达；unpkg 的 bundle/wasm 可用且速度正常。
+const CDN_WASM_PATH = 'https://unpkg.com/@mediapipe/tasks-vision@1.1.0/wasm'
 const LOCAL_BUNDLE_PATH = '/vendor/vision_bundle.js'
-const CDN_BUNDLE_URL = 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.1.0/vision_bundle.js'
+const CDN_BUNDLE_URL = 'https://unpkg.com/@mediapipe/tasks-vision@1.1.0/vision_bundle.js'
 
 /**
  * 模型侧置信度。
@@ -124,12 +125,12 @@ function errorText(err: unknown) {
  * 往往超过 15-25 秒；旧的短超时会把“慢但能用”的网络误判为加载失败。
  * 首次加载放宽到分钟级，之后由 Service Worker 缓存；离线/二次进入不再重复下载。
  */
-const BUNDLE_TIMEOUT_MS = 60_000
-const WASM_TIMEOUT_MS = 180_000
-const CDN_WASM_TIMEOUT_MS = 120_000
-const LOCAL_MODEL_TIMEOUT_MS = 45_000
+const LOCAL_BUNDLE_TIMEOUT_MS = 12_000
+const CDN_BUNDLE_TIMEOUT_MS = 60_000
+const LOCAL_WASM_TIMEOUT_MS = 15_000
+const CDN_WASM_TIMEOUT_MS = 180_000
+const LOCAL_MODEL_TIMEOUT_MS = 12_000
 const CDN_MODEL_TIMEOUT_MS = 120_000
-const INIT_TIMEOUT_MS = 300_000
 
 function errorName(err: unknown) {
   return (err as Error | undefined)?.name ?? ''
@@ -171,9 +172,9 @@ async function fetchWithTimeout(url: string, timeoutMs: number, label: string): 
  * 这里不再用 HEAD 探测，直接取本地资源并用超时包住；本地失败才走 CDN。
  * 传统脚本先用 fetch 拿文本再 importScripts(blob)，这样连脚本本身也能被超时打断。
  */
-async function loadVision(bundleUrl: string): Promise<VisionApi> {
-  const res = await fetchWithTimeout(bundleUrl, BUNDLE_TIMEOUT_MS, 'MediaPipe 脚本')
-  const code = await withTimeout(res.text(), BUNDLE_TIMEOUT_MS, 'MediaPipe 脚本读取超时')
+async function loadVision(bundleUrl: string, timeoutMs: number): Promise<VisionApi> {
+  const res = await fetchWithTimeout(bundleUrl, timeoutMs, 'MediaPipe 脚本')
+  const code = await withTimeout(res.text(), timeoutMs, 'MediaPipe 脚本读取超时')
   const objectUrl = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }))
   try {
     workerScope.importScripts(objectUrl)
@@ -188,32 +189,12 @@ async function loadVision(bundleUrl: string): Promise<VisionApi> {
 
 async function loadVisionWithFallback(): Promise<VisionApi> {
   try {
-    return await loadVision(LOCAL_BUNDLE_PATH)
+    return await loadVision(LOCAL_BUNDLE_PATH, LOCAL_BUNDLE_TIMEOUT_MS)
   } catch (localErr) {
     try {
-      return await loadVision(CDN_BUNDLE_URL)
+      return await loadVision(CDN_BUNDLE_URL, CDN_BUNDLE_TIMEOUT_MS)
     } catch (cdnErr) {
       throw new Error(`MediaPipe 脚本加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
-    }
-  }
-}
-
-async function createFileset(vision: VisionApi) {
-  try {
-    return await withTimeout(
-      vision.FilesetResolver.forVisionTasks(LOCAL_WASM_PATH),
-      WASM_TIMEOUT_MS,
-      '本地 WASM 加载超时',
-    )
-  } catch (localErr) {
-    try {
-      return await withTimeout(
-        vision.FilesetResolver.forVisionTasks(CDN_WASM_PATH),
-        CDN_WASM_TIMEOUT_MS,
-        'CDN WASM 加载超时',
-      )
-    } catch (cdnErr) {
-      throw new Error(`MediaPipe WASM 加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
     }
   }
 }
@@ -295,23 +276,42 @@ function toDetectedHands(result: {
 async function init() {
   try {
     const vision = await loadVisionWithFallback()
-    const fileset = await createFileset(vision)
     const modelBuffer = await fetchModelBuffer()
 
-    const create = (delegate: 'GPU' | 'CPU') => vision.HandLandmarker.createFromOptions(
-      fileset,
-      optionsWith(delegate, modelBuffer.slice()),
-    )
+    // forVisionTasks 只生成路径描述，真正 importScripts/fetch WASM 发生在 createFromOptions。
+    // 因此回退必须包住“创建 landmarker”这一步，而不能只包住 forVisionTasks。
+    const candidates = [
+      { label: '本地', path: LOCAL_WASM_PATH, timeout: LOCAL_WASM_TIMEOUT_MS },
+      { label: 'CDN', path: CDN_WASM_PATH, timeout: CDN_WASM_TIMEOUT_MS },
+    ]
+    const errors: string[] = []
 
-    try {
-      landmarker = await withTimeout(create('GPU'), INIT_TIMEOUT_MS, 'GPU 手部模型初始化超时')
-    } catch {
-      // Worker 里通常没有 WebGL，直接降级到 CPU
-      landmarker = await withTimeout(create('CPU'), INIT_TIMEOUT_MS, 'CPU 手部模型初始化超时')
+    for (const candidate of candidates) {
+      try {
+        const fileset = await vision.FilesetResolver.forVisionTasks(candidate.path)
+        for (const delegate of ['GPU', 'CPU'] as const) {
+          try {
+            landmarker = await withTimeout(
+              vision.HandLandmarker.createFromOptions(
+                fileset,
+                optionsWith(delegate, modelBuffer.slice()),
+              ),
+              candidate.timeout,
+              `${candidate.label} ${delegate} 手部模型初始化超时`,
+            )
+            ready = true
+            post({ type: 'ready' })
+            return
+          } catch (err) {
+            errors.push(`${candidate.label} ${delegate}：${errorText(err)}`)
+          }
+        }
+      } catch (err) {
+        errors.push(`${candidate.label} WASM：${errorText(err)}`)
+      }
     }
 
-    ready = true
-    post({ type: 'ready' })
+    throw new Error(errors.join('；'))
   } catch (err) {
     post({ type: 'error', message: `手部模型加载失败：${errorText(err)}` })
   }
