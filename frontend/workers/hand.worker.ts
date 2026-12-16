@@ -117,45 +117,107 @@ function errorText(err: unknown) {
   return (err as Error | undefined)?.message ?? String(err)
 }
 
-/** 本地放了一份就用本地，否则用 CDN */
-async function resolveBundleUrl() {
-  try {
-    const res = await fetch(LOCAL_BUNDLE_PATH, { method: 'HEAD' })
-    if (res.ok) return LOCAL_BUNDLE_PATH
-  } catch {
-    // 探测失败就当本地没有，继续走 CDN
-  }
-  return CDN_BUNDLE_URL
+const BUNDLE_TIMEOUT_MS = 12_000
+const WASM_TIMEOUT_MS = 15_000
+const MODEL_TIMEOUT_MS = 25_000
+
+function errorName(err: unknown) {
+  return (err as Error | undefined)?.name ?? ''
 }
 
-/** 本地有 WASM 就用本地，否则用 CDN */
-async function resolveWasmPath() {
+function withTimeout<T>(promise: Promise<T>, timeoutMs: number, message: string): Promise<T> {
+  return new Promise<T>((resolve, reject) => {
+    const timer = setTimeout(() => reject(new Error(message)), timeoutMs)
+    promise.then(
+      (value) => {
+        clearTimeout(timer)
+        resolve(value)
+      },
+      (err) => {
+        clearTimeout(timer)
+        reject(err)
+      },
+    )
+  })
+}
+
+async function fetchWithTimeout(url: string, timeoutMs: number, label: string): Promise<Response> {
+  const controller = new AbortController()
+  const timer = setTimeout(() => controller.abort(), timeoutMs)
   try {
-    const res = await fetch(`${LOCAL_WASM_PATH}/vision_wasm_internal.js`, { method: 'HEAD' })
-    if (res.ok) return LOCAL_WASM_PATH
-  } catch {
-    // 探测失败就当本地没有，继续走 CDN
+    const res = await fetch(url, { signal: controller.signal })
+    if (!res.ok) throw new Error(`${label} 加载失败（HTTP ${res.status}）`)
+    return res
+  } catch (err) {
+    if (errorName(err) === 'AbortError') throw new Error(`${label} 加载超时`)
+    throw err
+  } finally {
+    clearTimeout(timer)
   }
-  return CDN_WASM_PATH
 }
 
 /**
- * 用 importScripts 加载 MediaPipe 的传统脚本版。
- * 它是个 IIFE，执行完会在全局挂出 Vision（Vision.FilesetResolver / Vision.HandLandmarker）。
+ * 线上 HEAD 探测曾出现一直不返回的情况，导致 init 永远停在“模型加载中”。
+ * 这里不再用 HEAD 探测，直接取本地资源并用超时包住；本地失败才走 CDN。
+ * 传统脚本先用 fetch 拿文本再 importScripts(blob)，这样连脚本本身也能被超时打断。
  */
-function loadVision(bundleUrl: string): VisionApi {
-  workerScope.importScripts(bundleUrl)
+async function loadVision(bundleUrl: string): Promise<VisionApi> {
+  const res = await fetchWithTimeout(bundleUrl, BUNDLE_TIMEOUT_MS, 'MediaPipe 脚本')
+  const code = await withTimeout(res.text(), BUNDLE_TIMEOUT_MS, 'MediaPipe 脚本读取超时')
+  const objectUrl = URL.createObjectURL(new Blob([code], { type: 'application/javascript' }))
+  try {
+    workerScope.importScripts(objectUrl)
+  } finally {
+    URL.revokeObjectURL(objectUrl)
+  }
 
   const vision = workerScope.Vision
   if (!vision) throw new Error('vision_bundle.js 已加载，但全局没有 Vision')
-
   return vision
 }
 
+async function loadVisionWithFallback(): Promise<VisionApi> {
+  try {
+    return await loadVision(LOCAL_BUNDLE_PATH)
+  } catch (localErr) {
+    try {
+      return await loadVision(CDN_BUNDLE_URL)
+    } catch (cdnErr) {
+      throw new Error(`MediaPipe 脚本加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
+    }
+  }
+}
+
+async function createFileset(vision: VisionApi) {
+  try {
+    return await withTimeout(
+      vision.FilesetResolver.forVisionTasks(LOCAL_WASM_PATH),
+      WASM_TIMEOUT_MS,
+      '本地 WASM 加载超时',
+    )
+  } catch (localErr) {
+    try {
+      return await withTimeout(
+        vision.FilesetResolver.forVisionTasks(CDN_WASM_PATH),
+        WASM_TIMEOUT_MS,
+        'CDN WASM 加载超时',
+      )
+    } catch (cdnErr) {
+      throw new Error(`MediaPipe WASM 加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
+    }
+  }
+}
+
+async function fetchModelBuffer(): Promise<Uint8Array> {
+  const res = await fetchWithTimeout(MODEL_PATH, MODEL_TIMEOUT_MS, '手部模型')
+  const buffer = await withTimeout(res.arrayBuffer(), MODEL_TIMEOUT_MS, '手部模型读取超时')
+  return new Uint8Array(buffer)
+}
+
 /** 除 delegate 之外两套配置完全一样，抽出来避免抄两遍 */
-function optionsWith(delegate: 'GPU' | 'CPU') {
+function optionsWith(delegate: 'GPU' | 'CPU', modelAssetBuffer: Uint8Array) {
   return {
-    baseOptions: { modelAssetPath: MODEL_PATH, delegate },
+    baseOptions: { modelAssetBuffer, delegate },
     runningMode: 'VIDEO' as const,
     // 关键：从 1 改成 2。双手模式下推理耗时会上涨，
     // 但主线程的 latest-wins 单槽会自然把有效帧率稳定在 Worker 的吞吐上。
@@ -209,15 +271,20 @@ function toDetectedHands(result: {
 /** Worker 一启动就加载模型，好了主动通知主线程 */
 async function init() {
   try {
-    const vision = loadVision(await resolveBundleUrl())
+    const vision = await loadVisionWithFallback()
+    const fileset = await createFileset(vision)
+    const modelBuffer = await fetchModelBuffer()
 
-    const fileset = await vision.FilesetResolver.forVisionTasks(await resolveWasmPath())
+    const create = (delegate: 'GPU' | 'CPU') => vision.HandLandmarker.createFromOptions(
+      fileset,
+      optionsWith(delegate, modelBuffer.slice()),
+    )
 
     try {
-      landmarker = await vision.HandLandmarker.createFromOptions(fileset, optionsWith('GPU'))
+      landmarker = await withTimeout(create('GPU'), MODEL_TIMEOUT_MS, 'GPU 手部模型初始化超时')
     } catch {
       // Worker 里通常没有 WebGL，直接降级到 CPU
-      landmarker = await vision.HandLandmarker.createFromOptions(fileset, optionsWith('CPU'))
+      landmarker = await withTimeout(create('CPU'), MODEL_TIMEOUT_MS, 'CPU 手部模型初始化超时')
     }
 
     ready = true

@@ -85,7 +85,7 @@
           ? 'border-sage bg-sage-soft text-sage-strong'
           : 'border-line bg-surface text-muted hover:bg-surface-2'"
         :aria-pressed="handsFreeEnabled"
-        :disabled="!handsFreeSupported || !online"
+        :disabled="!handsFreeAvailable || !online"
         :title="handsFreeEnabled ? '关闭免提模式' : '开启免提：说「小绘，帮我撤销一下」'"
         @click="toggleHandsFree"
       >
@@ -217,6 +217,12 @@ const {
   onCommand: (command) => {
     void autoSendVoice(command)
   },
+})
+
+// 免提按钮的 disabled 状态也依赖浏览器能力，首屏先统一为禁用，挂载后再放开。
+const handsFreeAvailable = ref(false)
+onMounted(() => {
+  handsFreeAvailable.value = handsFreeSupported.value
 })
 
 watch(online, (isOnline) => {
