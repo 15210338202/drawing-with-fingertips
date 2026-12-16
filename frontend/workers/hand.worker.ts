@@ -129,7 +129,7 @@ const WASM_TIMEOUT_MS = 180_000
 const CDN_WASM_TIMEOUT_MS = 120_000
 const LOCAL_MODEL_TIMEOUT_MS = 45_000
 const CDN_MODEL_TIMEOUT_MS = 120_000
-const INIT_TIMEOUT_MS = 120_000
+const INIT_TIMEOUT_MS = 300_000
 
 function errorName(err: unknown) {
   return (err as Error | undefined)?.name ?? ''

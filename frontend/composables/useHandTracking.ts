@@ -350,7 +350,7 @@ export function useHandTracking() {
         error.value = '手部模型加载超时，请检查网络后重试'
         close()
         reject(new Error(error.value))
-      }, 900_000)
+      }, 1_200_000)
 
       instance.onmessage = (event: MessageEvent<WorkerResponse>) => {
         const message = event.data
