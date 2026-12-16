@@ -345,11 +345,12 @@ export function useHandTracking() {
       // 详见 workers/hand.worker.ts 顶部的说明。
       const instance = new Worker(new URL('../workers/hand.worker.ts', import.meta.url))
       // 极端网络情况下 Worker 的脚本/模型请求可能一直不返回；不能让按钮永远停在“加载中”。
+      // 首次加载是 WASM + 模型共约 20MB，慢网可能需要几分钟；这里只做最后兜底，不能抢在 Worker 之前报错。
       const readyTimer = setTimeout(() => {
         error.value = '手部模型加载超时，请检查网络后重试'
         close()
         reject(new Error(error.value))
-      }, 60_000)
+      }, 900_000)
 
       instance.onmessage = (event: MessageEvent<WorkerResponse>) => {
         const message = event.data

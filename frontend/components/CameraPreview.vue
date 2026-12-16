@@ -96,7 +96,7 @@
         关闭摄像头
       </button>
 
-      <span v-if="isActive && !ready && !statusError" class="text-sm text-muted">手部模型加载中…</span>
+      <span v-if="isActive && !ready && !statusError" class="text-sm text-muted">手部模型加载中…（首次约 20MB，请稍候）</span>
       <span v-else-if="isActive && ready" class="text-sm text-sage">
         {{ hands.length === 0 ? '未检测到手' : hands.length > 1 ? `已识别到 ${hands.length} 只手（自动锁定主手）` : '已识别到手' }}
       </span>

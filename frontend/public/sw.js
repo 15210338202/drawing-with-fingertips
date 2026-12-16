@@ -38,6 +38,7 @@ self.addEventListener('message', (event) => {
 function isStaticAsset(url) {
   return url.pathname.startsWith('/_nuxt/')
     || url.pathname.startsWith('/icons/')
+    || url.pathname.startsWith('/vendor/')
     || url.pathname.startsWith('/wasm/')
     || url.pathname.startsWith('/models/')
 }

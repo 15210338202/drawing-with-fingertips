@@ -21,6 +21,8 @@ import type { HandLandmarker } from '@mediapipe/tasks-vision'
 
 /** 模型文件放在 public/models/ 下 */
 const MODEL_PATH = '/models/hand_landmarker.task'
+/** 官方 CDN 模型：同源 Pages 在部分网络下速度很慢，同源等待过久时切换到 CDN。 */
+const CDN_MODEL_URL = 'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task'
 
 /**
  * 两份运行时资源的地址，都是「本地优先、CDN 兜底」。
@@ -117,9 +119,17 @@ function errorText(err: unknown) {
   return (err as Error | undefined)?.message ?? String(err)
 }
 
-const BUNDLE_TIMEOUT_MS = 12_000
-const WASM_TIMEOUT_MS = 15_000
-const MODEL_TIMEOUT_MS = 25_000
+/**
+ * 线上首屏实测：Cloudflare Pages 在国内部分网络下带宽很慢，13MB WASM + 8MB 模型
+ * 往往超过 15-25 秒；旧的短超时会把“慢但能用”的网络误判为加载失败。
+ * 首次加载放宽到分钟级，之后由 Service Worker 缓存；离线/二次进入不再重复下载。
+ */
+const BUNDLE_TIMEOUT_MS = 60_000
+const WASM_TIMEOUT_MS = 180_000
+const CDN_WASM_TIMEOUT_MS = 120_000
+const LOCAL_MODEL_TIMEOUT_MS = 45_000
+const CDN_MODEL_TIMEOUT_MS = 120_000
+const INIT_TIMEOUT_MS = 120_000
 
 function errorName(err: unknown) {
   return (err as Error | undefined)?.name ?? ''
@@ -199,7 +209,7 @@ async function createFileset(vision: VisionApi) {
     try {
       return await withTimeout(
         vision.FilesetResolver.forVisionTasks(CDN_WASM_PATH),
-        WASM_TIMEOUT_MS,
+        CDN_WASM_TIMEOUT_MS,
         'CDN WASM 加载超时',
       )
     } catch (cdnErr) {
@@ -208,10 +218,23 @@ async function createFileset(vision: VisionApi) {
   }
 }
 
-async function fetchModelBuffer(): Promise<Uint8Array> {
-  const res = await fetchWithTimeout(MODEL_PATH, MODEL_TIMEOUT_MS, '手部模型')
-  const buffer = await withTimeout(res.arrayBuffer(), MODEL_TIMEOUT_MS, '手部模型读取超时')
+async function fetchModelBufferFrom(url: string, timeoutMs: number, label: string): Promise<Uint8Array> {
+  const res = await fetchWithTimeout(url, timeoutMs, label)
+  const buffer = await withTimeout(res.arrayBuffer(), timeoutMs, `${label}读取超时`)
   return new Uint8Array(buffer)
+}
+
+async function fetchModelBuffer(): Promise<Uint8Array> {
+  // 本地/离线预览应优先用同源模型；线上同源很慢时 45 秒后自动切到官方 CDN。
+  try {
+    return await fetchModelBufferFrom(MODEL_PATH, LOCAL_MODEL_TIMEOUT_MS, '手部模型')
+  } catch (localErr) {
+    try {
+      return await fetchModelBufferFrom(CDN_MODEL_URL, CDN_MODEL_TIMEOUT_MS, '手部模型（CDN）')
+    } catch (cdnErr) {
+      throw new Error(`手部模型加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
+    }
+  }
 }
 
 /** 除 delegate 之外两套配置完全一样，抽出来避免抄两遍 */
@@ -281,10 +304,10 @@ async function init() {
     )
 
     try {
-      landmarker = await withTimeout(create('GPU'), MODEL_TIMEOUT_MS, 'GPU 手部模型初始化超时')
+      landmarker = await withTimeout(create('GPU'), INIT_TIMEOUT_MS, 'GPU 手部模型初始化超时')
     } catch {
       // Worker 里通常没有 WebGL，直接降级到 CPU
-      landmarker = await withTimeout(create('CPU'), MODEL_TIMEOUT_MS, 'CPU 手部模型初始化超时')
+      landmarker = await withTimeout(create('CPU'), INIT_TIMEOUT_MS, 'CPU 手部模型初始化超时')
     }
 
     ready = true
