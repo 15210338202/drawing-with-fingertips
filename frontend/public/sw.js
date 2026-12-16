@@ -1,5 +1,5 @@
 /* 指尖绘迹 PWA Service Worker：离线壳 + 静态资源缓存；AI 请求始终走网络。 */
-const VERSION = 'fingertip-pwa-v1'
+const VERSION = 'fingertip-pwa-v2'
 const SHELL_CACHE = `${VERSION}-shell`
 const ASSET_CACHE = `${VERSION}-assets`
 

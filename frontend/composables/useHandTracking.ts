@@ -344,11 +344,18 @@ export function useHandTracking() {
       // 两条路全断（报 "document is not defined"）。所以 Worker 必须是传统模式，里面也不能有 import。
       // 详见 workers/hand.worker.ts 顶部的说明。
       const instance = new Worker(new URL('../workers/hand.worker.ts', import.meta.url))
+      // 极端网络情况下 Worker 的脚本/模型请求可能一直不返回；不能让按钮永远停在“加载中”。
+      const readyTimer = setTimeout(() => {
+        error.value = '手部模型加载超时，请检查网络后重试'
+        close()
+        reject(new Error(error.value))
+      }, 60_000)
 
       instance.onmessage = (event: MessageEvent<WorkerResponse>) => {
         const message = event.data
 
         if (message.type === 'ready') {
+          clearTimeout(readyTimer)
           resolve()
           return
         }
@@ -395,6 +402,7 @@ export function useHandTracking() {
         }
 
         // error 既可能出现在初始化阶段，也可能出现在后续推理中
+        clearTimeout(readyTimer)
         error.value = message.message
         busy.value = false
         // 出错就不续发待发帧，否则会一路报错刷屏
@@ -403,6 +411,7 @@ export function useHandTracking() {
       }
 
       instance.onerror = (event) => {
+        clearTimeout(readyTimer)
         const text = `识别 Worker 出错：${event.message || '未知错误'}`
         error.value = text
         busy.value = false

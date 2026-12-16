@@ -1,6 +1,6 @@
 <template>
   <button
-    v-if="canInstall"
+    v-if="mounted && canInstall"
     type="button"
     class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-line bg-surface px-3 text-sm font-medium text-ink transition-colors hover:bg-surface-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
     title="安装到本机，离线也能打开画室"
@@ -21,6 +21,10 @@ import { useUIStore } from '~/stores/ui'
 
 const ui = useUIStore()
 const { canInstall, promptInstall } = useInstallPrompt()
+const mounted = ref(false)
+onMounted(() => {
+  mounted.value = true
+})
 
 async function install() {
   const outcome = await promptInstall()
