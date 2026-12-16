@@ -78,6 +78,35 @@
             </button>
           </section>
 
+          <section class="space-y-3">
+            <div>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">匿名统计</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">
+                只在本机记录使用计数（例如落笔、生成、存档的次数），不记录画面、文件名、提示词，也不会上传。
+              </p>
+            </div>
+            <button
+              class="flex w-full items-center justify-between gap-4 rounded-2xl border border-line bg-surface-2/60 px-4 py-3 text-left transition-colors hover:bg-surface-2"
+              role="switch"
+              :aria-checked="app.anonymousStats"
+              @click="app.toggleAnonymousStats()"
+            >
+              <span>
+                <span class="block text-sm font-medium text-ink">允许匿名使用计数</span>
+                <span class="mt-0.5 block text-xs leading-5 text-muted">默认开启；关闭后不再写入新的事件。</span>
+              </span>
+              <span
+                class="relative h-6 w-11 shrink-0 rounded-full transition-colors"
+                :class="app.anonymousStats ? 'bg-sage' : 'bg-line'"
+              >
+                <span
+                  class="absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-all"
+                  :class="app.anonymousStats ? 'left-6' : 'left-1'"
+                />
+              </span>
+            </button>
+          </section>
+
           <section class="space-y-5">
             <div>
               <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">手势标定</h3>
@@ -202,6 +231,23 @@
             <p class="text-[11px] leading-5 text-muted">
               只会清空故事卡；感官友好设置和手势标定会保留。
             </p>
+
+            <div class="border-t border-line/70 pt-4">
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">使用记录</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">
+                本机当前保存了 {{ analyticsCount === null ? '…' : analyticsCount }} 条匿名事件。
+              </p>
+              <button
+                class="settings-chip settings-chip-danger mt-3 w-full"
+                :disabled="clearingAnalytics"
+                @click="clearAnalytics"
+              >
+                {{ clearingAnalytics ? '正在清除…' : '清除使用记录' }}
+              </button>
+              <p v-if="analyticsError" class="mt-2 text-xs leading-5 text-danger" role="alert">
+                {{ analyticsError }}
+              </p>
+            </div>
           </section>
         </div>
       </aside>
@@ -215,6 +261,7 @@ import { useUIStore } from '~/stores/ui'
 import { useAppStore } from '~/stores/app'
 import { useGestureStore } from '~/stores/gesture'
 import { clearStoryCards } from '~/utils/archive'
+import { clearAnalyticsEvents, countAnalyticsEvents } from '~/utils/analytics'
 
 const ui = useUIStore()
 const app = useAppStore()
@@ -223,6 +270,9 @@ const gesture = useGestureStore()
 const closeButton = ref<HTMLButtonElement | null>(null)
 const clearingData = ref(false)
 const dataError = ref('')
+const clearingAnalytics = ref(false)
+const analyticsError = ref('')
+const analyticsCount = ref<number | null>(null)
 
 function toggleSensory() {
   app.setSensoryMode(!app.isSensoryFriendly)
@@ -266,6 +316,41 @@ async function resetLocalData() {
   }
 }
 
+async function refreshAnalyticsCount() {
+  try {
+    analyticsCount.value = await countAnalyticsEvents()
+  }
+  catch (err) {
+    console.warn('[settings] 读取匿名事件数量失败：', err)
+    analyticsCount.value = null
+  }
+}
+
+async function clearAnalytics() {
+  if (clearingAnalytics.value) return
+
+  const confirmed = window.confirm(
+    '确定要清除这台设备上的匿名使用记录吗？\n\n'
+    + '清除后无法恢复；不会影响画作档案、感官友好设置和手势标定。',
+  )
+  if (!confirmed) return
+
+  clearingAnalytics.value = true
+  analyticsError.value = ''
+  try {
+    await clearAnalyticsEvents()
+    analyticsCount.value = 0
+    ui.showToast('匿名使用记录已清除')
+  }
+  catch (err) {
+    console.error('[settings] 清除匿名使用记录失败：', err)
+    analyticsError.value = `清除没有成功：${(err as Error)?.message ?? '请再试一次'}`
+  }
+  finally {
+    clearingAnalytics.value = false
+  }
+}
+
 function onKeydown(event: KeyboardEvent) {
   if (event.key === 'Escape') ui.closeSettings()
 }
@@ -273,6 +358,9 @@ function onKeydown(event: KeyboardEvent) {
 watch(() => ui.isSettingsOpen, async (open) => {
   if (open) {
     document.addEventListener('keydown', onKeydown)
+    analyticsError.value = ''
+    analyticsCount.value = null
+    void refreshAnalyticsCount()
     await nextTick()
     closeButton.value?.focus()
   }

@@ -133,6 +133,7 @@ import { buildShareCardDataUrl, buildStoryCardDataUrl } from '~/utils/storyCard'
 import type { ShareCardFormat } from '~/utils/storyCard'
 import { saveStoryCardToArchive } from '~/utils/archive'
 import { buildStoryCaption, condenseInsight } from '~/utils/storyCaption'
+import { claimFirstSave, claimFirstStroke, trackEvent } from '~/utils/analytics'
 
 const brush = useBrushStore()
 const inputAdapter = useCanvasInput()
@@ -860,6 +861,7 @@ async function analyzeSketch() {
       return
     }
 
+    void trackEvent('ai_prompt', { degraded: Boolean(res.data.degrade) })
     insight.value = res.data
 
     // AI 推荐进 store：之后 👍 / 空闲气泡不指定风格时，默认用最高分那条
@@ -963,6 +965,7 @@ async function archiveStoryCard(): Promise<boolean> {
     if (!card) return false
 
     await saveStoryCardToArchive(card)
+    void trackEvent('save_card', { first: claimFirstSave() })
     ui.showToast('已存入「档案」，想拿原图时去那里点下载')
     ui.flashArchive()
     return true
@@ -1193,6 +1196,9 @@ function strokeSegment(from: { x: number; y: number }, to: { x: number; y: numbe
   // lastStrokeTime 同时刷新，空闲邀请从“这一段笔迹”重新计时
   strokeDirty = true
   agent.markStroke()
+  if (claimFirstStroke()) {
+    void trackEvent('first_stroke', { mode: inputAdapter.mode.value })
+  }
 
   ctx.strokeStyle = brush.color
   ctx.lineWidth = brush.size
@@ -1215,6 +1221,9 @@ function startStroke(clientX: number, clientY: number) {
 
   // 单击留下的这个点也算画布有内容，并刷新空闲计时
   agent.markStroke()
+  if (claimFirstStroke()) {
+    void trackEvent('first_stroke', { mode: inputAdapter.mode.value })
+  }
 
   ctx.fillStyle = brush.color
   ctx.beginPath()

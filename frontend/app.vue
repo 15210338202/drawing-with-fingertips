@@ -13,6 +13,7 @@ const inputStore = useInputStore()
 onMounted(() => {
   appStore.initSensoryMode()
   appStore.initAutoStartCamera()
+  appStore.initAnonymousStats()
   inputStore.initMode()
 })
 </script>

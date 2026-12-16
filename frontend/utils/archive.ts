@@ -16,44 +16,7 @@ export interface ArchivedStoryCard {
   caption: string
 }
 
-const DB_NAME = 'fingerprint-studio'
-const DB_VERSION = 1
-const STORE_NAME = 'story-cards'
-
-function openDatabase(): Promise<IDBDatabase> {
-  if (typeof indexedDB === 'undefined') {
-    return Promise.reject(new Error('当前浏览器不支持本地档案（IndexedDB）'))
-  }
-
-  return new Promise((resolve, reject) => {
-    const request = indexedDB.open(DB_NAME, DB_VERSION)
-
-    request.onupgradeneeded = () => {
-      const db = request.result
-      if (!db.objectStoreNames.contains(STORE_NAME)) {
-        const store = db.createObjectStore(STORE_NAME, { keyPath: 'id' })
-        store.createIndex('createdAt', 'createdAt')
-      }
-    }
-
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error ?? new Error('打开本地档案失败'))
-  })
-}
-
-function requestResult<T>(request: IDBRequest<T>): Promise<T> {
-  return new Promise((resolve, reject) => {
-    request.onsuccess = () => resolve(request.result)
-    request.onerror = () => reject(request.error ?? new Error('本地档案读写失败'))
-  })
-}
-
-function createId() {
-  if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') {
-    return crypto.randomUUID()
-  }
-  return `${Date.now()}-${Math.random().toString(16).slice(2)}`
-}
+import { createLocalId, openLocalDatabase, requestResult, STORY_STORE_NAME as STORE_NAME } from '~/utils/localDb'
 
 /** 存入一张故事卡；返回带 id/时间的记录，方便页面立即显示 */
 export async function saveStoryCardToArchive(input: {
@@ -64,14 +27,14 @@ export async function saveStoryCardToArchive(input: {
   if (!input.dataUrl) throw new Error('故事卡内容为空')
 
   const card: ArchivedStoryCard = {
-    id: createId(),
+    id: createLocalId(),
     dataUrl: input.dataUrl,
     createdAt: Date.now(),
     styleTitle: input.styleTitle.trim().slice(0, 40) || '自由创作',
     caption: input.caption.trim().slice(0, 200),
   }
 
-  const db = await openDatabase()
+  const db = await openLocalDatabase()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite')
@@ -98,7 +61,7 @@ export async function saveStoryCardToArchive(input: {
 
 /** 按时间倒序列出全部故事卡 */
 export async function listStoryCards(): Promise<ArchivedStoryCard[]> {
-  const db = await openDatabase()
+  const db = await openLocalDatabase()
   try {
     const tx = db.transaction(STORE_NAME, 'readonly')
     const cards = await requestResult(tx.objectStore(STORE_NAME).getAll() as IDBRequest<ArchivedStoryCard[]>)
@@ -110,7 +73,7 @@ export async function listStoryCards(): Promise<ArchivedStoryCard[]> {
 }
 
 export async function deleteStoryCard(id: string): Promise<void> {
-  const db = await openDatabase()
+  const db = await openLocalDatabase()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite')
@@ -131,7 +94,7 @@ export async function deleteStoryCard(id: string): Promise<void> {
  * 清空记录更可靠，也不会让当前页面拿到失效连接。
  */
 export async function clearStoryCards(): Promise<void> {
-  const db = await openDatabase()
+  const db = await openLocalDatabase()
   try {
     await new Promise<void>((resolve, reject) => {
       const tx = db.transaction(STORE_NAME, 'readwrite')
