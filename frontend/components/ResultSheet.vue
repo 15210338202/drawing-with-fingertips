@@ -107,6 +107,13 @@
                 关闭
               </button>
               <button
+                class="min-h-11 rounded-xl border border-line bg-surface px-5 text-sm font-medium text-ink transition-colors hover:bg-surface-2 disabled:opacity-50"
+                :disabled="isRegenerating || !ui.resultImage"
+                @click="emit('share')"
+              >
+                分享
+              </button>
+              <button
                 class="min-h-11 rounded-xl border border-sage/20 bg-sage-soft px-5 text-sm font-medium text-sage-strong transition-colors hover:bg-sage-soft/80 disabled:opacity-50"
                 :disabled="isRegenerating"
                 @click="emit('attach')"
@@ -140,6 +147,7 @@ import { useUIStore } from '~/stores/ui'
 const emit = defineEmits<{
   attach: []
   save: []
+  share: []
 }>()
 
 const ui = useUIStore()

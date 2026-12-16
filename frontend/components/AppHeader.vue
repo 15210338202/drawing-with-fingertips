@@ -24,11 +24,12 @@
             <path d="M18.5 6.5C16.9 4.4 14.6 3 12 3" />
           </svg>
         </span>
-        <span class="text-[17px] font-semibold tracking-wide text-ink">指尖绘迹</span>
+        <span class="whitespace-nowrap text-[17px] font-semibold tracking-wide text-ink">指尖绘迹</span>
       </NuxtLink>
 
       <div class="flex items-center gap-2">
         <slot name="actions">
+          <InstallButton />
           <ArchiveLink />
           <SensoryToggle />
         </slot>

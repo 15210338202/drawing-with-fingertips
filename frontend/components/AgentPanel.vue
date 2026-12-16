@@ -42,6 +42,10 @@
       上游不可用，这条是本地模板回复。
     </p>
 
+    <p v-if="!online" class="rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs leading-5 text-amber-800">
+      当前离线，小绘的对话与生成需要联网；画布和档案仍可使用。
+    </p>
+
     <div class="flex items-center gap-2">
       <!-- 语音输入：Web Speech 快路径 + Whisper 兜底。
            原生识别报 network（Chrome 走 Google 服务）或浏览器不支持时，
@@ -50,7 +54,7 @@
         v-if="voiceAvailable"
         class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full transition-colors disabled:opacity-40"
         :class="isActive ? 'animate-pulse bg-danger text-white' : 'bg-surface-2 text-muted hover:bg-line/60'"
-        :disabled="busy || handsFreeEnabled"
+        :disabled="busy || handsFreeEnabled || !online"
         :title="voiceTitle"
         @click="toggleVoice"
       >
@@ -66,7 +70,7 @@
 
       <input
         v-model="input"
-        :disabled="store.loading"
+        :disabled="store.loading || !online"
         class="min-w-0 flex-1 rounded-xl border border-line bg-surface px-3 py-2 text-sm outline-none placeholder:text-muted/70 focus:border-sage/50 focus:ring-2 focus:ring-sage/15 disabled:bg-surface-2"
         placeholder="说点什么，比如「把它变成国风」"
         @keyup.enter="submitSend"
@@ -81,7 +85,7 @@
           ? 'border-sage bg-sage-soft text-sage-strong'
           : 'border-line bg-surface text-muted hover:bg-surface-2'"
         :aria-pressed="handsFreeEnabled"
-        :disabled="!handsFreeSupported"
+        :disabled="!handsFreeSupported || !online"
         :title="handsFreeEnabled ? '关闭免提模式' : '开启免提：说「小绘，帮我撤销一下」'"
         @click="toggleHandsFree"
       >
@@ -123,7 +127,7 @@
       <!-- 主入口：走 /api/agent，解析意图并串行执行动作（改颜色 / 检索风格 / 生成图片） -->
       <button
         class="min-h-10 rounded-full bg-sage px-4 text-sm font-medium text-white transition-colors hover:bg-sage-strong disabled:opacity-50"
-        :disabled="busy || !input.trim()"
+        :disabled="busy || !input.trim() || !online"
         title="解析意图并执行动作：改颜色、检索风格、生成图片"
         @click="submitSend"
       >
@@ -133,7 +137,7 @@
       <!-- 次入口：走 /api/chat，只聊天，不执行任何动作 -->
       <button
         class="min-h-10 rounded-full border border-line px-4 text-sm font-medium text-ink transition-colors hover:bg-surface-2/70 disabled:opacity-50"
-        :disabled="busy || !input.trim()"
+        :disabled="busy || !input.trim() || !online"
         title="只聊天，边生成边显示，不会改动画布"
         @click="submitStream"
       >
@@ -158,6 +162,7 @@ import { useHandsFree } from '~/composables/useHandsFree'
 withDefaults(defineProps<{ embedded?: boolean }>(), { embedded: false })
 
 const store = useAgentStore()
+const online = useOnline()
 const { send, chatStream, stop } = useAgent()
 const { speak, stop: stopSpeaking, speaking: ttsSpeaking } = useTTS()
 
@@ -214,6 +219,10 @@ const {
   },
 })
 
+watch(online, (isOnline) => {
+  if (!isOnline && handsFreeEnabled.value) stopHandsFree()
+})
+
 /** 按钮 title 随链路变化，方便现场确认自己在用哪条路 */
 const voiceTitle = computed(() => {
   if (handsFreeEnabled.value) return '免提模式已开启，先关闭免提再用手动语音'
@@ -239,6 +248,10 @@ function toggleVoice() {
     stopVoice()
     return
   }
+  if (!online.value) {
+    voiceNotice.value = '当前离线，联网后才能使用语音小绘'
+    return
+  }
 
   // 麦克风会录进扬声器里的声音：先把正在念的 TTS 掐掉，再开麦。
   stopSpeaking()
@@ -255,6 +268,10 @@ function toggleHandsFree() {
   }
 
   if (!handsFreeSupported.value) return
+  if (!online.value) {
+    handsFreeError.value = '当前离线，联网后才能开启免提'
+    return
+  }
 
   // 先掐掉 TTS，再开常驻麦；否则会把小绘自己的声音当成唤醒词。
   stopSpeaking()
@@ -282,6 +299,11 @@ let autoSending = false
 
 async function autoSendVoice(text: string) {
   if (autoSending) return
+  if (!online.value) {
+    voiceNotice.value = '当前离线，联网后才能发送给小绘'
+    if (handsFreeEnabled.value) resumeHandsFree()
+    return
+  }
 
   autoSending = true
   try {
@@ -381,6 +403,10 @@ const busy = computed(() => store.loading || store.streaming || store.executing)
 async function submitSend() {
   const text = input.value.trim()
   if (!text || busy.value) return
+  if (!online.value) {
+    voiceNotice.value = '当前离线，联网后才能发送给绘画小绘'
+    return
+  }
 
   // 先结束语音会话再发：否则识别器迟到的结果会把输入框重新填满
   endVoiceSession()
@@ -394,6 +420,10 @@ async function submitSend() {
 async function submitStream() {
   const text = input.value.trim()
   if (!text || busy.value) return
+  if (!online.value) {
+    voiceNotice.value = '当前离线，联网后才能发送给绘画小绘'
+    return
+  }
 
   endVoiceSession()
 
