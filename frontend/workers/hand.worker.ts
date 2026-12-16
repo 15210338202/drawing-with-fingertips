@@ -187,16 +187,36 @@ async function loadVision(bundleUrl: string, timeoutMs: number): Promise<VisionA
   return vision
 }
 
+/**
+ * 线上同源资源在部分网络下慢到十几秒，而 unpkg 可用。
+ * 线上优先 CDN，失败再回退同源；本地开发和离线（PWA 缓存可用）仍优先同源。
+ */
+function shouldPreferCdn() {
+  const host = typeof location !== 'undefined' ? location.hostname : ''
+  const isLocalHost = host === 'localhost' || host === '127.0.0.1'
+  const online = typeof navigator === 'undefined' || navigator.onLine !== false
+  return !isLocalHost && online
+}
+
 async function loadVisionWithFallback(): Promise<VisionApi> {
-  try {
-    return await loadVision(LOCAL_BUNDLE_PATH, LOCAL_BUNDLE_TIMEOUT_MS)
-  } catch (localErr) {
+  const candidates = shouldPreferCdn()
+    ? [
+        { label: 'CDN', url: CDN_BUNDLE_URL, timeout: CDN_BUNDLE_TIMEOUT_MS },
+        { label: '本地', url: LOCAL_BUNDLE_PATH, timeout: LOCAL_BUNDLE_TIMEOUT_MS },
+      ]
+    : [
+        { label: '本地', url: LOCAL_BUNDLE_PATH, timeout: LOCAL_BUNDLE_TIMEOUT_MS },
+        { label: 'CDN', url: CDN_BUNDLE_URL, timeout: CDN_BUNDLE_TIMEOUT_MS },
+      ]
+  const errors: string[] = []
+  for (const candidate of candidates) {
     try {
-      return await loadVision(CDN_BUNDLE_URL, CDN_BUNDLE_TIMEOUT_MS)
-    } catch (cdnErr) {
-      throw new Error(`MediaPipe 脚本加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
+      return await loadVision(candidate.url, candidate.timeout)
+    } catch (err) {
+      errors.push(`${candidate.label}：${errorText(err)}`)
     }
   }
+  throw new Error(`MediaPipe 脚本加载失败：${errors.join('；')}`)
 }
 
 async function fetchModelBufferFrom(url: string, timeoutMs: number, label: string): Promise<Uint8Array> {
@@ -206,16 +226,24 @@ async function fetchModelBufferFrom(url: string, timeoutMs: number, label: strin
 }
 
 async function fetchModelBuffer(): Promise<Uint8Array> {
-  // 本地/离线预览应优先用同源模型；线上同源很慢时 45 秒后自动切到官方 CDN。
-  try {
-    return await fetchModelBufferFrom(MODEL_PATH, LOCAL_MODEL_TIMEOUT_MS, '手部模型')
-  } catch (localErr) {
+  const candidates = shouldPreferCdn()
+    ? [
+        { label: '手部模型（CDN）', url: CDN_MODEL_URL, timeout: CDN_MODEL_TIMEOUT_MS },
+        { label: '手部模型', url: MODEL_PATH, timeout: LOCAL_MODEL_TIMEOUT_MS },
+      ]
+    : [
+        { label: '手部模型', url: MODEL_PATH, timeout: LOCAL_MODEL_TIMEOUT_MS },
+        { label: '手部模型（CDN）', url: CDN_MODEL_URL, timeout: CDN_MODEL_TIMEOUT_MS },
+      ]
+  const errors: string[] = []
+  for (const candidate of candidates) {
     try {
-      return await fetchModelBufferFrom(CDN_MODEL_URL, CDN_MODEL_TIMEOUT_MS, '手部模型（CDN）')
-    } catch (cdnErr) {
-      throw new Error(`手部模型加载失败：本地（${errorText(localErr)}），CDN（${errorText(cdnErr)}）`)
+      return await fetchModelBufferFrom(candidate.url, candidate.timeout, candidate.label)
+    } catch (err) {
+      errors.push(`${candidate.label}：${errorText(err)}`)
     }
   }
+  throw new Error(`手部模型加载失败：${errors.join('；')}`)
 }
 
 /** 除 delegate 之外两套配置完全一样，抽出来避免抄两遍 */
@@ -280,10 +308,17 @@ async function init() {
 
     // forVisionTasks 只生成路径描述，真正 importScripts/fetch WASM 发生在 createFromOptions。
     // 因此回退必须包住“创建 landmarker”这一步，而不能只包住 forVisionTasks。
-    const candidates = [
-      { label: '本地', path: LOCAL_WASM_PATH, timeout: LOCAL_WASM_TIMEOUT_MS },
-      { label: 'CDN', path: CDN_WASM_PATH, timeout: CDN_WASM_TIMEOUT_MS },
-    ]
+    // importScripts 会阻塞 Worker 线程，setTimeout 在阻塞期间无法打断它；
+    // 因此线上必须优先走可达的 CDN，不能让同源慢 WASM 先卡住线程。
+    const candidates = shouldPreferCdn()
+      ? [
+          { label: 'CDN', path: CDN_WASM_PATH, timeout: CDN_WASM_TIMEOUT_MS },
+          { label: '本地', path: LOCAL_WASM_PATH, timeout: LOCAL_WASM_TIMEOUT_MS },
+        ]
+      : [
+          { label: '本地', path: LOCAL_WASM_PATH, timeout: LOCAL_WASM_TIMEOUT_MS },
+          { label: 'CDN', path: CDN_WASM_PATH, timeout: CDN_WASM_TIMEOUT_MS },
+        ]
     const errors: string[] = []
 
     for (const candidate of candidates) {
