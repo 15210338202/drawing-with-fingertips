@@ -1,9 +1,10 @@
 import { defaultStyleId, rankStylesByKeywords, resolveStyleId } from './styles'
 import type { StyleLike } from './styles'
 
-/** AI 推荐的一条风格：只信 id、分数和理由，标题由前端用风格库补 */
+/** AI 推荐的一条风格：服务端带标题，避免结果页在没有 styleResults 时露出 ID */
 export interface StyleSuggestion {
   styleKey: string
+  title: string
   score: number
   reason: string
 }
@@ -52,9 +53,10 @@ export function normalizeStyleSuggestions(
     const rawScore = Number(record.score)
     const score = Number.isFinite(rawScore) ? clamp(rawScore, 0, 1) : 0.5
     const reason = cleanReason(record.reason) || fallbackReason(styleKey, styles, keywords)
+    const title = styles.find(style => style.id === styleKey)?.title ?? styleKey
 
     seen.add(styleKey)
-    result.push({ styleKey, score, reason })
+    result.push({ styleKey, title, score, reason })
   }
 
   // 模型给不满 / 全都不合法：按关键词和标签补，保证结果页始终有 3 个可选方向
@@ -65,6 +67,7 @@ export function normalizeStyleSuggestions(
     seen.add(style.id)
     result.push({
       styleKey: style.id,
+      title: style.title,
       score: FALLBACK_SCORES[result.length] ?? 0.4,
       reason: fallbackReason(style.id, styles, keywords),
     })

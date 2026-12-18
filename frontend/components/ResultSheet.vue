@@ -86,7 +86,7 @@
                   :title="suggestion.reason"
                   @click="regenerate(suggestion.styleKey)"
                 >
-                  <span>{{ styleTitle(suggestion.styleKey) }}</span>
+                  <span>{{ styleTitle(suggestion) }}</span>
                   <span
                     class="text-[11px]"
                     :class="agent.lastGeneratedStyleId === suggestion.styleKey ? 'text-white/70' : 'text-muted'"
@@ -154,6 +154,7 @@ import { useAgentStore } from '~/stores/agent'
 import { useAgent } from '~/composables/useAgent'
 import { useUIStore } from '~/stores/ui'
 import { trackEvent } from '~/utils/analytics'
+import type { StyleSuggestion } from '~/utils/styleSuggestions'
 
 withDefaults(defineProps<{
   classroomCode?: string
@@ -185,8 +186,10 @@ const currentSuggestion = computed(() => {
     ?? null
 })
 
-function styleTitle(styleKey: string): string {
-  return agent.styleResults.find(item => item.id === styleKey)?.title ?? styleKey
+function styleTitle(suggestion: Pick<StyleSuggestion, 'styleKey' | 'title'>): string {
+  return suggestion.title
+    || agent.styleResults.find(item => item.id === suggestion.styleKey)?.title
+    || suggestion.styleKey
 }
 
 /**
