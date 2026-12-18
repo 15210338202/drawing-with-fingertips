@@ -17,7 +17,8 @@ async function probe() {
   }
   probing = true
   const controller = new AbortController()
-  const timer = setTimeout(() => controller.abort(), 5000)
+  // 线上 /api/health 在慢网络下可能十几秒才返回，超时不能太短，否则在线会被误判为离线。
+  const timer = setTimeout(() => controller.abort(), 20000)
   try {
     const res = await fetch(`/api/health?t=${Date.now()}`, {
       cache: 'no-store',
