@@ -46,9 +46,24 @@
             <NuxtLink
               v-if="app.classroomMode"
               to="/classroom"
+              aria-label="课堂入口：老师创建房间，学生输入房间码"
+              title="老师创建房间，学生输入房间码"
               class="inline-flex min-h-12 items-center gap-2 rounded-full border border-sage/25 bg-sage-soft px-5 text-sm font-semibold text-sage-strong transition-colors hover:bg-sage-soft/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
             >
-              加入课堂
+              <svg
+                class="h-4 w-4"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path d="M4 5h16v11H4z" />
+                <path d="M8 20h8M12 16v4" />
+              </svg>
+              课堂入口
             </NuxtLink>
 
             <a

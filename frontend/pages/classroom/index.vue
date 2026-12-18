@@ -74,7 +74,7 @@
 
       <section class="mt-6 rounded-card border border-line bg-surface-2/50 p-5 text-xs leading-6 text-muted">
         <p>
-          课堂模式开关在「设置 → 课堂模式」。开启后首页会出现「加入课堂」入口，画室里的作品存档也会带上房间标记。
+          课堂模式开关在「设置 → 课堂模式」。开启后首页会出现「课堂入口」（老师创建 / 学生加入），画室里的作品存档也会带上房间标记。
           关闭开关后，产品恢复为普通个人画室。
         </p>
         <p class="mt-1">

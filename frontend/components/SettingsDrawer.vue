@@ -84,7 +84,7 @@
             >
               <span>
                 <span class="block text-sm font-medium text-ink">课堂模式</span>
-                <span class="mt-0.5 block text-xs leading-5 text-muted">首页显示“加入课堂”入口；作品不进入公开作品墙，只在课堂房间内提交和查看。</span>
+                <span class="mt-0.5 block text-xs leading-5 text-muted">开启后首页显示“课堂入口”（老师创建 / 学生加入）；默认关闭。作品不进入公开作品墙，只在课堂房间内提交和查看。</span>
               </span>
               <span
                 class="relative h-6 w-11 shrink-0 rounded-full transition-colors"
