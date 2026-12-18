@@ -3,6 +3,7 @@ import type { StyleSuggestion } from '~/utils/styleSuggestions'
 import { useTTS } from '~/composables/useTTS'
 import { online } from '~/composables/useOnline'
 import { classifyGenerateError, durationBucket, trackEvent } from '~/utils/analytics'
+import { buildGenerationCacheKey, readGenerationCache, writeGenerationCache } from '~/utils/generationCache'
 
 /** /api/agent 的响应，契约见 docs/api.md 第 1 节 */
 export interface AgentReply {
@@ -273,10 +274,6 @@ export function useAgent() {
       }
 
       case 'generate_image': {
-        if (!online.value) {
-          void trackEvent('generate_fail', { reason: 'offline' })
-          return '生成失败：当前离线，联网后才能生成作品'
-        }
         // 换风格重绘会传 lastSketchBase64，复用生成当前作品的那张草图；
         // 普通入口没传时才现场导出（导出的图已经裁白边 + 二值化，适合模型识别）。
         const providedSketch = typeof args.sketchBase64 === 'string'
@@ -317,6 +314,31 @@ export function useAgent() {
           )
           : undefined
 
+        const finalStyleKey = matched?.id || styleKey
+        const promptOverride = matched?.styleModifiers
+        const strength = Number(args.strength) || 0.6
+
+        // 同一张草图 + 同一风格 + 同一提示词 + 同一强度，内容哈希命中后直接秒回。
+        // 缓存查找放在离线判断之前，所以本地已有结果时断网也能复看。
+        const cacheKey = await buildGenerationCacheKey(imageBase64, finalStyleKey, promptOverride ?? '', strength)
+        const cached = await readGenerationCache(cacheKey).catch(() => null)
+        if (cached) {
+          store.setGeneratedImage(cached.imageUrl)
+          store.setLastSketchBase64(imageBase64)
+          if (finalStyleKey) {
+            store.setLastStyleKey(finalStyleKey)
+            store.setLastGeneratedStyleId(finalStyleKey)
+          }
+          void trackEvent('generate_ok', { duration: 'fast' })
+          const label = matched?.title ? `「${matched.title}」` : ''
+          return `生成完成${label}（本地缓存）`
+        }
+
+        if (!online.value) {
+          void trackEvent('generate_fail', { reason: 'offline' })
+          return '生成失败：当前离线，联网后才能生成作品'
+        }
+
         store.setGenerating(true)
         const startedAt = Date.now()
 
@@ -325,9 +347,9 @@ export function useAgent() {
             method: 'POST',
             body: {
               imageBase64,
-              styleKey: matched?.id || styleKey,
-              promptOverride: matched?.styleModifiers,
-              strength: Number(args.strength) || 0.6,
+              styleKey: finalStyleKey,
+              promptOverride,
+              strength,
             },
             // 服务端自己要轮询 30 秒，客户端给足余量
             timeout: 45000,
@@ -336,10 +358,17 @@ export function useAgent() {
           store.setGeneratedImage(res.imageUrl)
           store.setLastSketchBase64(imageBase64)
           // 记下这次用的画风：lastStyleKey 供「随便」避重，lastGeneratedStyleId 供结果页高亮
-          if (styleKey) {
-            const finalKey = matched?.id || styleKey
-            store.setLastStyleKey(finalKey)
-            store.setLastGeneratedStyleId(finalKey)
+          if (finalStyleKey) {
+            store.setLastStyleKey(finalStyleKey)
+            store.setLastGeneratedStyleId(finalStyleKey)
+          }
+
+          if (!res.fallback && res.imageUrl) {
+            await writeGenerationCache({
+              key: cacheKey,
+              imageUrl: res.imageUrl,
+              styleKey: finalStyleKey,
+            }).catch(() => undefined)
           }
 
           const duration = durationBucket(startedAt)

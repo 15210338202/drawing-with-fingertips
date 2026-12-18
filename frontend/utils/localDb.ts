@@ -9,9 +9,10 @@
  */
 
 export const LOCAL_DB_NAME = 'fingerprint-studio'
-export const LOCAL_DB_VERSION = 2
+export const LOCAL_DB_VERSION = 3
 export const STORY_STORE_NAME = 'story-cards'
 export const EVENTS_STORE_NAME = 'events'
+export const GENERATION_CACHE_STORE_NAME = 'generation-cache'
 
 export function openLocalDatabase(): Promise<IDBDatabase> {
   if (typeof indexedDB === 'undefined') {
@@ -37,6 +38,10 @@ export function openLocalDatabase(): Promise<IDBDatabase> {
       if (!db.objectStoreNames.contains(EVENTS_STORE_NAME)) {
         const store = db.createObjectStore(EVENTS_STORE_NAME, { keyPath: 'id' })
         store.createIndex('ts', 'ts')
+      }
+      if (!db.objectStoreNames.contains(GENERATION_CACHE_STORE_NAME)) {
+        const store = db.createObjectStore(GENERATION_CACHE_STORE_NAME, { keyPath: 'key' })
+        store.createIndex('createdAt', 'createdAt')
       }
     }
 

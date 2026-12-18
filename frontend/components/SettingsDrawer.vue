@@ -102,7 +102,7 @@
             <div>
               <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">匿名统计</h3>
               <p class="mt-1 text-xs leading-5 text-muted">
-                只在本机记录使用计数（例如落笔、生成、存档的次数），不记录画面、文件名、提示词，也不会上传。
+                只记录动作和临时会话（例如落笔、生成、存档的次数），会以匿名形式汇总到运营看板；不记录画面、文件名、提示词或账号，可随时关闭。
               </p>
             </div>
             <button
@@ -125,6 +125,24 @@
                 />
               </span>
             </button>
+          </section>
+
+          <section class="space-y-3 border-t border-line pt-5">
+            <div>
+              <h3 class="text-[11px] font-semibold uppercase tracking-[0.18em] text-muted">运营</h3>
+              <p class="mt-1 text-xs leading-5 text-muted">查看线上匿名使用统计；进入需要运营访问口令。</p>
+            </div>
+            <NuxtLink
+              to="/ops"
+              class="inline-flex min-h-11 w-full items-center justify-between rounded-full border border-sage/25 bg-sage-soft px-5 text-sm font-semibold text-sage-strong transition-colors hover:bg-sage-soft/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+              @click="ui.closeSettings()"
+            >
+              打开运营看板
+              <svg class="h-4 w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m13 6 6 6-6 6" />
+              </svg>
+            </NuxtLink>
           </section>
 
           <section class="space-y-5">
@@ -282,6 +300,7 @@ import { useAppStore } from '~/stores/app'
 import { useGestureStore } from '~/stores/gesture'
 import { clearStoryCards } from '~/utils/archive'
 import { clearAnalyticsEvents, countAnalyticsEvents } from '~/utils/analytics'
+import { clearGenerationCache } from '~/utils/generationCache'
 
 const ui = useUIStore()
 const app = useAppStore()
@@ -314,7 +333,7 @@ async function resetLocalData() {
   if (clearingData.value) return
 
   const confirmed = window.confirm(
-    '确定要清空这台设备上的全部画作档案吗？\n\n'
+    '确定要清空这台设备上的全部画作档案和生成缓存吗？\n\n'
     + '清空后无法恢复。感官友好设置和手势标定会保留。',
   )
   if (!confirmed) return
@@ -323,7 +342,8 @@ async function resetLocalData() {
   dataError.value = ''
   try {
     await clearStoryCards()
-    ui.showToast('本机档案已清空，可以开始新的一本画册了')
+    await clearGenerationCache().catch(() => undefined)
+    ui.showToast('本机档案与生成缓存已清空，可以开始新的一本画册了')
     ui.closeSettings()
     // 重新加载，顺手清掉当前画布/对话/结果等内存状态；
     // localStorage 里的无障碍偏好和标定故意保留。

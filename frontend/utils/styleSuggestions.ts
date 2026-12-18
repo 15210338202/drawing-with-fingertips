@@ -75,6 +75,45 @@ export function normalizeStyleSuggestions(
   return result.slice(0, limit)
 }
 
+/**
+ * v2 多候选重排：模型先给 6 条，再用视觉关键词做一次确定性的本地重排，
+ * 只展示前 3 条。AI 分数仍是主信号，关键词只做小幅校正，避免完全推翻模型判断。
+ */
+export function rerankStyleSuggestions(
+  raw: unknown,
+  styles: StyleLike[],
+  keywords = '',
+  limit = 3,
+  candidateLimit = 6,
+): StyleSuggestion[] {
+  const list = normalizeStyleSuggestions(raw, styles, keywords, candidateLimit)
+  const words = String(keywords ?? '')
+    .toLowerCase()
+    .split(/[,\s]+/)
+    .map(word => word.trim())
+    .filter(word => word.length >= 3)
+  const byId = new Map(styles.map(style => [style.id, style]))
+
+  for (const item of list) {
+    const style = byId.get(item.styleKey)
+    if (!style || !words.length) continue
+
+    let boost = 0
+    for (const word of words) {
+      for (const tag of style.tags) {
+        const lower = tag.toLowerCase()
+        if (lower === word) boost += 0.015
+        else if (lower.includes(word) || word.includes(lower)) boost += 0.008
+      }
+    }
+    item.score = clamp(item.score + Math.min(boost, 0.06), 0, 1)
+  }
+
+  applyMinimalPreference(list, styles)
+  list.sort((a, b) => b.score - a.score)
+  return list.slice(0, limit)
+}
+
 /** 没有 AI 时的完整兜底：关键词命中优先，否则从清单头部挑 */
 export function fallbackStyleSuggestions(
   styles: StyleLike[],
