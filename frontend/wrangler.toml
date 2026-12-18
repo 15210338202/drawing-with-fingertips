@@ -2,3 +2,11 @@ name = "drawing-with-fingertips"
 compatibility_date = "2025-10-01"
 pages_build_output_dir = "./dist"
 compatibility_flags = ["nodejs_compat"]
+
+[[kv_namespaces]]
+binding = "CLASSROOM_KV"
+id = "89fdfb91be494aea95365686cdf82f71"
+
+[[env.preview.kv_namespaces]]
+binding = "CLASSROOM_KV"
+id = "89fdfb91be494aea95365686cdf82f71"
