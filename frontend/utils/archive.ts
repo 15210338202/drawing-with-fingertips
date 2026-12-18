@@ -14,6 +14,7 @@ export interface ArchivedStoryCard {
   createdAt: number
   styleTitle: string
   caption: string
+  roomCode?: string
 }
 
 import { createLocalId, openLocalDatabase, requestResult, STORY_STORE_NAME as STORE_NAME } from '~/utils/localDb'
@@ -23,6 +24,7 @@ export async function saveStoryCardToArchive(input: {
   dataUrl: string
   styleTitle: string
   caption: string
+  roomCode?: string
 }): Promise<ArchivedStoryCard> {
   if (!input.dataUrl) throw new Error('故事卡内容为空')
 
@@ -32,6 +34,7 @@ export async function saveStoryCardToArchive(input: {
     createdAt: Date.now(),
     styleTitle: input.styleTitle.trim().slice(0, 40) || '自由创作',
     caption: input.caption.trim().slice(0, 200),
+    roomCode: input.roomCode?.trim().slice(0, 6) || undefined,
   }
 
   const db = await openLocalDatabase()

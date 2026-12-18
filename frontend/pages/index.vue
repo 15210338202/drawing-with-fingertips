@@ -43,6 +43,14 @@
               </svg>
             </button>
 
+            <NuxtLink
+              v-if="app.classroomMode"
+              to="/classroom"
+              class="inline-flex min-h-12 items-center gap-2 rounded-full border border-sage/25 bg-sage-soft px-5 text-sm font-semibold text-sage-strong transition-colors hover:bg-sage-soft/80 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"
+            >
+              加入课堂
+            </NuxtLink>
+
             <a
               href="#how"
               class="inline-flex min-h-12 items-center rounded-full px-3 text-sm font-medium text-muted underline-offset-4 transition-colors hover:text-ink hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sage/40"

@@ -122,6 +122,9 @@
               <time class="mt-1 text-xs text-muted" :datetime="new Date(featured.createdAt).toISOString()">
                 {{ formatDateTime(featured.createdAt) }}
               </time>
+              <p v-if="featured.roomCode" class="mt-2 text-xs font-medium text-sage-strong">
+                课堂房间 {{ featured.roomCode }}
+              </p>
               <p v-if="featured.caption" class="mt-4 line-clamp-4 text-sm leading-7 text-muted">
                 {{ featured.caption }}
               </p>
@@ -206,6 +209,9 @@
                   </div>
                   <p v-if="card.caption" class="line-clamp-2 text-sm leading-6 text-muted">
                     {{ card.caption }}
+                  </p>
+                  <p v-if="card.roomCode" class="text-xs font-medium text-sage-strong">
+                    课堂房间 {{ card.roomCode }}
                   </p>
                 </div>
               </article>
@@ -313,6 +319,7 @@
             <div class="min-w-0">
               <p class="text-sm text-muted">
                 {{ formatDateTime(preview.createdAt) }} · {{ styleLabel(preview) }}
+                <span v-if="preview.roomCode" class="text-sage-strong"> · 课堂房间 {{ preview.roomCode }}</span>
               </p>
               <p v-if="preview.caption" class="mt-1 line-clamp-3 text-sm leading-6 text-ink">
                 {{ preview.caption }}
