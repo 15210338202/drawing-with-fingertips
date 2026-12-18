@@ -138,6 +138,17 @@ export function detectCasualIntent(text: string): boolean {
  * styles.json 的 tags 里正好有 ink、watercolor、pixel、anime 这些词。
  * 匹配不到就返回空数组，上层再退化成随机挑。
  */
+/**
+ * 两段式风格注入的第一段：先按草图关键词粗筛约 40 条候选，避免 300 条目录
+ * 全量塞进 prompt。候选不足时用清单顺序补齐，保证模型始终有足够方向可选。
+ */
+export function selectStyleCandidates(styles: StyleLike[], keywords: string, limit = 40): StyleLike[] {
+  const ranked = rankStylesByKeywords(styles, keywords, limit)
+  const seen = new Set(ranked.map(style => style.id))
+  const rest = styles.filter(style => !seen.has(style.id))
+  return [...ranked, ...rest].slice(0, Math.max(1, limit))
+}
+
 export function rankStylesByKeywords(styles: StyleLike[], keywords: string, limit = 3): StyleLike[] {
   const words = String(keywords ?? '')
     .toLowerCase()

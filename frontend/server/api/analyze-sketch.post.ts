@@ -4,7 +4,7 @@ import {
 } from '~/utils/insight'
 import type { Insight } from '~/utils/insight'
 import stylesData from '../data/styles.json'
-import { buildStyleCatalog } from '~/utils/styles'
+import { buildStyleCatalog, selectStyleCandidates } from '~/utils/styles'
 import type { StyleLike } from '~/utils/styles'
 import { fallbackStyleSuggestions, normalizeStyleSuggestions } from '~/utils/styleSuggestions'
 import type { StyleSuggestion } from '~/utils/styleSuggestions'
@@ -36,7 +36,6 @@ const MAX_BASE64_LENGTH = 8_000_000
  * 和 /api/generate、/api/search-style 使用同一份风格库。
  */
 const STYLES = stylesData as StyleLike[]
-const STYLE_CATALOG = buildStyleCatalog(STYLES, 6)
 
 interface AnalyzePayload extends Insight {
   /** 喂给 DeepSeek 的视觉关键词（调试用） */
@@ -78,7 +77,10 @@ export default defineEventHandler(async (event): Promise<{ success: true, data: 
   const keywords = vision.keywords
 
   // ===== 第二步：DeepSeek 把关键词讲成中文，并给风格打分 =====
-  const writing = await composeInsight(tone, keywords, STYLE_CATALOG)
+  // 两段式注入：300 条风格不全部塞进 prompt，先按视觉关键词粗筛 40 条候选。
+  const candidateStyles = selectStyleCandidates(STYLES, keywords, 40)
+  const styleCatalog = buildStyleCatalog(candidateStyles, 6)
+  const writing = await composeInsight(tone, keywords, styleCatalog)
 
   // 解析失败（模型没给 JSON）时就当这一步降级，用兜底文案
   const parsed = writing.raw ? extractJson(writing.raw) : null
@@ -88,7 +90,7 @@ export default defineEventHandler(async (event): Promise<{ success: true, data: 
 
   // 风格建议独立兜底：文案可能是兜底，但推荐仍然要基于 keywords 给出可用结果。
   const styleSuggestions = parsed
-    ? normalizeStyleSuggestions(parsed.styleSuggestions, STYLES, keywords, 3)
+    ? normalizeStyleSuggestions(parsed.styleSuggestions, candidateStyles, keywords, 3)
     : fallbackStyleSuggestions(STYLES, keywords, 3)
 
   const degrade: AnalyzePayload['degrade']

@@ -1,232 +1,5 @@
 [
   {
-    "id": "gf-01",
-    "title": "水墨国风",
-    "category": "国风",
-    "tags": [
-      "国风",
-      "水墨",
-      "传统",
-      "东方",
-      "中国风",
-      "ink"
-    ],
-    "themes": [
-      "动物",
-      "自然",
-      "风景",
-      "传统"
-    ],
-    "styleModifiers": "Chinese ink wash painting, rice-paper texture, monochrome with subtle wash, visible brush strokes, generous negative space",
-    "contentHints": "misty mountains with distant birds",
-    "negative": "photo, realistic, 3d render, western style, bright colors",
-    "source": "自建",
-    "styleKey": "guofeng-ink"
-  },
-  {
-    "id": "gf-02",
-    "title": "青绿山水",
-    "category": "国风",
-    "tags": [
-      "国风",
-      "山水",
-      "工笔",
-      "青绿",
-      "传统",
-      "landscape"
-    ],
-    "themes": [
-      "风景",
-      "自然",
-      "传统"
-    ],
-    "styleModifiers": "Chinese blue-green ink painting in gongbi fine-line style, mineral pigment palette, gold outlines on silk, layered translucent washes",
-    "contentHints": "layered mountains with a winding river and pine trees",
-    "negative": "photo, realistic, 3d render, western style",
-    "source": "自建",
-    "styleKey": "guofeng-qinglv"
-  },
-  {
-    "id": "cy-01",
-    "title": "川剧脸谱",
-    "category": "川渝",
-    "tags": [
-      "川渝",
-      "川剧",
-      "脸谱",
-      "戏曲",
-      "传统",
-      "opera"
-    ],
-    "themes": [
-      "传统",
-      "人物"
-    ],
-    "styleModifiers": "Sichuan opera theatrical color painting, vivid saturated pigments, bold symmetrical decorative patterns, dramatic stage lighting",
-    "contentHints": "a single opera mask face",
-    "negative": "photo, realistic portrait, western makeup, muted colors",
-    "source": "自建·川渝文化",
-    "styleKey": "sichuan-opera"
-  },
-  {
-    "id": "cy-02",
-    "title": "川渝烟火",
-    "category": "川渝",
-    "tags": [
-      "川渝",
-      "火锅",
-      "市井",
-      "夜景",
-      "霓虹",
-      "chongqing"
-    ],
-    "themes": [
-      "城市",
-      "日常"
-    ],
-    "styleModifiers": "cinematic night ambience, neon signage glow, warm red and teal lighting, atmospheric haze, dense layered perspective",
-    "contentHints": "Chongqing alley at night with hotpot steam and crowded stalls",
-    "negative": "clean minimal, daylight, empty street, muted colors",
-    "source": "自建·川渝文化",
-    "styleKey": "chuanyu-neon"
-  },
-  {
-    "id": "sf-01",
-    "title": "赛博霓虹",
-    "category": "赛博",
-    "tags": [
-      "赛博",
-      "赛博朋克",
-      "科幻",
-      "未来",
-      "霓虹",
-      "cyberpunk",
-      "neon"
-    ],
-    "themes": [
-      "动物",
-      "未来",
-      "城市",
-      "幻想"
-    ],
-    "styleModifiers": "cyberpunk illustration, neon glow, holographic signage, high contrast magenta and cyan, rain-slick reflective surfaces",
-    "contentHints": "futuristic city street",
-    "negative": "daylight, rustic, watercolor, pastel",
-    "source": "自建",
-    "styleKey": "cyberpunk-neon"
-  },
-  {
-    "id": "wc-01",
-    "title": "清透水彩",
-    "category": "水彩",
-    "tags": [
-      "水彩",
-      "淡彩",
-      "清新",
-      "手绘",
-      "watercolor"
-    ],
-    "themes": [
-      "动物",
-      "日常",
-      "自然"
-    ],
-    "styleModifiers": "delicate watercolor illustration, soft washes, bleeding edges, light paper texture, airy pastel palette",
-    "contentHints": "gentle everyday scene",
-    "negative": "hard edges, 3d render, neon, dark",
-    "source": "自建",
-    "styleKey": "watercolor-soft"
-  },
-  {
-    "id": "px-01",
-    "title": "像素复古",
-    "category": "像素",
-    "tags": [
-      "像素",
-      "复古",
-      "游戏",
-      "怀旧",
-      "pixel"
-    ],
-    "themes": [
-      "动物",
-      "游戏",
-      "日常"
-    ],
-    "styleModifiers": "pixel art, 16-bit retro game aesthetic, limited palette, crisp hard pixels, dithering",
-    "contentHints": "retro game scene",
-    "negative": "smooth gradient, realistic, photo",
-    "source": "自建",
-    "styleKey": "pixel-retro"
-  },
-  {
-    "id": "ol-01",
-    "title": "厚涂油画",
-    "category": "油画",
-    "tags": [
-      "油画",
-      "厚涂",
-      "古典",
-      "oil painting",
-      "impasto"
-    ],
-    "themes": [
-      "动物",
-      "静物",
-      "人物"
-    ],
-    "styleModifiers": "oil painting, thick impasto brushwork, rich chiaroscuro, visible canvas texture, classical rendering",
-    "contentHints": "classical still life",
-    "negative": "flat colors, anime, pixel, neon",
-    "source": "自建",
-    "styleKey": "oil-impasto"
-  },
-  {
-    "id": "mn-01",
-    "title": "极简线稿",
-    "category": "极简",
-    "tags": [
-      "极简",
-      "线稿",
-      "简笔",
-      "黑白",
-      "minimal",
-      "line art"
-    ],
-    "themes": [
-      "动物",
-      "抽象",
-      "日常"
-    ],
-    "styleModifiers": "minimal line art, single-weight black strokes, generous white space, no shading",
-    "contentHints": "simple object study",
-    "negative": "colorful, shading, texture, 3d",
-    "source": "自建",
-    "styleKey": "minimal-line"
-  },
-  {
-    "id": "an-01",
-    "title": "日系动画",
-    "category": "二次元",
-    "tags": [
-      "二次元",
-      "动漫",
-      "动画",
-      "日系",
-      "anime"
-    ],
-    "themes": [
-      "动物",
-      "人物",
-      "幻想"
-    ],
-    "styleModifiers": "anime key visual, cel shading, clean lineart, vibrant but soft colors, studio quality rendering",
-    "contentHints": "character portrait with background",
-    "negative": "photo, realistic, oil painting, pixel",
-    "source": "自建",
-    "styleKey": "anime-cel"
-  },
-  {
     "id": "hb-01",
     "title": "绘本蜡笔",
     "category": "绘本",
@@ -234,16 +7,19 @@
       "绘本",
       "蜡笔",
       "童趣",
-      "手绘",
-      "crayon"
+      "稚拙",
+      "原色",
+      "涂鸦",
+      "childlike"
     ],
     "themes": [
-      "动物",
-      "日常",
-      "幻想"
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "children's picture-book illustration, crayon texture, uneven hand-drawn contour lines, warm soft macaron palette, relaxed cute brushwork, slightly rough surface, gentle lighting, simple balanced composition",
-    "contentHints": "a round little creature sitting on soft grass",
+    "styleModifiers": "childlike crayon drawing, wobbly outlines, color bleeding outside shapes, waxy paper grain, naive proportions",
+    "contentHints": "蜡笔画的太阳、房子和一家四口，云朵是弯弯的线",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-01"
@@ -255,17 +31,20 @@
     "tags": [
       "治愈",
       "水彩",
-      "软萌",
-      "清新",
-      "healing"
+      "柔和",
+      "暖光",
+      "安静",
+      "healing",
+      "watercolor"
     ],
     "themes": [
       "动物",
-      "日常",
-      "自然"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "delicate watercolor illustration, pale pigment washes, natural bleeding and blooming, soft feathered edges, visible water stains, cold-press paper grain texture, light pink and cream ivory palette, translucent airy layering, no hard outlines, diffused gentle lighting, minimal balanced composition",
-    "contentHints": "a small fluffy creature curled asleep on a soft cushion",
+    "styleModifiers": "healing watercolor, wet-in-wet soft blooms, cream yellow and misty blue, high key low contrast, afternoon window light",
+    "contentHints": "小猫趴在窗台的阳光里，水彩晕出暖黄的光斑",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-01"
@@ -277,17 +56,20 @@
     "tags": [
       "梦幻",
       "星空",
-      "发光",
-      "渐变",
-      "dreamy"
+      "银河",
+      "深蓝",
+      "星光",
+      "starry",
+      "galaxy"
     ],
     "themes": [
-      "幻想",
       "人物",
+      "自然",
+      "风景",
       "抽象"
     ],
-    "styleModifiers": "surreal dreamlike aesthetic, soft deep blue to violet gradient, fine luminous speckles, glowing particles, soft halation, volumetric light rays, gently blurred edges, translucent bright atmosphere, ethereal color blending, smooth digital gradient, subtle bloom, airy composition",
-    "contentHints": "a small figure standing beneath a glowing starry night sky",
+    "styleModifiers": "dreamy starry sky, navy to violet gradient, milky way band, cross-star sparkle, silhouette foreground",
+    "contentHints": "一个人在草地上仰望银河，星星密得像撒了盐",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-01"
@@ -299,18 +81,20 @@
     "tags": [
       "古典西画",
       "古典",
+      "肖像",
       "油画",
-      "写实",
       "伦勃朗光",
+      "写实",
       "classical"
     ],
     "themes": [
       "人物",
-      "静物",
+      "抽象",
+      "日常",
       "传统"
     ],
-    "styleModifiers": "classical Western realist oil painting, heavy impasto brushwork, layered paint texture, visible canvas weave, warm brown tonal palette, soft gradual tonal gradations, deep transparent shadows, strong chiaroscuro contrast, solemn side lighting, balanced dignified composition, rich glazed darks",
-    "contentHints": "side profile portrait of an elderly man, warm studio light",
+    "styleModifiers": "classical oil portrait, rembrandt lighting, warm brown shadows, smooth flesh transitions, dark vanishing background",
+    "contentHints": "一位身着深色天鹅绒的女士侧身而坐，光从左侧来",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-01"
@@ -321,17 +105,21 @@
     "category": "抽象",
     "tags": [
       "抽象",
+      "色域",
       "色块",
-      "构成",
+      "平涂",
       "极简",
-      "abstract"
+      "呼吸",
+      "color-field"
     ],
     "themes": [
-      "抽象",
-      "幻想"
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
     ],
-    "styleModifiers": "abstract painting, large flat solid color fields, crisp and softly blended boundaries, non-representational, proportional color areas, generous negative space, saturated yet restrained palette, quiet balanced composition, flat matte texture, minimal brushwork, smooth gradients",
-    "contentHints": "pure color field composition exploring emotion and color relationships",
+    "styleModifiers": "color field painting, large flat color blocks, soft or crisp edges, no brushwork, pure hue tension",
+    "contentHints": "米白底上悬着一块暖橙与一块深蓝，边缘微微渗开",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-01"
@@ -343,18 +131,20 @@
     "tags": [
       "绘本",
       "涂鸦",
-      "儿童画",
       "原生",
-      "稚拙",
-      "scribble"
+      "随性",
+      "简笔",
+      "稚气",
+      "doodle"
     ],
     "themes": [
       "动物",
-      "日常",
-      "抽象"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "children's original brushwork illustration, naive irregular hand-drawn lines, crayon and water-based marker traces on textured paper, colours bleeding past outlines, asymmetric composition, large empty negative space, deliberately unpolished, unretouched, raw uneven strokes",
-    "contentHints": "a wobbly little pet beside its cozy home",
+    "styleModifiers": "raw kid doodle, one-stroke figures, unclosed circles, uneven pen pressure, scattered layout, lots of paper",
+    "contentHints": "满纸歪歪扭扭的小人、太阳和花朵，笔压时轻时重",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-02"
@@ -366,18 +156,20 @@
     "tags": [
       "超现实",
       "梦核",
-      "梦境",
-      "柔和",
-      "失序",
-      "dreamcore"
+      "空旷",
+      "失真",
+      "怀旧",
+      "dreamcore",
+      "liminal"
     ],
     "themes": [
+      "抽象",
       "幻想",
       "日常",
-      "抽象"
+      "未来"
     ],
-    "styleModifiers": "dreamcore aesthetic, soft overexposed lighting, low-saturation palette, hazy diffusion, blown-out highlights, pale feathered edges, slightly disordered spatial composition, quiet uncanny mood, subtle surreal incongruity, low contrast, soft focus, fine grain",
-    "contentHints": "a bedroom floating above clouds",
+    "styleModifiers": "dreamcore surrealism, endless empty corridor, shallow water floor, sourceless light, faded pastel",
+    "contentHints": "空荡的浅水池一直延伸到走廊尽头",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-01"
@@ -385,22 +177,24 @@
   {
     "id": "ab-02",
     "title": "拼贴构成",
-    "category": "抽象",
+    "category": "现代主义",
     "tags": [
-      "抽象",
+      "现代主义",
       "拼贴",
-      "剪纸",
-      "手工",
       "构成",
+      "几何",
+      "纸张",
+      "网格",
       "collage"
     ],
     "themes": [
+      "自然",
+      "风景",
       "抽象",
-      "动物",
-      "日常"
+      "幻想"
     ],
-    "styleModifiers": "handmade cut-paper collage, irregular scissor-cut shapes layered and glued, visible scissor marks along edges, soft shadows suggesting paper thickness, deliberately misaligned color blocks, torn deckled fibrous edges, flat frontal composition with no perspective, matte paper texture, subtle glue sheen, muted layered color palette, crisp cut-paper silhouettes, low-relief shadow depth",
-    "contentHints": "a tiny perched creature assembled from layered colored-paper shapes",
+    "styleModifiers": "modernist geometric collage, cut paper rectangles, grid alignment, deliberate offset, limited pure color",
+    "contentHints": "几何色块与照片碎片拼成的抽象构成",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-02"
@@ -411,19 +205,21 @@
     "category": "抽象",
     "tags": [
       "抽象",
-      "流体",
       "水拓",
+      "流体",
       "大理石纹",
+      "湿拓",
       "随机",
-      "fluid"
+      "marbling"
     ],
     "themes": [
-      "抽象",
       "自然",
+      "风景",
+      "抽象",
       "幻想"
     ],
-    "styleModifiers": "fluid art, marbled swirl texture, pigment diffusing on water surface, soft blended colour bands, fine ripple edges, no visible brushstrokes, no outlines, strong sense of flow, organic movement, glossy liquid finish, abstract composition",
-    "contentHints": "a soft swirling vortex of blended colours",
+    "styleModifiers": "ebru marbling, floating ink swirls, feathered veins, thin white separations, paper transfer grain",
+    "contentHints": "红蓝金三色在液面扩散成羽毛状纹样",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-03"
@@ -435,17 +231,20 @@
     "tags": [
       "印象派",
       "点彩",
-      "光斑",
-      "户外",
-      "pointillism"
+      "修拉",
+      "色点",
+      "光学混合",
+      "pointillism",
+      "dots"
     ],
     "themes": [
+      "人物",
       "自然",
       "风景",
-      "日常"
+      "抽象"
     ],
-    "styleModifiers": "Impressionist pointillism, dense small dots of pure colour, optical colour mixing, luminous vibrating natural light, loose unoutlined edges, airy atmospheric depth, warm sunlit palette, broken brushwork texture, soft dappled tonal transitions, high-key luminous composition",
-    "contentHints": "sunlit grassy meadow with soft shadows",
+    "styleModifiers": "pointillism, pure color dots, optical mixing, no outlines, even dot size, luminous shimmer",
+    "contentHints": "河岸上的人群，由密密麻麻的色点构成",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-01"
@@ -455,19 +254,22 @@
     "title": "年画剪纸",
     "category": "民俗",
     "tags": [
+      "民俗",
       "年画",
       "剪纸",
-      "民俗",
-      "喜庆",
-      "folk"
+      "红",
+      "对称",
+      "节庆",
+      "new-year"
     ],
     "themes": [
-      "传统",
       "动物",
-      "日常"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "Chinese folk woodblock print, relief-cut bold outlines, high-saturation red yellow green palette, flat symmetrical composition, decorative motif infill, handmade rubbed ink texture, mottled fibrous paper grain, matte opaque pigment, graphic contour emphasis",
-    "contentHints": "ornamental carp gliding beside lotus blossoms on still water",
+    "styleModifiers": "chinese new year paper-cut, symmetrical red pattern, continuous line, hand-cut edges",
+    "contentHints": "红纸剪出的胖娃娃抱鲤鱼，四周是缠枝花",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-01"
@@ -478,18 +280,21 @@
     "category": "波普",
     "tags": [
       "波普",
-      "漫画",
-      "网点",
+      "拼贴",
+      "报纸",
       "撞色",
-      "pop"
+      "pop-art",
+      "collage",
+      "bold"
     ],
     "themes": [
       "人物",
-      "日常",
+      "自然",
+      "风景",
       "城市"
     ],
-    "styleModifiers": "pop art style, bold black outlines, flat color fills, visible halftone dot texture, high-saturation clashing colors, repeated geometric motifs, comic panel grid layout, commercial poster flat composition, screen-print grain, hard-edged graphic shadows",
-    "contentHints": "an exaggerated comic-style portrait bust, bold graphic panel framing",
+    "styleModifiers": "pop art collage, newsprint halftone, comic panels, product packaging, saturated red yellow blue",
+    "contentHints": "报纸底纹上贴着可乐瓶与漫画对白框",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-01"
@@ -501,21 +306,73 @@
     "tags": [
       "现代主义",
       "立体主义",
-      "几何",
+      "解构",
       "多视角",
-      "分解",
-      "cubism"
+      "切面",
+      "cubism",
+      "fragmented"
     ],
     "themes": [
-      "抽象",
+      "人物",
+      "城市",
       "静物",
-      "幻想"
+      "抽象"
     ],
-    "styleModifiers": "Cubist style, fragmented geometric planes, simultaneous multiple viewpoints, bold outlined contours, flat color fields, flattened compressed space, reassembled spatial relationships, hard edges, angular faceted forms, restrained earthy palette, collage-like planar composition, shallow depth, crisp linear structure",
-    "contentHints": "a chair deconstructed and reassembled into geometric facets",
+    "styleModifiers": "cubist fragmentation, simultaneous viewpoints, faceted planes, muted brown grey, analytic planes",
+    "contentHints": "一把吉他被拆成多视角的几何切面",
     "negative": "",
     "source": "自建",
     "styleKey": "modernist-01"
+  },
+  {
+    "id": "gf-01",
+    "title": "国风水墨",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "水墨",
+      "留白",
+      "浓淡",
+      "宣纸",
+      "ink-wash",
+      "brush"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "chinese ink wash, five tones of ink, vast negative space, flying-white brush, red seal, vertical text",
+    "contentHints": "一角山石与几枝枯荷，其余全是空白",
+    "negative": "photo, realistic, 3d render, western style, bright colors",
+    "source": "自建",
+    "styleKey": "guofeng-ink"
+  },
+  {
+    "id": "wc-01",
+    "title": "透明水彩",
+    "category": "水彩",
+    "tags": [
+      "水彩",
+      "透明水彩",
+      "叠色",
+      "湿画",
+      "通透",
+      "watercolor",
+      "transparent"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "transparent watercolor, layered washes, wet blooms, paper white showing, light quick strokes",
+    "contentHints": "淡蓝与灰紫叠出的天空，边缘有水痕",
+    "negative": "hard edges, 3d render, neon, dark",
+    "source": "自建",
+    "styleKey": "watercolor-soft"
   },
   {
     "id": "cy-03",
@@ -524,47 +381,170 @@
     "tags": [
       "川渝",
       "巴蜀",
-      "火锅",
-      "熊猫",
-      "川剧",
       "市井",
-      "sichuan",
-      "chengdu",
-      "panda"
+      "盆地",
+      "烟火气",
+      "生活",
+      "sichuan"
     ],
     "themes": [
-      "城市",
       "人物",
-      "日常",
-      "传统"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "warm red orange hues, vibrant color palette, rounded lines, soft textures, expressive brushwork, intimate lighting, dynamic composition",
-    "contentHints": "panda eating at hot pot table",
+    "styleModifiers": "sichuan local life, grey-tile wooden houses, bamboo chairs, relaxed figures, muted green and wood",
+    "contentHints": "江边一排老茶铺，竹椅歪斜，雾气从水面升起来",
     "negative": "",
     "source": "自建",
     "styleKey": "chuanyu-03"
+  },
+  {
+    "id": "ol-01",
+    "title": "厚涂油画",
+    "category": "油画",
+    "tags": [
+      "油画",
+      "厚涂",
+      "肌理",
+      "颜料堆叠",
+      "impasto",
+      "thick-paint",
+      "texture"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "impasto oil painting, thick paint ridges, visible palette-knife and brush marks, raking light, rich color",
+    "contentHints": "向日葵的花瓣被颜料堆得凸起，逆光下能看见笔痕",
+    "negative": "flat colors, anime, pixel, neon",
+    "source": "自建",
+    "styleKey": "oil-impasto"
+  },
+  {
+    "id": "mn-01",
+    "title": "极简线稿",
+    "category": "极简",
+    "tags": [
+      "极简",
+      "线稿",
+      "单线",
+      "干净",
+      "留白",
+      "line-art",
+      "minimal"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "minimal line art, single uniform stroke, no fill or shade, highly reduced form, white ground",
+    "contentHints": "一根线画出的咖啡杯与升起的蒸汽",
+    "negative": "colorful, shading, texture, 3d",
+    "source": "自建",
+    "styleKey": "minimal-line"
+  },
+  {
+    "id": "an-01",
+    "title": "日系二次元",
+    "category": "二次元",
+    "tags": [
+      "二次元",
+      "日系",
+      "动漫",
+      "赛璐璐",
+      "高光",
+      "anime",
+      "cel-shading"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "japanese anime cel shading, flat color with hard shadows, glossy hair highlight, large detailed eyes, clean line",
+    "contentHints": "少女站在夏日神社前，头发高光成条状",
+    "negative": "photo, realistic, oil painting, pixel",
+    "source": "自建",
+    "styleKey": "anime-cel"
+  },
+  {
+    "id": "px-01",
+    "title": "像素复古",
+    "category": "像素",
+    "tags": [
+      "像素",
+      "8bit",
+      "复古",
+      "锯齿",
+      "8-bit",
+      "pixel",
+      "retro"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "8-bit pixel art, very low resolution, limited palette, hard jagged edges, grid-aligned, cartridge-era look",
+    "contentHints": "八位机的横版场景：砖块地面、像素小人、血条",
+    "negative": "smooth gradient, realistic, photo",
+    "source": "自建",
+    "styleKey": "pixel-retro"
+  },
+  {
+    "id": "sf-01",
+    "title": "赛博霓虹",
+    "category": "赛博",
+    "tags": [
+      "赛博",
+      "霓虹",
+      "雨夜",
+      "招牌",
+      "反光",
+      "neon",
+      "cyberpunk"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "dense glowing signage, wet reflections, overhead cables, hazy glow, silhouettes",
+    "contentHints": "雨夜窄巷，头顶交错霓虹与电缆，地面全是倒影",
+    "negative": "daylight, rustic, watercolor, pastel",
+    "source": "自建",
+    "styleKey": "cyberpunk-neon"
   },
   {
     "id": "hb-03",
     "title": "彩铅绘本",
     "category": "绘本",
     "tags": [
-      "彩铅",
       "绘本",
-      "儿童插画",
+      "彩铅",
       "柔和",
       "排线",
-      "蜡质",
-      "pencil",
-      "picture-book"
+      "温柔",
+      "soft",
+      "hatching"
     ],
     "themes": [
       "动物",
-      "日常",
-      "幻想"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "color pencil, fine lines, soft brushwork, wax texture, warm color palette, bright lighting, rounded composition, hand-drawn rendering",
-    "contentHints": "a cute little bear",
+    "styleModifiers": "colored pencil illustration, layered hatching, visible paper tooth, soft edges, rounded cute characters",
+    "contentHints": "小女孩抱着兔子坐在窗边，彩铅排线勾出毛茸茸的边缘",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-03"
@@ -577,21 +557,19 @@
       "绘本",
       "简笔",
       "卡通",
-      "圆润",
-      "萌系",
-      "大色块",
-      "粗线条",
-      "cartoon",
-      "simple",
-      "kids-book"
+      "粗线",
+      "平涂",
+      "清晰",
+      "simple"
     ],
     "themes": [
       "动物",
       "人物",
+      "抽象",
       "日常"
     ],
-    "styleModifiers": "bold lines, rounded shapes, flat colors, exaggerated features, vibrant palette, whimsical textures, playful brushwork, simple composition, soft lighting",
-    "contentHints": "animals playing together",
+    "styleModifiers": "simple cartoon line art, uniform bold outline, flat two-color fills, dot eyes, minimal background",
+    "contentHints": "粗线画出的小熊举着一只气球，背景是淡黄纯色",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-04"
@@ -603,21 +581,19 @@
     "tags": [
       "治愈",
       "软萌",
-      "圆滚滚",
-      "可爱",
       "团子",
-      "毛茸茸",
-      "kawaii",
-      "soft",
-      "plush"
+      "圆润",
+      "可爱",
+      "低饱和",
+      "chibi"
     ],
     "themes": [
-      "动物",
-      "日常",
-      "幻想"
+      "人物",
+      "静物",
+      "日常"
     ],
-    "styleModifiers": "soft pastel colors, low saturation, rounded shapes, fluffy texture, warm lighting, gentle brushwork, soothing composition, whimsical rendering",
-    "contentHints": "small ball basking in sunlight",
+    "styleModifiers": "rounded no-neck body, dot eyes and blush, macaron pastel, tiny gestures",
+    "contentHints": "一团奶油色的小生物抱着比自己还大的草莓",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-02"
@@ -628,22 +604,21 @@
     "category": "治愈",
     "tags": [
       "治愈",
+      "静物",
+      "暖光",
+      "日常",
+      "质感",
       "小物",
-      "温暖",
-      "奶油色",
-      "静物感",
-      "安心",
-      "cozy",
-      "warm",
-      "still-life"
+      "cozy"
     ],
     "themes": [
-      "静物",
-      "日常",
-      "自然"
+      "动物",
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "warm creamy colors, soft lighting, delicate textures, gentle brushwork, soothing composition, subtle shading",
-    "contentHints": "steaming milk and bread",
+    "styleModifiers": "cozy still life, warm tungsten or golden hour light, ceramic wood and knit textures, soft round shadows",
+    "contentHints": "木桌上一杯冒热气的可可，旁边搭着毛线毯",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-03"
@@ -655,22 +630,20 @@
     "tags": [
       "治愈",
       "手帐",
-      "贴纸",
-      "手写",
-      "可爱",
       "胶带",
-      "日记",
-      "journal",
-      "planner",
-      "stationery"
+      "贴纸",
+      "拼贴",
+      "记录",
+      "journal"
     ],
     "themes": [
-      "日常",
-      "人物",
-      "静物"
+      "静物",
+      "抽象",
+      "幻想",
+      "日常"
     ],
-    "styleModifiers": "watercolor washes, hand-drawn lines, warm cream palette, soft paper grain, mixed-media layering, gentle lighting, organic handcrafted texture, journal-like composition, relaxed rendering",
-    "contentHints": "page filled with stickers",
+    "styleModifiers": "journal spread, washi tape and stickers, grid paper, handwritten notes, morandi plus highlighter accents",
+    "contentHints": "一页手帐：电影票根、胶带边框、手写的今日心情",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-04"
@@ -682,22 +655,20 @@
     "tags": [
       "梦幻",
       "星云",
-      "银河",
+      "紫红",
       "发光",
-      "渐变",
       "宇宙",
-      "星尘",
-      "nebula",
-      "galaxy",
-      "cosmic"
+      "抽象",
+      "nebula"
     ],
     "themes": [
-      "幻想",
-      "抽象",
-      "自然"
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "cosmic color blending, purple blue pink gradient, luminous particles, soft glow, dreamy ethereal atmosphere, celestial color harmony, smooth luminous rendering, deep-space inspired palette",
-    "contentHints": "swirling star cloud",
+    "styleModifiers": "nebula fantasy, violet and cyan gas clouds, luminous core, dust lanes, deep space depth",
+    "contentHints": "紫红色的星云中浮着一颗发光的星球",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-02"
@@ -709,22 +680,20 @@
     "tags": [
       "梦幻",
       "极光",
-      "梦境",
-      "光带",
+      "绿紫",
       "夜空",
       "雪原",
-      "流动感",
-      "aurora",
-      "dreamy",
-      "polar-night"
+      "流动",
+      "aurora"
     ],
     "themes": [
+      "人物",
       "自然",
       "风景",
-      "幻想"
+      "抽象"
     ],
-    "styleModifiers": "dreamy, ethereal, watercolor, soft brushwork, pastel color palette, gentle lighting, surreal composition, gradient rendering, shimmering texture, celestial inspiration",
-    "contentHints": "Aurora over snowy plain",
+    "styleModifiers": "aurora borealis, green and violet curtains, soft luminous edges, snowfield below, faint ground reflection",
+    "contentHints": "绿色极光在雪原上空摆动，倒影落在冰面上",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-03"
@@ -735,23 +704,21 @@
     "category": "梦幻",
     "tags": [
       "梦幻",
-      "萤火虫",
-      "森林",
-      "发光",
-      "夜晚",
-      "雾气",
+      "萤火",
+      "夏夜",
       "微光",
-      "firefly",
-      "forest",
-      "firefly-glow"
+      "森林",
+      "童话",
+      "fireflies"
     ],
     "themes": [
-      "自然",
       "动物",
-      "幻想"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "dark muted colors, warm yellow glow, soft mist, gentle brushwork, whimsical composition, dreamy lighting, textured rendering",
-    "contentHints": "fireflies on forest path",
+    "styleModifiers": "firefly forest at night, hundreds of yellow-green glow spots, soft halos lighting leaves, humid mist, deep green shadows",
+    "contentHints": "夜晚的竹林里，萤火虫在脚边与树梢间明灭",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-04"
@@ -763,21 +730,20 @@
     "tags": [
       "水彩",
       "花卉",
-      "植物",
-      "清新",
-      "晕染",
-      "花朵",
-      "watercolor",
-      "floral",
-      "botanical"
+      "透明",
+      "柔美",
+      "花瓣",
+      "botanical",
+      "柔和"
     ],
     "themes": [
       "自然",
+      "风景",
       "静物",
-      "风景"
+      "抽象"
     ],
-    "styleModifiers": "watercolor, soft brushstrokes, translucent colors, layered petals, subtle shading, delicate texture, gentle lighting, minimalist composition, loose rendering",
-    "contentHints": "small bouquet of daisies",
+    "styleModifiers": "watercolor florals, wet-on-wet petals, transparent edges, dry-brush stamens, pale wash background",
+    "contentHints": "一枝粉色月季，花瓣边缘几乎是透明的",
     "negative": "",
     "source": "自建",
     "styleKey": "watercolor-02"
@@ -788,22 +754,21 @@
     "category": "水彩",
     "tags": [
       "水彩",
-      "风景写生",
-      "山水",
-      "倒影",
+      "风景",
       "远山",
-      "通透",
-      "watercolor",
+      "空气感",
       "landscape",
-      "waterscape"
+      "atmosphere",
+      "柔和"
     ],
     "themes": [
-      "风景",
       "自然",
-      "城市"
+      "风景",
+      "城市",
+      "幻想"
     ],
-    "styleModifiers": "watercolor, soft brushwork, natural gradient, transparent sky, serene color palette, loose strokes, atmospheric lighting, composition with negative space",
-    "contentHints": "distant mountains over lake",
+    "styleModifiers": "watercolor landscape, atmospheric blue-violet distance, dry foreground strokes, still water reflections",
+    "contentHints": "湖面倒映着淡紫色的远山，水色很轻",
     "negative": "",
     "source": "自建",
     "styleKey": "watercolor-03"
@@ -815,21 +780,20 @@
     "tags": [
       "水彩",
       "速写",
+      "快速",
       "线条",
-      "淡彩",
-      "街景",
-      "随性",
-      "watercolor",
+      "钢笔",
       "sketch",
-      "urban-sketch"
+      "urban"
     ],
     "themes": [
+      "动物",
       "人物",
-      "日常",
-      "城市"
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "watercolor, loose brushstrokes, soft colors, quick layering, spontaneous strokes, expressive lines, subtle texture, gentle lighting, minimalist composition, hand-painted feel",
-    "contentHints": "cozy street corner cafe",
+    "styleModifiers": "watercolor sketch, pen outline, quick loose washes, color spilling past lines, on-location feel",
+    "contentHints": "钢笔勾出的街角咖啡馆，颜色只上了几块",
     "negative": "",
     "source": "自建",
     "styleKey": "watercolor-04"
@@ -839,22 +803,22 @@
     "title": "几何抽象",
     "category": "抽象",
     "tags": [
-      "几何",
       "抽象",
+      "几何",
       "构成",
-      "色块",
-      "秩序",
-      "三角形",
-      "geometric",
-      "abstract",
-      "shapes"
+      "圆",
+      "方",
+      "三角",
+      "平衡"
     ],
     "themes": [
+      "城市",
       "抽象",
-      "静物"
+      "幻想",
+      "游戏"
     ],
-    "styleModifiers": "geometric shapes, ordered composition, pure color relations, rational harmony, flat texture, minimal brushwork, vibrant color palette, balanced lighting",
-    "contentHints": "geometric color blocks",
+    "styleModifiers": "geometric abstraction, primary shapes, flat pure color, strict alignment, balanced tension",
+    "contentHints": "红黄蓝的圆与三角在米色底上构成平衡",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-04"
@@ -864,22 +828,19 @@
     "title": "肌理抽象",
     "category": "抽象",
     "tags": [
-      "肌理",
       "抽象",
-      "颗粒",
-      "材质",
+      "肌理",
+      "厚涂",
       "刮擦",
-      "厚颜料",
-      "texture",
-      "abstract",
-      "tactile"
+      "堆叠",
+      "质感",
+      "texture"
     ],
     "themes": [
-      "抽象",
-      "自然"
+      "抽象"
     ],
-    "styleModifiers": "thick impasto, rough texture, expressive brushwork, layered color palette, dramatic lighting, abstract composition, heavy rendering, gritty grain, cracked surface",
-    "contentHints": "thick textured color block",
+    "styleModifiers": "textured abstraction, palette-knife gouges, sand and plaster mixed media, raking light, earth tones",
+    "contentHints": "灰白厚涂表面被刮出沟壑，像风化的墙",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-05"
@@ -889,23 +850,22 @@
     "title": "达利式超现实",
     "category": "超现实",
     "tags": [
-      "达利",
       "超现实",
-      "变形",
-      "梦境",
+      "达利",
       "融化",
-      "时钟",
-      "dali",
-      "surreal",
-      "melting"
+      "荒诞",
+      "沙漠",
+      "软体",
+      "dali"
     ],
     "themes": [
-      "幻想",
       "人物",
+      "自然",
+      "风景",
       "抽象"
     ],
-    "styleModifiers": "surrealistic painting, soft melting forms, impossible spatial combinations, hyperreal detail, dreamlike distortion, uncanny atmosphere, vivid color, dramatic lighting",
-    "contentHints": "melting clock on tree branch",
+    "styleModifiers": "dali surrealism, melting clocks, drooping forms, infinite desert, long hard shadows",
+    "contentHints": "融化的钟表挂在枯树枝上，远处是空旷荒原",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-02"
@@ -916,23 +876,21 @@
     "category": "超现实",
     "tags": [
       "超现实",
-      "悖论",
-      "空间",
-      "错位",
-      "循环",
-      "透视",
       "埃舍尔",
-      "paradox",
+      "不可能图形",
+      "错视",
+      "递归",
       "escher",
       "impossible"
     ],
     "themes": [
-      "抽象",
-      "幻想",
-      "风景"
+      "人物",
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "surreal, Escher-like, cyclical, impossible geometry, inverted perspective, dizzying, dreamlike, abstract, paradoxical, mind-bending, distorted, looping, stair-like, fragmented, disjointed, unconventional",
-    "contentHints": "endless staircase looping upwards",
+    "styleModifiers": "escher impossible geometry, endless staircase, precise linework, monochrome recursion",
+    "contentHints": "一段向上走的楼梯却回到了原点",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-03"
@@ -946,20 +904,18 @@
       "漂浮",
       "失重",
       "悬浮",
-      "梦境",
-      "失序",
-      "悬浮物",
-      "floating",
-      "weightless",
-      "surreal"
+      "轻盈",
+      "float",
+      "weightless"
     ],
     "themes": [
-      "幻想",
-      "日常",
-      "人物"
+      "动物",
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "soft lighting, gentle shadows, ethereal texture, delicate brushwork, muted color palette, surreal composition, dreamy rendering",
-    "contentHints": "books and teacups floating",
+    "styleModifiers": "weightless surrealism, floating objects and figures, no gravity cues, soft ambient light",
+    "contentHints": "一个人坐在悬空的椅子上读书，茶杯浮在手边",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-04"
@@ -972,19 +928,19 @@
       "国风",
       "写意",
       "山水",
-      "皴擦",
+      "皴法",
       "云雾",
-      "留白",
-      "ink",
-      "shanshui"
+      "意境",
+      "shan-shui"
     ],
     "themes": [
-      "风景",
       "自然",
-      "传统"
+      "风景",
+      "抽象",
+      "幻想"
     ],
-    "styleModifiers": "ink wash, subtle texture, expressive brushwork, muted color palette, soft lighting, atmospheric composition, loose rendering, delicate layering, ethereal effects",
-    "contentHints": "misty mountain scene",
+    "styleModifiers": "freehand shan-shui, layered ink mountains, texture strokes, mist by negative space, three distances",
+    "contentHints": "云雾中的层叠山峰，近处一株孤松",
     "negative": "",
     "source": "自建",
     "styleKey": "guofeng-03"
@@ -997,24 +953,97 @@
       "国风",
       "工笔",
       "花鸟",
-      "精细",
-      "设色",
-      "晕染",
-      "宋画",
-      "gongbi",
-      "fine-brush",
-      "bird-flower"
+      "细线",
+      "重彩",
+      "绢本",
+      "gongbi"
     ],
     "themes": [
-      "自然",
       "动物",
-      "传统"
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "fine brushwork, delicate lines, layered color washes, intricate details, realistic rendering, subtle texture, soft lighting, harmonious color palette",
-    "contentHints": "bird on flower branch",
+    "styleModifiers": "hairline even strokes, layered translucent color, silk ground, sparse composition",
+    "contentHints": "一枝海棠上停着一只绣眼鸟，花瓣层层分染",
     "negative": "",
     "source": "自建",
     "styleKey": "guofeng-04"
+  },
+  {
+    "id": "gf-02",
+    "title": "青绿山水",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "青绿",
+      "石青",
+      "石绿",
+      "金线",
+      "重彩",
+      "层次感"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "blue-green landscape, mineral azurite and malachite, gold outlines, angular peaks, decorative",
+    "contentHints": "石青石绿的重彩山峦，山脊勾着金线",
+    "negative": "photo, realistic, 3d render, western style",
+    "source": "自建",
+    "styleKey": "guofeng-qinglv"
+  },
+  {
+    "id": "cy-01",
+    "title": "川剧脸谱",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "川剧",
+      "脸谱",
+      "变脸",
+      "浓彩",
+      "戏曲",
+      "mask"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "saturated red blue black gold, symmetric bold pattern, ornate headdress, stage light",
+    "contentHints": "黑红金三色的川剧脸谱，额上有一道火焰纹",
+    "negative": "photo, realistic portrait, western makeup, muted colors",
+    "source": "自建",
+    "styleKey": "sichuan-opera"
+  },
+  {
+    "id": "cy-02",
+    "title": "山城夜景",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "山城",
+      "夜景",
+      "层叠",
+      "灯",
+      "嘉陵江",
+      "chongqing"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "stacked buildings, dense warm lights, misty glow, elevated view",
+    "contentHints": "从对岸看山城，灯火在雾气里铺满整片山坡",
+    "negative": "clean minimal, daylight, empty street, muted colors",
+    "source": "自建",
+    "styleKey": "chuanyu-neon"
   },
   {
     "id": "cy-04",
@@ -1022,23 +1051,21 @@
     "category": "川渝",
     "tags": [
       "川渝",
-      "盖碗茶",
+      "盖碗",
       "茶馆",
-      "竹椅",
       "市井",
-      "烟火气",
-      "成都",
-      "teahouse",
-      "teacup",
-      "chengdu"
+      "竹椅",
+      "老成都",
+      "teahouse"
     ],
     "themes": [
-      "日常",
       "人物",
-      "传统"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "warm color palette, relaxed brushwork, soft lighting, serene composition, loose texture, traditional medium, subtle smoke effects, muted tones, organic rendering",
-    "contentHints": "tea on a chair",
+    "styleModifiers": "old sichuan teahouse, bamboo chairs, worn wood tables, gaiwan cups, dust in shafts of light, warm browns",
+    "contentHints": "阳光穿过高窗照在竹椅上，桌上摆着三只盖碗",
     "negative": "",
     "source": "自建",
     "styleKey": "chuanyu-04"
@@ -1050,22 +1077,20 @@
     "tags": [
       "民俗",
       "皮影",
-      "戏台",
-      "剪纸",
-      "透光",
-      "剪影",
-      "民间戏",
-      "puppet",
-      "silhouette",
-      "paper-figure"
+      "镂空",
+      "半透明",
+      "关节",
+      "folk",
+      "留白"
     ],
     "themes": [
-      "传统",
       "人物",
-      "动物"
+      "静物",
+      "抽象",
+      "幻想"
     ],
-    "styleModifiers": "cut-out silhouettes, warm translucent colors, flat forms, rustic stage feel, decorative, paper-like texture, dramatic lighting, traditional composition",
-    "contentHints": "dancing figures on stage",
+    "styleModifiers": "chinese shadow puppet, translucent dyed leather, openwork carving, articulated joints, backlit silhouette",
+    "contentHints": "幕布后一盏灯，皮影人物正在抬手作揖",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-02"
@@ -1078,21 +1103,19 @@
       "民俗",
       "泥塑",
       "彩绘",
+      "圆润",
       "民间",
-      "质朴",
-      "憨态",
-      "陶土",
-      "clay",
-      "folk-art",
-      "ceramic"
+      "clay-painted",
+      "folk"
     ],
     "themes": [
-      "传统",
+      "动物",
       "人物",
-      "动物"
+      "日常",
+      "传统"
     ],
-    "styleModifiers": "folkloric, rounded clay sculpting, high-saturation painted patterns, earthy texture, rustic atmosphere, whimsical brushwork, vibrant color palette, soft lighting, naive composition, detailed rendering",
-    "contentHints": "colorful tiger figurine",
+    "styleModifiers": "painted clay figurine, rounded chunky form, white ground with red green yellow flat color, handmade grain",
+    "contentHints": "彩绘泥人：抱着元宝的胖娃娃，红绿配色",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-03"
@@ -1104,22 +1127,20 @@
     "tags": [
       "民俗",
       "蓝印花布",
-      "扎染",
-      "纹样",
       "靛蓝",
       "白花",
-      "布艺",
+      "纹样",
       "indigo",
-      "batik",
-      "textile"
+      "resist-dye"
     ],
     "themes": [
-      "传统",
+      "动物",
       "自然",
-      "日常"
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "indigo resist-dyed textile pattern, white floral and geometric motifs on deep indigo ground, hand-blocked folk print texture, crisp repeating pattern, matte dyed cloth surface, fresh elegant traditional craft aesthetic",
-    "contentHints": "a blue-and-white resist-dyed cloth with floral patterns",
+    "styleModifiers": "indigo resist-dyed cloth, white pattern on deep blue, slightly bleeding edges, cotton texture",
+    "contentHints": "靛蓝布上印着白色的缠枝牡丹，布面有褶痕",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-04"
@@ -1131,22 +1152,20 @@
     "tags": [
       "古典西画",
       "文艺复兴",
-      "古典",
-      "圣母",
-      "透视",
       "均衡",
-      "达芬奇",
-      "renaissance",
-      "classical",
-      "perspective"
+      "透视",
+      "壁画",
+      "庄严",
+      "renaissance"
     ],
     "themes": [
       "人物",
-      "静物",
-      "传统"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "linear perspective, soft chiaroscuro, elegant figurative, harmonious composition, balanced rendering, classical technique, subtle texture, muted color palette, warm lighting",
-    "contentHints": "Renaissance figure portrait",
+    "styleModifiers": "renaissance painting, symmetrical composition, linear perspective, accurate anatomy, ochre ultramarine olive, even light",
+    "contentHints": "圣母与圣子在拱廊下，两侧人物对称站立",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-02"
@@ -1158,21 +1177,20 @@
     "tags": [
       "古典西画",
       "巴洛克",
-      "戏剧性",
-      "动势",
-      "明暗",
-      "对角线",
+      "戏剧光",
+      "动态",
+      "金色",
       "华丽",
-      "baroque",
-      "dynamic",
-      "tenebrism"
+      "baroque"
     ],
     "themes": [
       "人物",
-      "静物"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "dramatic chiaroscuro, intense contrast, diagonal composition, ornate details, rich emotional tension, bold brushwork, vibrant color palette, dynamic lighting",
-    "contentHints": "dramatic figure scene",
+    "styleModifiers": "baroque painting, tenebrism diagonal light, twisting dynamic figures, billowing drapery, gold and deep red",
+    "contentHints": "圣人被光束击中向后仰倒，衣袍翻飞",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-03"
@@ -1184,22 +1202,20 @@
     "tags": [
       "古典西画",
       "新古典",
-      "理性",
-      "庄重",
+      "严谨",
       "素描",
-      "轮廓线",
-      "典雅",
-      "neoclassical",
-      "classical",
-      "elegant"
+      "克制",
+      "雕塑感",
+      "neoclassical"
     ],
     "themes": [
       "人物",
-      "传统",
-      "静物"
+      "城市",
+      "抽象",
+      "传统"
     ],
-    "styleModifiers": "classical realism, restrained composition, clear outline, solemn atmosphere, muted earth tones, soft lighting, subtle texture, delicate brushwork",
-    "contentHints": "a solemn figure",
+    "styleModifiers": "neoclassical painting, crisp outlines, sculptural forms, cool grey blue and cream, smooth surface, stately pose",
+    "contentHints": "三位身着白袍的女性在石阶上并列站立",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-04"
@@ -1210,22 +1226,21 @@
     "category": "印象派",
     "tags": [
       "印象派",
-      "光色",
-      "瞬间",
-      "外光",
+      "光",
       "笔触",
-      "莫奈",
-      "impression",
-      "monet",
-      "light"
+      "外光",
+      "broken-brush",
+      "light",
+      "明亮"
     ],
     "themes": [
-      "风景",
+      "人物",
       "自然",
-      "日常"
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "impressionist painting, fleeting light, delicate brushstrokes, vibrant colors, airy texture, soft focus, high contrast, warm lighting, expressive composition",
-    "contentHints": "garden corner",
+    "styleModifiers": "impressionist sketch, broken directional strokes, colored shadows, flickering light",
+    "contentHints": "午后水面跳动光斑与游船",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-02"
@@ -1237,22 +1252,20 @@
     "tags": [
       "印象派",
       "后印象",
-      "主观",
-      "色彩",
       "梵高",
+      "厚涂",
       "旋涡",
-      "情感",
-      "post-imp",
-      "van-gogh",
-      "expressive"
+      "swirl",
+      "impasto"
     ],
     "themes": [
-      "风景",
       "人物",
-      "静物"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "expressive brushwork, vibrant colors, swirling lines, exaggerated forms, emotive textures, dynamic composition, intense lighting",
-    "contentHints": "starry night sky",
+    "styleModifiers": "post-impressionist, swirling thick strokes, impasto ridges, saturated complementary color",
+    "contentHints": "星空被画成旋转的蓝色漩涡，下面是村庄",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-03"
@@ -1264,22 +1277,20 @@
     "tags": [
       "印象派",
       "写生",
-      "印象",
-      "户外",
-      "速写",
-      "现场感",
-      "概括",
+      "速写性",
+      "外光",
+      "城市",
       "plein-air",
-      "sketch",
-      "outdoor"
+      "sketch"
     ],
     "themes": [
+      "人物",
+      "自然",
       "风景",
-      "城市",
-      "日常"
+      "城市"
     ],
-    "styleModifiers": "impressionist, outdoor sketch-like brushstrokes, broad color blocks, vivid on-site feel, fresh and bright color tones, loose rendering, natural lighting",
-    "contentHints": "riverbank scene",
+    "styleModifiers": "plein-air oil sketch, unfinished edges, hurried strokes, strong color temperature, urban",
+    "contentHints": "雨后的街角，路人打着伞匆匆走过",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-04"
@@ -1289,23 +1300,22 @@
     "title": "写实油画",
     "category": "油画",
     "tags": [
-      "写实",
       "油画",
+      "写实",
       "细腻",
-      "质感",
       "光影",
-      "逼真",
       "realism",
-      "oil-painting",
-      "detailed"
+      "fine-detail",
+      "glaze"
     ],
     "themes": [
       "人物",
       "静物",
-      "风景"
+      "抽象",
+      "日常"
     ],
-    "styleModifiers": "realistic oil painting, delicate texture, precise rendering, rich color layers, photorealistic lighting, subtle shading, detailed brushwork",
-    "contentHints": "a realistic red apple",
+    "styleModifiers": "realistic oil painting, accurate form, soft and lost edges, translucent glazes, precise highlights",
+    "contentHints": "老人的手放在木桌上，皮肤纹理与光都极细",
     "negative": "",
     "source": "自建",
     "styleKey": "oil-02"
@@ -1316,22 +1326,21 @@
     "category": "油画",
     "tags": [
       "油画",
-      "写生",
-      "色块",
-      "景深",
-      "田野",
-      "开阔",
-      "oil-painting",
+      "风景",
+      "空气",
+      "层次",
       "landscape",
-      "scenery"
+      "atmospheric",
+      "明亮"
     ],
     "themes": [
-      "风景",
       "自然",
-      "城市"
+      "风景",
+      "抽象",
+      "传统"
     ],
-    "styleModifiers": "broad brushstrokes, rich color layers, thick and thin textures, expansive composition, vibrant palette, deep depth of field, expressive rendering",
-    "contentHints": "open field landscape",
+    "styleModifiers": "oil landscape, atmospheric perspective, wet-blended sky, layered depth, loose foreground strokes",
+    "contentHints": "黄昏的河谷，远山灰紫，近处草地金绿",
     "negative": "",
     "source": "自建",
     "styleKey": "oil-03"
@@ -1341,22 +1350,22 @@
     "title": "油画静物",
     "category": "油画",
     "tags": [
-      "静物画",
       "油画",
-      "水果",
-      "布褶",
-      "陶罐",
-      "光影",
+      "静物",
+      "桌面",
+      "光",
+      "质感",
       "still-life",
-      "oil-painting",
-      "classic"
+      "objects"
     ],
     "themes": [
       "静物",
+      "抽象",
+      "幻想",
       "日常"
     ],
-    "styleModifiers": "thick impasto, classical composition, soft lighting, warm color palette, intricate folds, textured brushwork, realistic rendering, muted tones, subtle shading",
-    "contentHints": "fruit on a plate",
+    "styleModifiers": "oil still life, single window light, strong material contrast, ceramic fruit and linen, dark background",
+    "contentHints": "陶罐、切开的石榴与一块亚麻布，光从左边来",
     "negative": "",
     "source": "自建",
     "styleKey": "oil-04"
@@ -1366,23 +1375,22 @@
     "title": "Q版二次元",
     "category": "二次元",
     "tags": [
-      "Q版",
       "二次元",
-      "萌系",
-      "大头",
-      "二头身",
+      "Q版",
+      "三头身",
       "可爱",
       "chibi",
-      "anime",
+      "chibi-style",
       "cute"
     ],
     "themes": [
       "人物",
-      "动物",
+      "抽象",
+      "幻想",
       "日常"
     ],
-    "styleModifiers": "rounded shapes, bright flat colors, exaggerated expressions, cartoonish proportions, smooth textures, vibrant lighting, dynamic composition, bold brushwork, pastel color palette, whimsical rendering",
-    "contentHints": "little witch character",
+    "styleModifiers": "chibi anime, 2-3 heads tall, oversized head, exaggerated pose, pastel palette",
+    "contentHints": "三头身的小骑士举着比自己还高的剑",
     "negative": "",
     "source": "自建",
     "styleKey": "anime-02"
@@ -1392,23 +1400,22 @@
     "title": "治愈番二次元",
     "category": "二次元",
     "tags": [
-      "治愈番",
       "二次元",
-      "清新",
-      "日常感",
-      "光影",
-      "番剧",
-      "anime",
-      "daily-life",
-      "healing"
+      "治愈番",
+      "生活",
+      "柔光",
+      "温暖",
+      "soft",
+      "柔和"
     ],
     "themes": [
       "人物",
-      "日常",
-      "自然"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "soft pastel colors, gentle lighting, delicate shading, warm textures, serene composition, subtle brushwork, soothing color palette, calming atmosphere",
-    "contentHints": "sunny classroom after school",
+    "styleModifiers": "slice-of-life anime, warm afternoon light, relaxed expressions, detailed everyday props, soft warm shadows",
+    "contentHints": "放学后的教室，夕阳把桌椅照成橙色",
     "negative": "",
     "source": "自建",
     "styleKey": "anime-03"
@@ -1420,22 +1427,20 @@
     "tags": [
       "二次元",
       "复古",
-      "动漫",
+      "八十年代",
       "赛璐璐",
-      "90年代",
-      "怀旧",
-      "色差",
+      "颗粒",
       "retro-anime",
-      "cel",
-      "90s"
+      "80s"
     ],
     "themes": [
       "人物",
-      "幻想",
-      "游戏"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "hand-painted cel-shaded texture, subtle color variation, nostalgic color palette, clear lines, retro composition, soft lighting, vintage rendering",
-    "contentHints": "anime character portrait",
+    "styleModifiers": "eighties cel animation, saturated film-like color, visible cel texture, soft focus, hand-painted sky",
+    "contentHints": "八十年代的机甲动画截图，天空是手绘渐变",
     "negative": "",
     "source": "自建",
     "styleKey": "anime-04"
@@ -1445,23 +1450,22 @@
     "title": "等距像素",
     "category": "像素",
     "tags": [
-      "等距",
       "像素",
-      "2.5D",
-      "建筑",
-      "地图",
-      "网格",
+      "等距",
+      "斜45度",
+      "场景",
       "isometric",
       "pixel",
-      "game-map"
+      "diorama"
     ],
     "themes": [
-      "游戏",
       "城市",
-      "幻想"
+      "幻想",
+      "日常",
+      "游戏"
     ],
-    "styleModifiers": "pixel art, 2.5D perspective, grid-aligned, low-resolution, textured, vibrant colors, uniform lighting, geometric composition, detailed rendering",
-    "contentHints": "small pixel town",
+    "styleModifiers": "isometric pixel art, 2:1 dimetric view, tile grid, small diorama",
+    "contentHints": "斜四十五度的像素小镇，屋顶与街道呈菱形排列",
     "negative": "",
     "source": "自建",
     "styleKey": "pixel-02"
@@ -1473,21 +1477,20 @@
     "tags": [
       "像素",
       "场景",
-      "地图",
-      "背景",
-      "村庄",
-      "游戏感",
-      "pixel-art",
+      "氛围",
+      "夜景",
+      "pixel-scene",
       "background",
-      "scene"
+      "怀旧"
     ],
     "themes": [
-      "游戏",
+      "自然",
       "风景",
-      "城市"
+      "城市",
+      "抽象"
     ],
-    "styleModifiers": "pixel art, game map style, bright colors, pixelated textures, digital rendering, grid-based composition, vibrant lighting",
-    "contentHints": "village scene",
+    "styleModifiers": "pixel art scene, broad color fields, sparse highlight pixels, atmospheric light dots, parallax depth",
+    "contentHints": "像素风的雨夜街道，霓虹倒影在积水里",
     "negative": "",
     "source": "自建",
     "styleKey": "pixel-03"
@@ -1499,21 +1502,20 @@
     "tags": [
       "像素",
       "角色",
-      "头像",
-      "像素画",
-      "五官",
-      "块面",
+      "小人",
+      "侧身",
       "sprite",
-      "pixel",
-      "avatar"
+      "可爱",
+      "cute"
     ],
     "themes": [
       "人物",
-      "动物",
-      "游戏"
+      "静物",
+      "抽象",
+      "幻想"
     ],
-    "styleModifiers": "pixelated, large-scale, blocky features, high contrast, simplified forms, bold lines, vibrant colors, dramatic lighting, abstract composition, digital rendering",
-    "contentHints": "pixel art character portrait",
+    "styleModifiers": "16-32 px tall, clear silhouette, two-tone shading, exaggerated idle pose",
+    "contentHints": "一个 24 像素高的骑士 sprite，举盾侧身站立",
     "negative": "",
     "source": "自建",
     "styleKey": "pixel-04"
@@ -1525,21 +1527,20 @@
     "tags": [
       "赛博",
       "机甲",
-      "科技",
-      "装甲",
+      "重装",
       "机械",
-      "霓虹",
+      "涂装",
       "mecha",
-      "cyberpunk",
-      "robot"
+      "cyber"
     ],
     "themes": [
+      "抽象",
+      "幻想",
       "未来",
-      "人物",
       "游戏"
     ],
-    "styleModifiers": "cyberpunk, metallic armor, neon-lit, industrial feel, mechanical details, glowing pipes, futuristic, high-tech, dark alleys, moody lighting, sharp lines, bold colors",
-    "contentHints": "neon lit robot",
+    "styleModifiers": "cyber mecha, segmented armor, exposed hydraulics and vents, stencil markings, glowing joints, huge scale",
+    "contentHints": "一台重装机甲停在维修架上，胸口指示灯闪红光",
     "negative": "",
     "source": "自建",
     "styleKey": "cyber-02"
@@ -1549,22 +1550,22 @@
     "title": "赛博义体",
     "category": "赛博",
     "tags": [
-      "义体",
       "赛博",
-      "改造",
-      "机械",
-      "义肢",
-      "植入",
+      "义体",
+      "改装",
+      "发光纹路",
+      "人体",
       "cyborg",
-      "cyberpunk",
       "implant"
     ],
     "themes": [
       "人物",
-      "未来"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "cyberpunk, metallic, mechanical, futuristic, precise, cold, industrial, high-tech, digital, synthetic, robotic, intricate details, neon lighting, dark composition, sharp rendering",
-    "contentHints": "person with mechanical limbs",
+    "styleModifiers": "cyborg implants, metal collars and screws, subcutaneous glowing circuits, matte metal and plastic, clinical precision",
+    "contentHints": "手臂的机械接口处透出青色光，周围皮肤有电路纹",
     "negative": "",
     "source": "自建",
     "styleKey": "cyber-03"
@@ -1574,23 +1575,22 @@
     "title": "赛博故障",
     "category": "赛博",
     "tags": [
-      "故障",
       "赛博",
-      "数据",
-      "失真",
-      "扫描线",
-      "RGB分离",
+      "故障",
+      "错位",
+      "色差",
+      "撕裂",
       "glitch",
-      "cyberpunk",
-      "distortion"
+      "rgb-split"
     ],
     "themes": [
-      "抽象",
-      "未来",
-      "幻想"
+      "动物",
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "glitch art, digital distortion, pixelated, scan lines, RGB separation, distorted, torn, futuristic, neon, high-tech, abstract, fragmented, chaotic, vibrant, dark",
-    "contentHints": "distorted face",
+    "styleModifiers": "cyber glitch, horizontal tearing, rgb channel split, block corruption, scanlines, cold noise",
+    "contentHints": "人像被横向撕开，边缘出现红蓝重影与色块",
     "negative": "",
     "source": "自建",
     "styleKey": "cyber-04"
@@ -1602,22 +1602,20 @@
     "tags": [
       "现代主义",
       "野兽派",
-      "色彩",
-      "大胆",
-      "马蒂斯",
       "纯色",
-      "笔触",
+      "平涂",
+      "大胆",
       "fauvism",
-      "matisse",
-      "bold-color"
+      "saturated"
     ],
     "themes": [
       "人物",
-      "静物",
-      "风景"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "bold brushstrokes, vibrant color palette, flat matte finish, expressive textures, abstract composition, dynamic lighting, geometric rendering, bold color contrasts, emotive strokes",
-    "contentHints": "vibrant portrait",
+    "styleModifiers": "fauvist painting, arbitrary saturated color, flat broad brushwork, orange interior",
+    "contentHints": "绿色脸庞的女人坐在橙红色房间里",
     "negative": "",
     "source": "自建",
     "styleKey": "modernist-02"
@@ -1629,22 +1627,20 @@
     "tags": [
       "现代主义",
       "表现主义",
-      "情感",
       "扭曲",
-      "呐喊",
-      "粗笔触",
-      "不安",
-      "expression",
-      "emotional",
-      "distorted"
+      "情绪",
+      "粗笔",
+      "distortion",
+      "anguish"
     ],
     "themes": [
       "人物",
-      "抽象",
-      "幻想"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "distorted forms, expressive brushstrokes, vibrant colors, intense lighting, abstract composition, emotive rendering, heavy textures, dynamic movement",
-    "contentHints": "twisted human face",
+    "styleModifiers": "expressionist painting, distorted angular figures, tilted space, harsh scraping strokes, blood red",
+    "contentHints": "尖叫的人站在倾斜街道上，天空血红",
     "negative": "",
     "source": "自建",
     "styleKey": "modernist-03"
@@ -1654,23 +1650,22 @@
     "title": "丝网波普",
     "category": "波普",
     "tags": [
-      "丝网",
       "波普",
-      "印刷",
-      "沃霍尔",
-      "网点",
-      "重复",
+      "丝网印刷",
+      "套色",
+      "错位",
       "silkscreen",
-      "pop-art",
-      "warhol"
+      "pop",
+      "offset-print"
     ],
     "themes": [
       "人物",
-      "日常",
-      "城市"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "silkscreen printing, flat color blocks, high saturation, repetitive patterns, industrial texture, bold brushwork, vibrant color palette, grid composition",
-    "contentHints": "repeated portrait arrangement",
+    "styleModifiers": "silkscreen pop art, fluorescent flat color, misregistered layers, high-contrast photo, coarse halftone",
+    "contentHints": "荧光粉与黄套印的人像，套色边缘错开一格",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-02"
@@ -1680,23 +1675,22 @@
     "title": "漫画波普",
     "category": "波普",
     "tags": [
-      "漫画",
       "波普",
+      "漫画",
       "分格",
       "网点",
       "拟声词",
-      "描边",
       "comic",
-      "pop-art",
       "halftone"
     ],
     "themes": [
       "人物",
-      "城市",
-      "日常"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "comic book pop, bold black outlines, print dot texture, exaggerated rendering, commercial poster feel, graphic composition, vibrant color palette, high contrast lighting",
-    "contentHints": "comic panel scene",
+    "styleModifiers": "american comic, bold ink outlines, halftone shading, panel layout, speech bubbles, action lines",
+    "contentHints": "分格画面里英雄挥拳，旁边跳出爆炸拟声词",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-03"
@@ -1706,23 +1700,22 @@
     "title": "荧光波普",
     "category": "波普",
     "tags": [
-      "荧光",
       "波普",
-      "撞色",
+      "荧光",
       "高饱和",
-      "荧光色",
-      "炫目",
-      "neon",
-      "pop-art",
-      "fluorescent"
+      "撞色",
+      "夜光",
+      "fluorescent",
+      "neon"
     ],
     "themes": [
-      "抽象",
-      "人物",
-      "城市"
+      "自然",
+      "风景",
+      "城市",
+      "静物"
     ],
-    "styleModifiers": "neon color palette, high saturation, flat brushstrokes, bold contrasts, graphic patterns, vibrant textures, dynamic composition, abstract rendering",
-    "contentHints": "vibrant pop pattern",
+    "styleModifiers": "fluorescent pop, acid pink green blue on black, simple bold shapes, glow edges, high energy",
+    "contentHints": "黑色背景上漂浮着荧光粉的星星与闪电",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-04"
@@ -1734,20 +1727,20 @@
     "tags": [
       "极简",
       "几何",
-      "构成",
-      "秩序",
-      "比例",
-      "留白",
-      "minimal",
+      "基本形",
+      "网格",
       "geometric",
-      "composition"
+      "minimal",
+      "grid"
     ],
     "themes": [
-      "抽象",
+      "自然",
+      "风景",
+      "城市",
       "静物"
     ],
-    "styleModifiers": "minimalist, geometric, restrained color palette, strict proportions, ample negative space, modern, clean lines, simple shapes, subtle texture, soft lighting, balanced composition",
-    "contentHints": "simple geometric forms",
+    "styleModifiers": "minimal geometry, one or two primitives, precise placement, generous white space, two colors",
+    "contentHints": "米白背景上一个正圆和一条细横线，偏左上",
     "negative": "",
     "source": "自建",
     "styleKey": "minimal-02"
@@ -1759,21 +1752,20 @@
     "tags": [
       "极简",
       "单色",
-      "黑白",
-      "对比",
-      "剪影",
-      "克制",
+      "同色系",
+      "层次",
+      "安静",
       "monochrome",
-      "minimal",
-      "black-white"
+      "tone-on-tone"
     ],
     "themes": [
-      "抽象",
-      "静物",
-      "人物"
+      "自然",
+      "风景",
+      "城市",
+      "静物"
     ],
-    "styleModifiers": "minimalist, monochromatic, high contrast, simple shapes, pure forms, subtle texture, soft lighting, empty space, clean composition, delicate brushwork, muted color palette",
-    "contentHints": "single color silhouette",
+    "styleModifiers": "monochrome minimal, single hue value shifts, flat surface, even light, quiet restraint",
+    "contentHints": "整幅灰蓝色，只有深浅不同的几块面",
     "negative": "",
     "source": "自建",
     "styleKey": "minimal-03"
@@ -1783,23 +1775,22 @@
     "title": "一笔画",
     "category": "极简",
     "tags": [
-      "一笔画",
-      "连续",
-      "线条",
       "极简",
-      "韵律",
-      "轮廓",
+      "一笔",
+      "连贯",
+      "单线",
+      "随性",
       "one-line",
-      "minimal",
-      "line"
+      "continuous"
     ],
     "themes": [
+      "动物",
       "人物",
-      "日常",
-      "动物"
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "continuous line, minimalist, flowing, concise, rhythmic, simplified, monoline, fluid, smooth, delicate, refined, subtle, elegant, sparse, economic, expressive",
-    "contentHints": "small cat outline",
+    "styleModifiers": "one-line drawing, single unbroken stroke, pressure variation, visible start and end, flat background",
+    "contentHints": "一条线绕出一张人脸，中途不断笔",
     "negative": "",
     "source": "自建",
     "styleKey": "minimal-04"
@@ -1809,23 +1800,22 @@
     "title": "拼贴绘本",
     "category": "绘本",
     "tags": [
-      "拼贴",
       "绘本",
-      "纸艺",
-      "艾瑞卡尔",
-      "撕纸",
-      "毛毛虫",
-      "collage",
-      "picture-book",
-      "eric-carle"
+      "拼贴",
+      "纸片",
+      "层叠",
+      "手工",
+      "纹理",
+      "collage"
     ],
     "themes": [
       "动物",
-      "自然",
-      "幻想"
+      "人物",
+      "抽象",
+      "日常"
     ],
-    "styleModifiers": "collage texture, layered paper, naive handwork, vibrant colors, bold brushstrokes, playful composition, expressive rendering",
-    "contentHints": "colorful caterpillar",
+    "styleModifiers": "paper collage illustration, scissor-cut edges, layered shadows, newsprint texture, handmade",
+    "contentHints": "用报纸、色纸剪出的森林和小鹿，粘成有厚度的场景",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-05"
@@ -1837,21 +1827,20 @@
     "tags": [
       "治愈",
       "森林",
-      "林间",
-      "温馨",
-      "小屋",
-      "暖绿",
-      "woodland",
-      "forest",
-      "cozy"
+      "绿意",
+      "光斑",
+      "安静",
+      "自然",
+      "forest"
     ],
     "themes": [
       "动物",
       "自然",
-      "幻想"
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "soft warm green tones, fluffy textures, gentle brushwork, serene lighting, cozy composition, whimsical rendering",
-    "contentHints": "forest with small fox",
+    "styleModifiers": "quiet forest, tall trunks, dappled sunlight, layered greens with warm highlights, light haze",
+    "contentHints": "清晨的杉树林，光柱穿过薄雾落在苔藓上",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-05"
@@ -1863,22 +1852,20 @@
     "tags": [
       "梦幻",
       "深海",
-      "发光",
-      "水母",
-      "荧光",
-      "幽蓝",
-      "海洋",
-      "glow",
+      "生物发光",
+      "蓝绿",
+      "幽暗",
       "deep-sea",
-      "ocean-glow"
+      "glow"
     ],
     "themes": [
-      "幻想",
+      "动物",
       "自然",
-      "动物"
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "dark blues, glowing accents, soft brushwork, ethereal lighting, dreamy composition, vibrant purple hues, shimmering texture",
-    "contentHints": "glowing jellyfish in deep sea",
+    "styleModifiers": "bioluminescent deep sea, near-black blue water, cyan and violet glow, translucent bodies, drifting particles",
+    "contentHints": "一只半透明的水母在深蓝海水中缓缓发光",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-05"
@@ -1889,22 +1876,21 @@
     "category": "水彩",
     "tags": [
       "水彩",
-      "萌宠",
-      "小猫",
-      "小狗",
-      "晕染",
-      "柔和",
-      "watercolor",
+      "宠物",
+      "柔软",
+      "毛发",
       "pet",
-      "cute-animal"
+      "watercolor",
+      "fluffy"
     ],
     "themes": [
       "动物",
-      "日常",
-      "自然"
+      "人物",
+      "幻想",
+      "日常"
     ],
-    "styleModifiers": "watercolor, transparent wash, soft brushwork, pastel color palette, gentle lighting, whimsical composition, loose rendering",
-    "contentHints": "cute little kitten",
+    "styleModifiers": "watercolor pet portrait, dry-brush fur, soft wet edges, sharp eye highlights, pale wash background",
+    "contentHints": "一只橘猫蜷在浅黄的水彩晕里，胡须根根分明",
     "negative": "",
     "source": "自建",
     "styleKey": "watercolor-05"
@@ -1917,21 +1903,19 @@
       "国风",
       "敦煌",
       "壁画",
+      "土红",
+      "剥落",
       "飞天",
-      "藻井",
-      "矿物色",
-      "斑驳",
-      "dunhuang",
-      "mural",
-      "fresco"
+      "dunhuang"
     ],
     "themes": [
-      "传统",
       "人物",
-      "动物"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "mineral color palette, faded texture, classic patterns, solemn composition, luxurious rendering, subtle brushwork, muted lighting",
-    "contentHints": "Dunhuang flying figure dancing",
+    "styleModifiers": "dunhuang mural, mineral earth red and malachite, peeling aged surface, flying apsaras, dense ornament",
+    "contentHints": "斑驳的墙面上，飞天衣带飘举",
     "negative": "",
     "source": "自建",
     "styleKey": "guofeng-05"
@@ -1943,22 +1927,20 @@
     "tags": [
       "川渝",
       "火锅",
-      "川味",
-      "麻辣",
+      "红油",
+      "沸腾",
       "市井",
-      "九宫格",
-      "热气",
-      "hotpot",
-      "sichuan",
-      "spicy"
+      "辣",
+      "hotpot"
     ],
     "themes": [
-      "日常",
-      "人物",
-      "城市"
+      "自然",
+      "风景",
+      "静物",
+      "日常"
     ],
-    "styleModifiers": "vibrant colors, dynamic brushwork, bold textures, steamy lighting, expressive composition, loose rendering, warm color palette, energetic technique",
-    "contentHints": "boiling hot pot",
+    "styleModifiers": "bubbling red oil, nine-grid copper pot, chili and peppercorn, steam, warm glossy light",
+    "contentHints": "红油翻滚的九宫格火锅冒着白汽，周围是一圈小碟",
     "negative": "",
     "source": "自建",
     "styleKey": "chuanyu-05"
@@ -1970,22 +1952,20 @@
     "tags": [
       "民俗",
       "糖画",
-      "糖人",
-      "民间",
-      "街头",
-      "金黄",
-      "手工艺",
-      "sugar",
-      "candy",
-      "folk-craft"
+      "琥珀",
+      "透亮",
+      "拉丝",
+      "糖艺",
+      "amber"
     ],
     "themes": [
-      "传统",
       "动物",
-      "日常"
+      "人物",
+      "静物",
+      "抽象"
     ],
-    "styleModifiers": "golden sugar-syrup line work, glossy translucent caramel texture, fluid poured lines, warm amber highlights, crisp contour drawing, folk craft aesthetic, nostalgic handmade market feel",
-    "contentHints": "a candy-sugar dragon figure",
+    "styleModifiers": "chinese sugar painting, molten amber sugar lines, translucent, fine drawn strands, glossy highlights",
+    "contentHints": "石板上一条琥珀色糖龙，糖丝拉到最细处几乎透明",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-05"
@@ -1997,22 +1977,20 @@
     "tags": [
       "古典西画",
       "洛可可",
-      "华丽",
+      "柔美",
       "粉彩",
-      "繁复",
-      "曲线",
       "宫廷",
-      "rococo",
-      "ornate",
-      "pastel"
+      "轻盈",
+      "rococo"
     ],
     "themes": [
+      "动物",
       "人物",
-      "静物",
-      "传统"
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "soft pastel colors, intricate ornaments, delicate curves, romantic lighting, luxurious textures, whimsical brushwork, ornate details, dreamy composition, elegant rendering",
-    "contentHints": "elegant lady portrait",
+    "styleModifiers": "rococo painting, pastel pink mint and gold, delicate poses, curling ornament, soft dappled garden light",
+    "contentHints": "秋千上的少女踢掉一只鞋，裙摆在粉绿色花园里扬起",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-05"
@@ -2023,22 +2001,21 @@
     "category": "印象派",
     "tags": [
       "印象派",
-      "印象",
-      "人像",
-      "光色",
-      "柔和",
-      "朦胧",
       "肖像",
-      "impression",
+      "柔光",
+      "肤色",
       "portrait",
-      "soft-light"
+      "soft-light",
+      "bokeh"
     ],
     "themes": [
       "人物",
-      "日常"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "soft light and shadow, blurry brushstrokes, vibrant colors, natural lighting, loose composition, expressive rendering, impressionist technique",
-    "contentHints": "girl in sunlight",
+    "styleModifiers": "impressionist portrait, dappled light, color-blocked flesh tones, loose background",
+    "contentHints": "树荫下的少女，脸上落着斑驳的光",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-05"
@@ -2049,21 +2026,19 @@
     "category": "油画",
     "tags": [
       "油画",
-      "肖像",
-      "厚涂",
-      "肌肤",
-      "光影",
-      "端庄",
-      "oil-painting",
+      "人物",
+      "肤色",
+      "神态",
       "portrait",
-      "figure"
+      "flesh-tones",
+      "柔和"
     ],
     "themes": [
       "人物",
-      "静物"
+      "日常"
     ],
-    "styleModifiers": "thick impasto texture, subtle light and shadow, rich color layers, formal composition, realistic rendering, oil painting medium, expressive brushwork, muted color palette, dramatic lighting",
-    "contentHints": "portrait of a person",
+    "styleModifiers": "oil portrait, layered warm and cool flesh tones, focused gaze, grey ground",
+    "contentHints": "年轻男子的侧脸，鼻梁被一束光切开",
     "negative": "",
     "source": "自建",
     "styleKey": "oil-05"
@@ -2075,20 +2050,20 @@
     "tags": [
       "抽象",
       "线条",
-      "涂鸦",
-      "表现",
+      "连续",
+      "流动",
+      "单色",
       "节奏",
-      "交织",
-      "line-art",
-      "abstract",
-      "scribble"
+      "line"
     ],
     "themes": [
+      "城市",
       "抽象",
-      "幻想"
+      "幻想",
+      "未来"
     ],
-    "styleModifiers": "expressive brushstrokes, vibrant color palette, dynamic composition, rhythmic patterns, abstract textures, free-flowing lines, mixed media technique, bold rendering",
-    "contentHints": "colorful layered lines",
+    "styleModifiers": "gestural line abstraction, continuous curves, brush pressure variation, single ink color, rhythmic",
+    "contentHints": "一条连续的墨线在纸上盘绕成漩涡",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-06"
@@ -2098,23 +2073,22 @@
     "title": "马格利特式",
     "category": "超现实",
     "tags": [
-      "马格利特",
       "超现实",
-      "悖论",
-      "云朵",
-      "悬浮",
-      "冷静",
+      "马格利特",
+      "遮蔽",
+      "错位",
+      "礼帽",
       "magritte",
-      "surreal",
-      "cloud"
+      "displacement"
     ],
     "themes": [
-      "幻想",
-      "人物",
-      "风景"
+      "动物",
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "surreal, dreamy, ethereal, soft brushwork, muted color palette, subtle lighting, paradoxical composition, eerie rendering",
-    "contentHints": "clouds floating in a room",
+    "styleModifiers": "magritte surrealism, displaced everyday objects, crisp realistic rendering",
+    "contentHints": "戴礼帽的男人，脸被一只漂浮的青苹果挡住",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-05"
@@ -2127,21 +2101,19 @@
       "现代主义",
       "未来主义",
       "速度",
-      "动感",
+      "运动",
+      "重叠",
       "机械",
-      "叠影",
-      "疾驰",
-      "futurism",
-      "speed",
-      "motion"
+      "futurism"
     ],
     "themes": [
-      "未来",
-      "城市",
-      "抽象"
+      "人物",
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "futuristic, dynamic brushwork, metallic texture, high-contrast lighting, abstract composition, expressive rendering, speed lines, kinetic energy",
-    "contentHints": "train in motion",
+    "styleModifiers": "futurist painting, overlapping motion trails, radiating force lines, dynamic diagonals, metallic palette",
+    "contentHints": "奔跑的人被画成层层重叠的残影",
     "negative": "",
     "source": "自建",
     "styleKey": "modernist-04"
@@ -2151,23 +2123,22 @@
     "title": "复古波普",
     "category": "波普",
     "tags": [
-      "复古",
       "波普",
-      "海报",
+      "复古",
+      "六十年代",
       "印刷",
-      "50年代",
-      "怀旧",
-      "retro-pop",
-      "poster",
-      "vintage"
+      "halftone",
+      "vintage-pop",
+      "retro"
     ],
     "themes": [
       "人物",
-      "日常",
-      "城市"
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "vintage color palette, distressed printing texture, bold typography, nostalgic lighting, retro composition, gritty brushwork, faded rendering",
-    "contentHints": "retro poster girl",
+    "styleModifiers": "sixties retro pop, aged paper tone, visible halftone, slight misregistration, round motifs",
+    "contentHints": "橙红底上的圆形人像与放射状线条，带网点",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-05"
@@ -2177,23 +2148,22 @@
     "title": "负空间",
     "category": "极简",
     "tags": [
-      "负空间",
       "极简",
-      "留白",
+      "负空间",
+      "双关",
       "图形",
-      "双重意象",
-      "巧思",
-      "negative",
-      "minimal",
-      "optical"
+      "创意",
+      "光影",
+      "构图"
     ],
     "themes": [
-      "抽象",
+      "动物",
       "人物",
-      "动物"
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "minimalist, monochromatic, high contrast, subtle texture, simple composition, negative space, clever use of whitespace, low detail rendering, abstract forms",
-    "contentHints": "face in negative space",
+    "styleModifiers": "negative space design, figure-ground ambiguity, one shape two readings, precise outline, two colors",
+    "contentHints": "一个杯子的把手同时是两张侧脸的分界",
     "negative": "",
     "source": "自建",
     "styleKey": "minimal-05"
@@ -2203,23 +2173,22 @@
     "title": "奇幻二次元",
     "category": "二次元",
     "tags": [
-      "奇幻",
       "二次元",
+      "奇幻",
       "魔法",
-      "冒险",
       "光效",
       "华丽",
       "fantasy",
-      "anime",
-      "magic"
+      "glow"
     ],
     "themes": [
-      "幻想",
       "人物",
-      "游戏"
+      "自然",
+      "风景",
+      "幻想"
     ],
-    "styleModifiers": "vibrant colors, cel-shading, dynamic brushwork, intricate textures, dramatic lighting, ornate composition, detailed rendering",
-    "contentHints": "magical girl with sword",
+    "styleModifiers": "fantasy anime, magic circles, glowing particles, elaborate costume, bloom and light trails, saturated",
+    "contentHints": "魔法师在发光法阵中央抬手，光粒向上飘",
     "negative": "",
     "source": "自建",
     "styleKey": "anime-05"
@@ -2232,20 +2201,18 @@
       "像素",
       "表情",
       "图标",
-      "贴纸",
-      "逗趣",
-      "聊天",
-      "pixel",
-      "emoji",
-      "sticker"
+      "小尺寸",
+      "情绪",
+      "pixel-emoji",
+      "icon"
     ],
     "themes": [
-      "游戏",
-      "人物",
-      "动物"
+      "幻想",
+      "日常",
+      "游戏"
     ],
-    "styleModifiers": "pixel art, coarse grain, simple shapes, bright colors, bold lines, flat composition, low-resolution rendering, playful textures",
-    "contentHints": "row of emoticon stickers",
+    "styleModifiers": "pixel emoji, 16x16 or 32x32, only identifying features, high contrast, exaggerated emotion",
+    "contentHints": "一排 16×16 的像素表情：笑、哭、怒、惊",
     "negative": "",
     "source": "自建",
     "styleKey": "pixel-05"
@@ -2256,22 +2223,21 @@
     "category": "赛博",
     "tags": [
       "赛博",
-      "城市夜景",
-      "霓虹",
-      "雨夜",
-      "巨型建筑",
-      "潮湿",
-      "cyberpunk",
-      "city",
-      "neon"
+      "城市",
+      "巨构",
+      "雾",
+      "层叠",
+      "megacity",
+      "fog"
     ],
     "themes": [
+      "自然",
+      "风景",
       "城市",
-      "未来",
-      "人物"
+      "幻想"
     ],
-    "styleModifiers": "neon lights, dark alleys, wet pavement, futuristic architecture, bold brushwork, vibrant color palette, high contrast lighting, dynamic composition, detailed rendering",
-    "contentHints": "rainy night cityscape",
+    "styleModifiers": "cyber megacity, extreme vertical density, fog-shrouded tops, aerial transit, blue-violet with neon accents",
+    "contentHints": "从街道仰视，楼群消失在紫蓝色的雾里",
     "negative": "",
     "source": "自建",
     "styleKey": "cyber-05"
@@ -2281,23 +2247,22 @@
     "title": "水粉绘本",
     "category": "绘本",
     "tags": [
-      "水粉",
       "绘本",
-      "不透明",
-      "扁平",
-      "明快",
-      "儿童插画",
+      "水粉",
+      "厚涂",
+      "哑光",
+      "覆盖",
       "gouache",
-      "picture-book",
-      "flat-color"
+      "matte"
     ],
     "themes": [
-      "动物",
       "人物",
-      "日常"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "opaque watercolor, flat color blocks, soft texture, bright color palette, classic composition, gentle brushwork, whimsical lighting, children's book rendering",
-    "contentHints": "little bear and rabbit",
+    "styleModifiers": "gouache storybook painting, opaque matte color, visible but tidy brushwork, flat color blocks, warm retro feel",
+    "contentHints": "水粉画的小镇集市，色块厚实，光从侧面来",
     "negative": "",
     "source": "自建",
     "styleKey": "picturebook-06"
@@ -2309,21 +2274,20 @@
     "tags": [
       "治愈",
       "美食",
-      "甜点",
-      "便当",
-      "软萌",
-      "暖色",
-      "kawaii-food",
-      "dessert",
-      "food"
+      "暖调",
+      "俯拍",
+      "家常",
+      "食欲",
+      "comfort-food"
     ],
     "themes": [
+      "自然",
+      "风景",
       "静物",
-      "日常",
-      "动物"
+      "日常"
     ],
-    "styleModifiers": "soft pastel colors, gentle brushwork, warm lighting, rounded shapes, whimsical textures, delicate composition, soothing rendering",
-    "contentHints": "smiling dessert plate",
+    "styleModifiers": "rustic ceramic bowl, steam rising, wooden table, soft window light, overhead or 45-degree",
+    "contentHints": "一碗冒着热气的番茄鸡蛋面，旁边一双木筷",
     "negative": "",
     "source": "自建",
     "styleKey": "healing-06"
@@ -2335,21 +2299,20 @@
     "tags": [
       "梦幻",
       "云海",
+      "粉紫",
       "漂浮",
+      "柔软",
       "天空",
-      "小岛",
-      "蓬松",
-      "cloud",
-      "dreamy",
-      "sky-island"
+      "clouds"
     ],
     "themes": [
-      "幻想",
-      "风景",
-      "自然"
+      "动物",
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "whimsical illustrations, floating compositions, soft white textures, airy brushwork, pastel color palette, gentle lighting, ethereal rendering",
-    "contentHints": "island floating on clouds",
+    "styleModifiers": "cloudscape dream, pink violet and cream cumulus, rim-lit edges, floating objects, airy suspension",
+    "contentHints": "粉紫色云海上漂浮着一扇开着的门",
     "negative": "",
     "source": "自建",
     "styleKey": "dream-06"
@@ -2361,21 +2324,20 @@
     "tags": [
       "水彩",
       "女孩",
-      "清新",
-      "晕染",
-      "发丝",
-      "淡雅",
-      "watercolor",
+      "轻柔",
+      "少女",
+      "portrait",
       "girl",
-      "portrait"
+      "soft"
     ],
     "themes": [
       "人物",
-      "日常",
-      "自然"
+      "自然",
+      "风景",
+      "抽象"
     ],
-    "styleModifiers": "watercolor, soft gradient, gentle brushwork, pastel color palette, delicate texture, ethereal lighting, whimsical composition, translucent rendering",
-    "contentHints": "a young girl",
+    "styleModifiers": "watercolor girl portrait, wet hair blooms, natural blush, loose clothing color, white space",
+    "contentHints": "短发女孩侧脸，发梢化进淡粉的水痕里",
     "negative": "",
     "source": "自建",
     "styleKey": "watercolor-06"
@@ -2385,22 +2347,22 @@
     "title": "泼溅抽象",
     "category": "抽象",
     "tags": [
-      "泼溅",
       "抽象",
-      "滴画",
-      "波洛克",
-      "随机",
-      "能量",
+      "泼溅",
+      "滴流",
+      "行动绘画",
+      "偶然",
       "splatter",
-      "pollock",
-      "action"
+      "drip"
     ],
     "themes": [
+      "自然",
+      "风景",
       "抽象",
-      "幻想"
+      "日常"
     ],
-    "styleModifiers": "splattered texture, random drips, expressive brushwork, vibrant color palette, dynamic composition, layered rendering, energetic lighting",
-    "contentHints": "vibrant splattered colors",
+    "styleModifiers": "action painting splatter, flung drips, radial spray, layered gesture, black white red",
+    "contentHints": "黑色与红色颜料在白色画布上炸开的瞬间",
     "negative": "",
     "source": "自建",
     "styleKey": "abstract-07"
@@ -2410,22 +2372,22 @@
     "title": "形变超现实",
     "category": "超现实",
     "tags": [
-      "形变",
       "超现实",
-      "转化",
-      "扭曲",
-      "融化",
-      "重组",
+      "形变",
+      "融接",
+      "变形",
+      "无缝",
       "morph",
-      "surreal"
+      "hybrid"
     ],
     "themes": [
-      "幻想",
+      "动物",
       "人物",
-      "静物"
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "surreal, dreamlike, blended textures, vibrant colors, soft lighting, abstract composition, melting rendering, paradoxical forms, eerie atmosphere, fluid brushwork",
-    "contentHints": "flower transforming into bird",
+    "styleModifiers": "seamless metamorphosis, objects fusing, continuous texture transition, surreal hybrid",
+    "contentHints": "一只手的手指向外延伸、变成五根细树枝",
     "negative": "",
     "source": "自建",
     "styleKey": "surreal-06"
@@ -2437,22 +2399,20 @@
     "tags": [
       "国风",
       "青花",
-      "青花瓷",
-      "瓷",
-      "纹样",
       "钴蓝",
+      "白瓷",
       "缠枝",
       "porcelain",
-      "bluewhite",
-      "chinoiserie"
+      "明亮"
     ],
     "themes": [
-      "静物",
-      "传统",
-      "自然"
+      "人物",
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "ceramic texture, cobalt blue palette, delicate lines, uniform brushwork, subtle shading, creamy glaze, traditional rendering, intricate patterns, floral motifs",
-    "contentHints": "vase with lotus flowers",
+    "styleModifiers": "blue-and-white porcelain, cobalt brushwork with tonal washes, scrolling lotus, glossy glaze",
+    "contentHints": "白瓷瓶上的青花缠枝莲，蓝色浓淡分明",
     "negative": "",
     "source": "自建",
     "styleKey": "guofeng-06"
@@ -2464,21 +2424,20 @@
     "tags": [
       "川渝",
       "蜀绣",
-      "刺绣",
       "丝线",
-      "纹样",
-      "针脚",
-      "锦衣",
-      "embroidery",
+      "鲤鱼",
+      "芙蓉",
+      "细腻",
       "silk"
     ],
     "themes": [
-      "传统",
       "动物",
-      "自然"
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "silky thread embroidery, subtle gradient, glossy, soft light bands, textured fabric, vibrant coloring, delicate stitching",
-    "contentHints": "fish and flowers",
+    "styleModifiers": "shu embroidery, fine silk threads, gradient sheen, koi and hibiscus motifs, satin ground",
+    "contentHints": "浅色缎面上绣着一条红白锦鲤，鳞片反光",
     "negative": "",
     "source": "自建",
     "styleKey": "chuanyu-06"
@@ -2491,21 +2450,19 @@
       "民俗",
       "傩面",
       "面具",
+      "粗犷",
       "彩绘",
-      "民间",
-      "木雕",
-      "朱红",
-      "nuo-mask",
-      "folk",
-      "wood-carving"
+      "神秘",
+      "nuo-mask"
     ],
     "themes": [
       "人物",
-      "传统",
-      "幻想"
+      "抽象",
+      "幻想",
+      "日常"
     ],
-    "styleModifiers": "carved wooden texture, bold chiseled edges, vibrant red and black colors, exaggerated forms, rough brushwork, dramatic lighting, intense composition, ornate patterns",
-    "contentHints": "traditional theater mask",
+    "styleModifiers": "carved wood, exaggerated features, red blue black gold, chipped lacquer, carved marks",
+    "contentHints": "一面朱红与石青的傩面具，獠牙外露",
     "negative": "",
     "source": "自建",
     "styleKey": "folk-06"
@@ -2519,20 +2476,18 @@
       "拜占庭",
       "金箔",
       "圣像",
-      "壁画",
-      "光环",
-      "镶嵌",
-      "byzantine",
-      "icon",
-      "gold"
+      "正面",
+      "庄严",
+      "byzantine"
     ],
     "themes": [
       "人物",
-      "传统",
-      "静物"
+      "抽象",
+      "幻想",
+      "传统"
     ],
-    "styleModifiers": "Byzantine icon painting, gilded ground, flat blue green and red color fields, elongated frontal figures, almond-shaped eyes, golden halos, stylized linear drapery, decorative over naturalistic, solemn sacred atmosphere",
-    "contentHints": "a half-length saint with a golden halo",
+    "styleModifiers": "byzantine icon, gold ground, frontal elongated figures, geometric drapery, halo, impassive gaze",
+    "contentHints": "金色背景中的圣母子，两人目光平视前方",
     "negative": "",
     "source": "自建",
     "styleKey": "classical-06"
@@ -2545,21 +2500,19 @@
       "印象派",
       "色粉",
       "粉彩",
-      "印象",
       "柔和",
-      "颗粒",
-      "粉笔",
+      "雾气",
       "pastel",
-      "chalk",
-      "impression"
+      "chalk"
     ],
     "themes": [
-      "风景",
       "人物",
-      "日常"
+      "自然",
+      "风景",
+      "城市"
     ],
-    "styleModifiers": "soft pastel colors, impressionist brushwork, layered texture, blurred edges, bright hues, gentle lighting, continuous tone transitions, subtle paper undertones",
-    "contentHints": "girl on a bench at dusk",
+    "styleModifiers": "pastel drawing, chalky granulation, paper tooth, dusty edges, misty morning",
+    "contentHints": "晨雾中的河岸，色粉笔触像蒙了一层灰",
     "negative": "",
     "source": "自建",
     "styleKey": "impressionist-06"
@@ -2569,23 +2522,22 @@
     "title": "刮刀油画",
     "category": "油画",
     "tags": [
-      "刮刀",
       "油画",
-      "肌理",
-      "厚涂",
-      "色带",
-      "刀痕",
-      "palette",
-      "impasto",
-      "oil-painting"
+      "刮刀",
+      "平刮",
+      "厚边",
+      "色块",
+      "scraped",
+      "edges"
     ],
     "themes": [
+      "自然",
       "风景",
-      "静物",
-      "自然"
+      "城市",
+      "抽象"
     ],
-    "styleModifiers": "thick impasto, palette knife strokes, textured brushwork, bold color blocking, high contrast lighting, geometric composition, layered rendering, sharp edges, matte finish",
-    "contentHints": "golden wheat field",
+    "styleModifiers": "palette-knife oil painting, flat scraped planes, crisp paint ridges, blocky forms, strong relief",
+    "contentHints": "用刮刀刮出的雪山，山脊是一条厚颜料边",
     "negative": "",
     "source": "自建",
     "styleKey": "oil-06"
@@ -2601,16 +2553,14 @@
       "网格",
       "原色",
       "矩形",
-      "de-stijl",
-      "mondrian",
-      "primary"
+      "de-stijl"
     ],
     "themes": [
-      "抽象",
-      "静物"
+      "城市",
+      "抽象"
     ],
-    "styleModifiers": "geometric shapes, primary colors, rectangular blocks, black and white, grid composition, flat perspective, no brushstrokes, strict proportions, linear divisions, bold color contrasts, graphic rendering, minimalist technique, abstract forms, monochromatic accents, high contrast lighting, two-dimensional layout",
-    "contentHints": "abstract color blocks",
+    "styleModifiers": "de stijl composition, primary red yellow blue, thick black grid, asymmetric balance, flat rectangles",
+    "contentHints": "红黄蓝色块与黑线构成的抽象画面",
     "negative": "",
     "source": "自建",
     "styleKey": "modernist-05"
@@ -2620,23 +2570,22 @@
     "title": "超扁平波普",
     "category": "波普",
     "tags": [
-      "超扁平",
       "波普",
-      "太阳花",
-      "卡通",
-      "潮玩",
-      "高饱和",
+      "超扁平",
+      "村上隆",
+      "平涂",
+      "可爱",
       "superflat",
-      "pop-art",
-      "murakami"
+      "flat"
     ],
     "themes": [
-      "人物",
       "动物",
-      "日常"
+      "人物",
+      "自然",
+      "风景"
     ],
-    "styleModifiers": "flat, cartoonish, bold outlines, high saturation, solid colors, graphic patterns, stylized textures, abstract composition, playful lighting, exaggerated rendering, vibrant, whimsical, distorted proportions, geometric shapes, repetitive motifs, dreamy, surreal",
-    "contentHints": "smiling face surrounded by flowers",
+    "styleModifiers": "superflat, no perspective or shading, cute uncanny characters, bright flat color, repeatable pattern",
+    "contentHints": "满屏重复的笑脸花朵，颜色鲜亮平涂",
     "negative": "",
     "source": "自建",
     "styleKey": "pop-06"
@@ -2646,23 +2595,22 @@
     "title": "图标扁平化",
     "category": "极简",
     "tags": [
+      "极简",
       "图标",
       "扁平",
-      "符号",
-      "极简",
-      "圆角",
+      "几何",
       "界面",
       "icon",
-      "flat-design",
-      "pictogram"
+      "flat"
     ],
     "themes": [
-      "日常",
       "静物",
-      "抽象"
+      "抽象",
+      "幻想",
+      "日常"
     ],
-    "styleModifiers": "flat, geometric shapes, minimal texture, single color, dual color, rounded corners, stable composition, uniform lighting, simplified forms, clean lines, two-dimensional",
-    "contentHints": "daily small objects",
+    "styleModifiers": "flat icons, geometric construction, unified corner radius, grid aligned, limited brand palette",
+    "contentHints": "一排圆角扁平图标：相机、音乐、地图、消息",
     "negative": "",
     "source": "自建",
     "styleKey": "minimal-06"
@@ -2673,23 +2621,21 @@
     "category": "二次元",
     "tags": [
       "二次元",
-      "剧场版",
       "天空",
-      "云层",
+      "云",
+      "剧场版",
       "光影",
-      "逆光",
-      "背景美术",
       "anime-sky",
-      "shinkai",
-      "anime-bg"
+      "clouds"
     ],
     "themes": [
+      "人物",
+      "自然",
       "风景",
-      "城市",
-      "日常"
+      "城市"
     ],
-    "styleModifiers": "Japanese theatrical anime environment painting, vast dramatic skies and cumulus clouds, strong backlight and lens flare, high detail with airy transparency, saturated luminous color, cinematic wide composition",
-    "contentHints": "a giant cloud formation over the road home after school",
+    "styleModifiers": "theatrical anime sky, volumetric cumulus, rich gradient horizon, god rays, cinematic emptiness",
+    "contentHints": "积雨云被夕阳照亮，光束从云缝落下",
     "negative": "",
     "source": "自建",
     "styleKey": "anime-06"
@@ -2699,23 +2645,22 @@
     "title": "拼豆像素",
     "category": "像素",
     "tags": [
-      "拼豆",
       "像素",
-      "手作",
-      "颗粒",
-      "熨烫",
-      "色卡",
+      "拼豆",
+      "手工",
+      "珠子",
+      "立体",
       "perler",
-      "beads",
-      "pixel-craft"
+      "beads"
     ],
     "themes": [
-      "动物",
-      "日常",
-      "游戏"
+      "人物",
+      "自然",
+      "风景",
+      "静物"
     ],
-    "styleModifiers": "pixel art, grid-based, rounded particles, small gaps, soft edges, glossy surface, handmade feel, vibrant colors, standard color palette",
-    "contentHints": "small colorful dinosaur",
+    "styleModifiers": "perler bead art, fused plastic beads, visible round bumps and seams, standard color palette, glossy plastic",
+    "contentHints": "拼豆做成的小蘑菇，每颗珠子都能看清",
     "negative": "",
     "source": "自建",
     "styleKey": "pixel-06"
@@ -2727,24 +2672,4791 @@
     "tags": [
       "赛博",
       "太阳朋克",
-      "环保",
-      "绿能",
-      "垂直绿化",
-      "乐观",
-      "玻璃木构",
+      "太阳能",
+      "绿植",
+      "明亮",
       "solarpunk",
-      "eco-future",
-      "green-tech"
+      "eco-future"
     ],
     "themes": [
-      "未来",
+      "人物",
       "自然",
+      "风景",
       "城市"
     ],
-    "styleModifiers": "bright optimistic solarpunk aesthetic, transparent glassy surfaces, warm sunlight, lush green color accents, clean geometric forms, eco-futuristic atmosphere, orderly composition, high-key lighting, smooth rendering",
-    "contentHints": "futuristic community rooftop garden",
+    "styleModifiers": "solarpunk, greenery-covered architecture, solar panels, glass greenhouses, bright cyan and warm white, optimistic",
+    "contentHints": "玻璃温室城市，藤蔓爬满太阳能板，阳光很好",
     "negative": "",
     "source": "自建",
     "styleKey": "cyber-06"
+  },
+  {
+    "id": "hb-07",
+    "title": "油画棒绘本",
+    "category": "绘本",
+    "tags": [
+      "绘本",
+      "油画棒",
+      "厚涂",
+      "颗粒",
+      "浓烈",
+      "童趣",
+      "oil-pastel"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "oil pastel illustration, thick waxy strokes, fuzzy edges, layered bright color, coarse paper grain",
+    "contentHints": "油画棒画的恐龙在草地上，天空被涂成橙红渐变",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "picturebook-07"
+  },
+  {
+    "id": "hb-08",
+    "title": "拓印绘本",
+    "category": "绘本",
+    "tags": [
+      "绘本",
+      "拓印",
+      "肌理",
+      "版痕",
+      "手工",
+      "偶然",
+      "monoprint"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "monoprint texture illustration, found-object impressions, irregular edges, thin translucent ink, paper showing through",
+    "contentHints": "用树叶拓印出的森林，叶脉纹理清晰可辨",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "picturebook-08"
+  },
+  {
+    "id": "hb-09",
+    "title": "布贴绘本",
+    "category": "绘本",
+    "tags": [
+      "绘本",
+      "布贴",
+      "布片",
+      "缝线",
+      "柔软",
+      "手工",
+      "fabric"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "fabric applique illustration, frayed cloth edges, visible stitches, woven textures, soft handmade feel",
+    "contentHints": "用棉布和粗线缝出的小屋与树，针脚成了轮廓",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "picturebook-09"
+  },
+  {
+    "id": "hb-10",
+    "title": "无字绘本",
+    "category": "绘本",
+    "tags": [
+      "绘本",
+      "无字",
+      "连贯",
+      "分镜",
+      "纯图像",
+      "叙事",
+      "wordless"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "wordless picture book, clear sequential action, stable composition, single visual throughline, restrained palette",
+    "contentHints": "一只小狗追着红气球穿过街道、公园、屋顶",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "picturebook-10"
+  },
+  {
+    "id": "zy-07",
+    "title": "治愈室内",
+    "category": "治愈",
+    "tags": [
+      "治愈",
+      "室内",
+      "居家",
+      "原木",
+      "绿植",
+      "安静",
+      "interior"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "cozy interior, white walls, light wood, linen and plants, soft even daylight, lived-in minimalism",
+    "contentHints": "午后客厅，绿植的影子落在原木地板和地毯上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "healing-07"
+  },
+  {
+    "id": "zy-08",
+    "title": "治愈猫狗",
+    "category": "治愈",
+    "tags": [
+      "治愈",
+      "猫狗",
+      "宠物",
+      "柔软",
+      "陪伴",
+      "日常",
+      "pet"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "cozy pet portrait, relaxed poses, fluffy lit fur, warm blurred home background, eye-level view",
+    "contentHints": "橘猫在窗台的阳光里团成一个球，尾巴盖住鼻子",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "healing-08"
+  },
+  {
+    "id": "zy-09",
+    "title": "治愈面包",
+    "category": "治愈",
+    "tags": [
+      "治愈",
+      "面包",
+      "烘焙",
+      "麦色",
+      "质感",
+      "温暖",
+      "bakery"
+    ],
+    "themes": [
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "artisan bread, crackled crust, dusted flour, open crumb, wooden board, warm light, tactile texture",
+    "contentHints": "刚出炉的乡村面包被切开，热气与面粉一起飘起",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "healing-09"
+  },
+  {
+    "id": "zy-10",
+    "title": "治愈雨天",
+    "category": "治愈",
+    "tags": [
+      "治愈",
+      "雨天",
+      "窗",
+      "水汽",
+      "安静",
+      "室内",
+      "rainy"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "rainy window interior, water droplets on glass, blurred grey-blue outside, warm lamp inside, low contrast",
+    "contentHints": "雨点打在窗上，室内台灯暖黄，桌上摊着一本翻开的书",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "healing-10"
+  },
+  {
+    "id": "mh-07",
+    "title": "梦核怀旧",
+    "category": "梦幻",
+    "tags": [
+      "梦幻",
+      "梦核",
+      "空旷",
+      "怀旧",
+      "失真",
+      "liminal",
+      "dreamcore"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "dreamcore, empty liminal spaces, faded pastel palette, sourceless light, soft focus, faint analog noise",
+    "contentHints": "空无一人的室内泳池，水面静止，墙是褪色的粉蓝",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "dream-07"
+  },
+  {
+    "id": "mh-08",
+    "title": "糖果星球",
+    "category": "梦幻",
+    "tags": [
+      "梦幻",
+      "糖果",
+      "星球",
+      "甜",
+      "彩色",
+      "漂浮",
+      "candy"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "静物",
+      "幻想"
+    ],
+    "styleModifiers": "candy planet, frosting surface, sprinkle rings, jelly and gummy satellites, bright saturated pastel, soft light",
+    "contentHints": "一颗糖霜星球，星环由彩色糖针组成",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "dream-08"
+  },
+  {
+    "id": "mh-09",
+    "title": "水晶棱镜",
+    "category": "梦幻",
+    "tags": [
+      "梦幻",
+      "棱镜",
+      "折射",
+      "彩虹",
+      "透明",
+      "几何",
+      "prism"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "crystal prism, rainbow refraction, sharp specular highlights, internal reflections, dark background, floating geometry",
+    "contentHints": "悬浮的水晶棱镜把一束白光散成七色光斑",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "dream-09"
+  },
+  {
+    "id": "mh-10",
+    "title": "镜面倒影",
+    "category": "梦幻",
+    "tags": [
+      "梦幻",
+      "倒影",
+      "镜面",
+      "对称",
+      "水面",
+      "虚实",
+      "mirror"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "perfect mirror reflection, water or polished surface, vertical symmetry, darker bluer reflection, subtle ripples",
+    "contentHints": "雪后的湖面完整倒映着树林与粉紫色的天",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "dream-10"
+  },
+  {
+    "id": "cl-07",
+    "title": "荷兰小画派",
+    "category": "古典西画",
+    "tags": [
+      "古典西画",
+      "荷兰",
+      "静物",
+      "微光",
+      "写实",
+      "室内",
+      "dutch"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "dutch golden age still life, single window light, hyper-detailed surfaces, dark interior, quiet intimacy",
+    "contentHints": "窗边桌上摆着剥了一半的柠檬、银盘和玻璃杯",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "classical-07"
+  },
+  {
+    "id": "cl-08",
+    "title": "浪漫主义油画",
+    "category": "古典西画",
+    "tags": [
+      "古典西画",
+      "浪漫主义",
+      "暴风雨",
+      "崇高",
+      "宏大",
+      "戏剧",
+      "romanticism"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "幻想"
+    ],
+    "styleModifiers": "romanticism painting, overwhelming nature, tiny figures, stormy sky, single shaft of light, sublime scale",
+    "contentHints": "悬崖边的人物背对观者，远处是风暴中的海",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "classical-08"
+  },
+  {
+    "id": "cl-09",
+    "title": "拉斐尔前派",
+    "category": "古典西画",
+    "tags": [
+      "古典西画",
+      "拉斐尔前派",
+      "细密",
+      "浓艳",
+      "文学",
+      "detailed",
+      "vivid"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "pre-raphaelite painting, obsessive detail, jewel-like saturated color, melancholic heroines, flat decorative composition",
+    "contentHints": "长发女子坐在河边，水中漂着花瓣与书页",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "classical-09"
+  },
+  {
+    "id": "cl-10",
+    "title": "学院派写实",
+    "category": "古典西画",
+    "tags": [
+      "古典西画",
+      "学院派",
+      "写实",
+      "素描",
+      "精准",
+      "沙龙",
+      "academic"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "抽象",
+      "传统"
+    ],
+    "styleModifiers": "academic realism, precise anatomy, porcelain skin, drapery background, salon composition, top-side light",
+    "contentHints": "一位模特斜倚在深红天鹅绒上，光从上侧方落下",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "classical-10"
+  },
+  {
+    "id": "ab-08",
+    "title": "硬边抽象",
+    "category": "抽象",
+    "tags": [
+      "抽象",
+      "硬边",
+      "锐利",
+      "工业",
+      "平整",
+      "精确",
+      "hard-edge"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "静物"
+    ],
+    "styleModifiers": "hard-edge abstraction, taped crisp boundaries, interlocking blocks, industrial palette, machined precision",
+    "contentHints": "几块锐利的橙灰色块在灰底上精确咬合",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "abstract-08"
+  },
+  {
+    "id": "ab-09",
+    "title": "极简色带",
+    "category": "抽象",
+    "tags": [
+      "抽象",
+      "色带",
+      "横向",
+      "渐变",
+      "地平线",
+      "极简",
+      "color-band"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "horizontal color bands, minimal landscape abstraction, soft gradient seams, quiet",
+    "contentHints": "从深紫到浅粉的五条色带，像被压缩的黄昏",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "abstract-09"
+  },
+  {
+    "id": "ab-10",
+    "title": "光学错觉",
+    "category": "抽象",
+    "tags": [
+      "抽象",
+      "欧普",
+      "视错觉",
+      "条纹",
+      "波动",
+      "黑白",
+      "op-art"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "op art, dense black white stripes, moire interference, optical vibration, kinetic illusion",
+    "contentHints": "黑白细条纹在中央弯折，看起来像鼓起的球面",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "abstract-10"
+  },
+  {
+    "id": "ab-11",
+    "title": "滴彩流挂",
+    "category": "抽象",
+    "tags": [
+      "抽象",
+      "流挂",
+      "滴落",
+      "重力",
+      "液体",
+      "颜料",
+      "drip"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "vertical paint drips, gravity streaks, pooled ends, blending intersections, metallic ground",
+    "contentHints": "颜料从画布顶端流下，拉出十几道彩色细线",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "abstract-11"
+  },
+  {
+    "id": "su-07",
+    "title": "拼贴超现实",
+    "category": "超现实",
+    "tags": [
+      "超现实",
+      "拼贴",
+      "剪刀",
+      "旧印刷",
+      "比例",
+      "collage",
+      "cut-out"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "surreal collage, vintage print scraps, white scissor edges, mismatched scales, yellowed tones",
+    "contentHints": "一只从旧照片剪下来的巨手托起一座小城市",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "surreal-07"
+  },
+  {
+    "id": "su-08",
+    "title": "微缩景观",
+    "category": "超现实",
+    "tags": [
+      "超现实",
+      "微缩",
+      "模型",
+      "俯视",
+      "移轴",
+      "玩具",
+      "miniature"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "tilt-shift miniature, toy scale, shallow depth of field, resin and plastic, top light",
+    "contentHints": "俯视下，一列小火车穿过模型般的山谷",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "surreal-08"
+  },
+  {
+    "id": "su-09",
+    "title": "无限重复",
+    "category": "超现实",
+    "tags": [
+      "超现实",
+      "重复",
+      "镜像",
+      "无限",
+      "隧道",
+      "递归",
+      "recursion"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "infinite recursion, repeating doors to vanishing point, mirrored copies, strict perspective",
+    "contentHints": "一扇门里套着一扇门，一直重复到画面中心",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "surreal-09"
+  },
+  {
+    "id": "su-10",
+    "title": "液态超现实",
+    "category": "超现实",
+    "tags": [
+      "超现实",
+      "液态金属",
+      "镜面",
+      "流动",
+      "融化",
+      "liquid",
+      "chrome"
+    ],
+    "themes": [
+      "人物",
+      "抽象",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "liquid chrome surrealism, molten metal, mirror reflections, drooping strands, clean gradient ground",
+    "contentHints": "一滩流动的银色金属在地面上缓缓聚成球形",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "surreal-10"
+  },
+  {
+    "id": "md-06",
+    "title": "包豪斯几何",
+    "category": "现代主义",
+    "tags": [
+      "现代主义",
+      "包豪斯",
+      "基本形",
+      "功能",
+      "原色",
+      "bauhaus",
+      "basic-shapes"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "静物"
+    ],
+    "styleModifiers": "bauhaus design language, circle square triangle, primary colors, functional layout, integrated type",
+    "contentHints": "用圆与矩形构成的产品海报版式",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "modernist-06"
+  },
+  {
+    "id": "md-07",
+    "title": "俄国构成主义",
+    "category": "现代主义",
+    "tags": [
+      "现代主义",
+      "构成主义",
+      "斜线",
+      "红色",
+      "工业",
+      "diagonal",
+      "poster"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "传统"
+    ],
+    "styleModifiers": "constructivist poster, aggressive diagonals, red black geometry, industrial symbols, heavy type",
+    "contentHints": "红黑斜线与几何化厂房构成一张海报",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "modernist-07"
+  },
+  {
+    "id": "md-08",
+    "title": "装饰艺术",
+    "category": "现代主义",
+    "tags": [
+      "现代主义",
+      "装饰艺术",
+      "Art Deco",
+      "金属",
+      "几何",
+      "奢华",
+      "deco"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "art deco, fan and chevron motifs, gold on black lacquer, symmetrical machined ornament",
+    "contentHints": "金色放射线条与黑漆构成的门厅装饰",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "modernist-08"
+  },
+  {
+    "id": "md-09",
+    "title": "新艺术运动",
+    "category": "现代主义",
+    "tags": [
+      "现代主义",
+      "新艺术",
+      "藤蔓",
+      "曲线",
+      "花",
+      "art-nouveau",
+      "organic"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "art nouveau, whiplash organic curves, entwined hair and vines, olive and lilac, ornamental frame",
+    "contentHints": "长发与藤蔓缠绕在一起的新艺术女子",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "modernist-09"
+  },
+  {
+    "id": "im-07",
+    "title": "纳比派",
+    "category": "印象派",
+    "tags": [
+      "印象派",
+      "纳比派",
+      "装饰性",
+      "平涂",
+      "室内",
+      "nabis",
+      "decorative"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "nabis painting, flattened decorative interior, warm browns and olive, intimate domesticity",
+    "contentHints": "午后室内，一位女子在窗边整理衣物",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "impressionist-07"
+  },
+  {
+    "id": "im-08",
+    "title": "象征主义",
+    "category": "印象派",
+    "tags": [
+      "印象派",
+      "象征主义",
+      "神秘",
+      "梦",
+      "隐喻",
+      "symbolism",
+      "mystic"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "symbolist painting, dreamlike muted palette, enigmatic gesture, symbolic objects, sourceless light",
+    "contentHints": "一位女子手持白花，站在幽暗湖畔",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "impressionist-08"
+  },
+  {
+    "id": "im-09",
+    "title": "维也纳分离派",
+    "category": "印象派",
+    "tags": [
+      "印象派",
+      "分离派",
+      "克林姆特",
+      "金箔",
+      "装饰",
+      "secession",
+      "gold-leaf"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "vienna secession, dense geometric ornament, jewelled surface",
+    "contentHints": "金箔背景中，一位女子的脸从花纹里浮现",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "impressionist-09"
+  },
+  {
+    "id": "im-10",
+    "title": "外光派",
+    "category": "印象派",
+    "tags": [
+      "印象派",
+      "外光",
+      "自然光",
+      "明亮",
+      "清透",
+      "plein-air",
+      "bright"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "plein-air naturalism, luminous daylight, cool shallow shadows, airy transparency, clean color",
+    "contentHints": "晴朗午后，麦田在风里起伏发亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "impressionist-10"
+  },
+  {
+    "id": "ms-07",
+    "title": "剪纸窗花",
+    "category": "民俗",
+    "tags": [
+      "民俗",
+      "窗花",
+      "剪纸",
+      "镂空",
+      "对称",
+      "春节",
+      "folk"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "window paper-cut, red openwork, circular symmetry, auspicious motifs, scissor marks, backlit on glass",
+    "contentHints": "窗上贴着圆形红窗花，外面是雪与灯笼",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "folk-07"
+  },
+  {
+    "id": "ms-08",
+    "title": "刺绣纹样",
+    "category": "民俗",
+    "tags": [
+      "民俗",
+      "刺绣",
+      "丝线",
+      "针脚",
+      "纹样",
+      "embroidery",
+      "silk-thread"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "silk embroidery, visible directional stitches, satin sheen, vivid thread",
+    "contentHints": "红缎上的金线凤凰，针脚密而亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "folk-08"
+  },
+  {
+    "id": "ms-09",
+    "title": "陶艺釉色",
+    "category": "民俗",
+    "tags": [
+      "民俗",
+      "陶艺",
+      "釉色",
+      "窑变",
+      "粗陶",
+      "ceramic",
+      "glaze"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "hand-thrown ceramic, uneven flowing glaze, exposed clay rim, kiln color, crackle and pinholes",
+    "contentHints": "一只天青釉粗陶罐，口沿露胎，釉面有开片",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "folk-09"
+  },
+  {
+    "id": "ms-10",
+    "title": "竹编纹理",
+    "category": "民俗",
+    "tags": [
+      "民俗",
+      "竹编",
+      "编织",
+      "几何",
+      "秩序",
+      "竹色",
+      "bamboo"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "bamboo weaving, warp and weft geometric pattern, pale yellow to honey gradient, bamboo sheen",
+    "contentHints": "六角编法的竹篮，斜光下纹理清晰",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "folk-10"
+  },
+  {
+    "id": "pp-07",
+    "title": "波普肖像",
+    "category": "波普",
+    "tags": [
+      "波普",
+      "肖像",
+      "高对比",
+      "套色",
+      "pop-portrait",
+      "portrait",
+      "posterized"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "pop art portrait, unnatural color, hard edges, radial background",
+    "contentHints": "紫色与橙色的双色人脸，背景是黄色放射线",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pop-07"
+  },
+  {
+    "id": "pp-08",
+    "title": "波普商品",
+    "category": "波普",
+    "tags": [
+      "波普",
+      "商品",
+      "包装",
+      "重复",
+      "consumer",
+      "product",
+      "repetition"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "pop art products, enlarged consumer goods, repeated grid, bright labels, flat print feel",
+    "contentHints": "一整面墙排列着同款汤罐头，标签鲜艳",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pop-08"
+  },
+  {
+    "id": "pp-09",
+    "title": "网点漫画",
+    "category": "波普",
+    "tags": [
+      "波普",
+      "网点",
+      "黑白云",
+      "漫画",
+      "halftone",
+      "manga",
+      "ink"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "black and white halftone comic, dot screens for grey, crisp ink lines, high contrast",
+    "contentHints": "少女侧脸，头发用密集网点表现层次",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pop-09"
+  },
+  {
+    "id": "pp-10",
+    "title": "拼贴广告",
+    "category": "波普",
+    "tags": [
+      "波普",
+      "广告",
+      "拼贴",
+      "大字",
+      "商品",
+      "advertising",
+      "collage"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "pop advertising collage, product photo with huge headline, hard cut edges, loud contrast",
+    "contentHints": "洗衣粉盒、笑脸主妇与巨大促销字样拼在一起",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pop-10"
+  },
+  {
+    "id": "gf-07",
+    "title": "界画楼阁",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "界画",
+      "楼阁",
+      "界尺",
+      "工整",
+      "建筑",
+      "jiehua"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "抽象",
+      "日常"
+    ],
+    "styleModifiers": "jiehua architectural painting, ruled straight lines, precise dougong and railings, pale ochre and indigo",
+    "contentHints": "临水的三层楼阁，斗拱与栏杆一丝不苟",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "guofeng-07"
+  },
+  {
+    "id": "gf-08",
+    "title": "宋韵茶事",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "宋代",
+      "点茶",
+      "器物",
+      "素雅",
+      "茶",
+      "tea"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "幻想"
+    ],
+    "styleModifiers": "song dynasty tea aesthetic, celadon and black glaze wares, bamboo utensils, muted moon-white and tea-brown",
+    "contentHints": "木案上一只黑釉建盏，茶筅斜放，旁边一枝梅",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "guofeng-08"
+  },
+  {
+    "id": "gf-09",
+    "title": "水墨人物",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "水墨人物",
+      "写意",
+      "笔简",
+      "墨韵",
+      "figure",
+      "ink"
+    ],
+    "themes": [
+      "人物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "ink figure painting, minimal strokes, continuous drapery lines, tonal ink, vast white space",
+    "contentHints": "一位老者拄杖而立，衣纹三笔带过",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "guofeng-09"
+  },
+  {
+    "id": "gf-10",
+    "title": "金石篆刻",
+    "category": "国风",
+    "tags": [
+      "国风",
+      "篆刻",
+      "印章",
+      "朱文",
+      "白文",
+      "刀痕",
+      "seal"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "传统"
+    ],
+    "styleModifiers": "chinese seal carving, seal script, red ink paste, chipped stone edges, square format",
+    "contentHints": "一方白文印章盖在宣纸上，朱泥边缘略溢",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "guofeng-10"
+  },
+  {
+    "id": "wc-07",
+    "title": "水彩建筑",
+    "category": "水彩",
+    "tags": [
+      "水彩",
+      "建筑",
+      "透视",
+      "街景",
+      "architecture",
+      "watercolor",
+      "perspective"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "watercolor architecture, precise perspective, broad washes, water streaks, blue shadow accents",
+    "contentHints": "欧式街角的建筑，阳光把墙面照成暖黄",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "watercolor-07"
+  },
+  {
+    "id": "wc-08",
+    "title": "水彩夜色",
+    "category": "水彩",
+    "tags": [
+      "水彩",
+      "夜色",
+      "灯光",
+      "蓝紫",
+      "night",
+      "watercolor",
+      "glow"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "watercolor night scene, deep blue-violet washes, reserved warm lights, vertical reflections, wet atmosphere",
+    "contentHints": "雨夜的街道，路灯在水洼里拉出黄色长条",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "watercolor-08"
+  },
+  {
+    "id": "wc-09",
+    "title": "留白水彩",
+    "category": "水彩",
+    "tags": [
+      "水彩",
+      "留白",
+      "极简",
+      "呼吸",
+      "minimal",
+      "柔和",
+      "soft"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "minimal watercolor, one or two pale washes, vast paper white, single subject, quiet",
+    "contentHints": "大片空白里只有一只小舟和一道淡青的水线",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "watercolor-09"
+  },
+  {
+    "id": "wc-10",
+    "title": "水彩晕染肌理",
+    "category": "水彩",
+    "tags": [
+      "水彩",
+      "晕染",
+      "肌理",
+      "水痕",
+      "抽象",
+      "bloom",
+      "texture"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "watercolor bloom texture, organic spreading edges, salt and alcohol speckles, random tonal depth",
+    "contentHints": "蓝绿颜料在湿纸上扩散成花瓣状的水痕",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "watercolor-10"
+  },
+  {
+    "id": "cy-07",
+    "title": "竹海雾林",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "竹海",
+      "雾",
+      "绿",
+      "挺拔",
+      "清幽",
+      "mist"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "bamboo sea, dense vertical culms, drifting mist, layered depth, cool emerald and mist white",
+    "contentHints": "雾气弥漫的竹林，只有近处几竿竹清晰",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "chuanyu-07"
+  },
+  {
+    "id": "cy-08",
+    "title": "吊脚楼",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "吊脚楼",
+      "木构",
+      "山崖",
+      "江水",
+      "stilt-house",
+      "wooden"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "静物"
+    ],
+    "styleModifiers": "cantilevered floors, grey tile roof, wooden railing, moss and stone",
+    "contentHints": "临江的吊脚楼用木柱撑起，廊下晾着衣物",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "chuanyu-08"
+  },
+  {
+    "id": "cy-09",
+    "title": "老茶馆竹椅",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "竹椅",
+      "旧木",
+      "光斑",
+      "闲适",
+      "bamboo-chair",
+      "patina"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "worn bamboo chair, polished patina, blackened wood table, dappled sunlight, enamel mug",
+    "contentHints": "一把被磨亮的竹椅空着，地上落着树影",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "chuanyu-09"
+  },
+  {
+    "id": "cy-10",
+    "title": "川西林盘",
+    "category": "川渝",
+    "tags": [
+      "川渝",
+      "林盘",
+      "农田",
+      "院落",
+      "川西",
+      "乡村",
+      "linpan"
+    ],
+    "themes": [
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "sichuan linpan settlement, farmhouse ringed by bamboo, paddy fields, grey tile roof, drying racks, humid air",
+    "contentHints": "竹林环绕的农家小院，院坝上晒着玉米",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "chuanyu-10"
+  },
+  {
+    "id": "ol-07",
+    "title": "油画街景",
+    "category": "油画",
+    "tags": [
+      "油画",
+      "街景",
+      "城市",
+      "雨",
+      "透视",
+      "street",
+      "urban"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "strong perspective lines, wet reflective pavement, simplified figures, cool grey with warm lights",
+    "contentHints": "雨后的欧洲街道，尽头有一盏暖黄的路灯",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "oil-07"
+  },
+  {
+    "id": "ol-08",
+    "title": "油画花卉",
+    "category": "油画",
+    "tags": [
+      "油画",
+      "花卉",
+      "绽放",
+      "花瓣",
+      "floral",
+      "bloom",
+      "柔和"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "oil floral still life, thick petal strokes, dense stamens, dark ground, backlit translucent edges",
+    "contentHints": "深色背景前的一束白芍药，花瓣边缘透亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "oil-08"
+  },
+  {
+    "id": "ol-09",
+    "title": "油画海景",
+    "category": "油画",
+    "tags": [
+      "油画",
+      "海景",
+      "浪",
+      "天空",
+      "光",
+      "seascape",
+      "ocean"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "oil seascape, sweeping cloud strokes, horizontal water marks, thick white foam, low horizon, stormy palette",
+    "contentHints": "暴风雨前的海面，云压得很低，浪尖发白",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "oil-09"
+  },
+  {
+    "id": "ol-10",
+    "title": "油画质感研究",
+    "category": "油画",
+    "tags": [
+      "油画",
+      "质感",
+      "笔触",
+      "实验",
+      "抽象",
+      "brushwork",
+      "brushstroke"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "painterly texture study, dry brush, wet blending, scraping to ground, glaze depth, restrained palette",
+    "contentHints": "灰蓝与土黄的颜料在画布上反复刮擦叠加",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "oil-10"
+  },
+  {
+    "id": "mn-07",
+    "title": "极简剪影",
+    "category": "极简",
+    "tags": [
+      "极简",
+      "剪影",
+      "轮廓",
+      "逆光",
+      "对比",
+      "silhouette",
+      "backlit"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "minimal silhouette, pure dark outline, gradient sky, no interior detail, vast empty space",
+    "contentHints": "落日前的黑色山脊与一棵孤树剪影",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "minimal-07"
+  },
+  {
+    "id": "mn-08",
+    "title": "极简排版",
+    "category": "极简",
+    "tags": [
+      "极简",
+      "版式",
+      "网格",
+      "字距",
+      "留白",
+      "typography",
+      "grid"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "minimal typography layout, extreme size contrast, strict grid, wide margins, black white plus one accent",
+    "contentHints": "巨大的一个英文词占据左上，右下是一行小字",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "minimal-08"
+  },
+  {
+    "id": "mn-09",
+    "title": "极简产品",
+    "category": "极简",
+    "tags": [
+      "极简",
+      "产品",
+      "留白",
+      "棚拍",
+      "极致",
+      "product",
+      "studio"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "minimal product shot, seamless background, soft even light, near-shadowless, centered composition",
+    "contentHints": "浅灰背景中央一只白色耳机，几乎没有影子",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "minimal-09"
+  },
+  {
+    "id": "mn-10",
+    "title": "极简纹理",
+    "category": "极简",
+    "tags": [
+      "极简",
+      "纹理",
+      "细微",
+      "留白",
+      "质感",
+      "texture",
+      "subtle"
+    ],
+    "themes": [
+      "城市",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "subtle minimal texture, paper and fabric grain, low-relief emboss, off-white, raking light only",
+    "contentHints": "米白纸上极淡的压印纹路，只有侧光下才显现",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "minimal-10"
+  },
+  {
+    "id": "an-07",
+    "title": "厚涂二次元",
+    "category": "二次元",
+    "tags": [
+      "二次元",
+      "厚涂",
+      "半写实",
+      "质感",
+      "韩系",
+      "thick-paint",
+      "笔触"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "幻想"
+    ],
+    "styleModifiers": "thick-paint anime, semi-realistic rendering, warm-cool skin tones, material-aware cloth, visible strokes",
+    "contentHints": "少女侧脸，皮肤有冷暖交界，发丝半透光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "anime-07"
+  },
+  {
+    "id": "an-08",
+    "title": "少女漫画",
+    "category": "二次元",
+    "tags": [
+      "二次元",
+      "少女漫",
+      "网点",
+      "花",
+      "纤细",
+      "shoujo",
+      "manga"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "shoujo manga, slender figures, sparkling eyes, screentone and petal decoration, close-up panels",
+    "contentHints": "少女回头的特写，背景是飘落的花瓣与网点",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "anime-08"
+  },
+  {
+    "id": "an-09",
+    "title": "机甲动画",
+    "category": "二次元",
+    "tags": [
+      "二次元",
+      "机甲",
+      "机械",
+      "硬朗",
+      "战斗",
+      "mecha",
+      "robot"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "mecha anime, readable mechanical structure, hard specular highlights, battle debris, classic white blue red",
+    "contentHints": "人形机甲在废墟中启动，肩甲反射着火光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "anime-09"
+  },
+  {
+    "id": "an-10",
+    "title": "国漫古风",
+    "category": "二次元",
+    "tags": [
+      "二次元",
+      "国漫",
+      "古风",
+      "飘逸",
+      "山水",
+      "guofeng",
+      "优雅"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "chinese guofeng anime, flowing hanfu, long hair strands, ink-wash landscape, celadon and ochre palette",
+    "contentHints": "白衣剑客立于竹梢，身后是淡墨远山",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "anime-10"
+  },
+  {
+    "id": "px-07",
+    "title": "体素世界",
+    "category": "像素",
+    "tags": [
+      "像素",
+      "体素",
+      "方块",
+      "三维",
+      "沙盒",
+      "voxel",
+      "sandbox"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "voxel world, uniform cubes, hard edges, simple palette with pixel textures",
+    "contentHints": "由方块堆成的山谷与河流，阳光把方块切成明暗面",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pixel-07"
+  },
+  {
+    "id": "px-08",
+    "title": "像素界面",
+    "category": "像素",
+    "tags": [
+      "像素",
+      "界面",
+      "UI",
+      "复古",
+      "窗口",
+      "pixel-ui",
+      "retro-ui"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "pixel UI, retro OS windows, grey panels with black borders, pixel fonts, beveled buttons",
+    "contentHints": "像素风的对话框：灰色窗口、黑色描边与像素字",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pixel-08"
+  },
+  {
+    "id": "px-09",
+    "title": "像素街景",
+    "category": "像素",
+    "tags": [
+      "像素",
+      "街景",
+      "城市",
+      "招牌",
+      "pixel-city",
+      "street",
+      "冷色"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "simplified signage as color blocks, cables and lamps, tiny figures, neon at night",
+    "contentHints": "像素风的香港街道，招牌层层叠叠",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pixel-09"
+  },
+  {
+    "id": "px-10",
+    "title": "像素图标",
+    "category": "像素",
+    "tags": [
+      "像素",
+      "图标",
+      "道具",
+      "小图",
+      "pixel-icon",
+      "item",
+      "阴影"
+    ],
+    "themes": [
+      "人物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "pixel item icons, 16x16, highly abstracted shapes, two or three colors, single highlight, clear outline",
+    "contentHints": "16×16 的像素道具：红药水、金钥匙、铁剑",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "pixel-10"
+  },
+  {
+    "id": "sf-07",
+    "title": "赛博实验室",
+    "category": "赛博",
+    "tags": [
+      "赛博",
+      "实验室",
+      "洁净",
+      "冷光",
+      "仪器",
+      "lab",
+      "sterile"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "future lab, shadowless cold white and cyan light, seamless metal walls, glass chambers, blue indicators, sterile",
+    "contentHints": "白色实验室中央的玻璃舱里，一团光雾在缓慢旋转",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "cyber-07"
+  },
+  {
+    "id": "sf-08",
+    "title": "数据洪流",
+    "category": "赛博",
+    "tags": [
+      "赛博",
+      "数据",
+      "流",
+      "代码",
+      "抽象",
+      "data-stream",
+      "code"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "data stream, flowing characters and light particles, vortex or waterfall, cyan magenta, motion blur",
+    "contentHints": "绿色的字符流从上方倾泻，在中央汇成漩涡",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "cyber-08"
+  },
+  {
+    "id": "sf-09",
+    "title": "赛博雨夜",
+    "category": "赛博",
+    "tags": [
+      "赛博",
+      "雨夜",
+      "霓虹",
+      "倒影",
+      "孤独",
+      "rainy-night",
+      "neon"
+    ],
+    "themes": [
+      "人物",
+      "城市",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "cyberpunk rainy night, vertical neon streaks, mirror-like puddles, lone figure with umbrella, lens droplets",
+    "contentHints": "一个人撑着透明伞站在霓虹倒影里",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "cyber-09"
+  },
+  {
+    "id": "sf-10",
+    "title": "义体医疗",
+    "category": "赛博",
+    "tags": [
+      "赛博",
+      "医疗",
+      "义体",
+      "手术",
+      "冷光",
+      "surgery",
+      "构图"
+    ],
+    "themes": [
+      "人物",
+      "抽象",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "cyber medical bay, robotic arms, surgical light, translucent tubing, cold white cyan with blood red accents",
+    "contentHints": "机械臂在无影灯下为病人安装义肢接口",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "cyber-10"
+  },
+  {
+    "id": "fm-01",
+    "title": "电影感布光",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "电影布光",
+      "明暗",
+      "轮廓光",
+      "低调",
+      "film",
+      "颗粒"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "cinematic lighting, side-back key light, strong rim light, deep but detailed shadows, filmic contrast",
+    "contentHints": "男人半张脸在阴影里，只有轮廓被身后的蓝光勾亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-01"
+  },
+  {
+    "id": "fm-02",
+    "title": "宽银幕构图",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "宽银幕",
+      "横构图",
+      "大留白",
+      "widescreen",
+      "anamorphic",
+      "低饱和"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "widescreen 2.35:1 composition, off-center subject, vast negative space, low horizon, horizontal expanse",
+    "contentHints": "一个人站在极宽的荒野左侧，右侧全是暗下来的天",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-02"
+  },
+  {
+    "id": "fm-03",
+    "title": "胶片颗粒",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "胶片",
+      "颗粒",
+      "宽容度",
+      "柔",
+      "film-grain",
+      "analog"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "film grain, fine silver halide texture, halation on highlights, teal-orange grade, subtle vignette",
+    "contentHints": "黄昏街边的背影，高光边缘泛着一圈暖雾",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-03"
+  },
+  {
+    "id": "fm-04",
+    "title": "黑帮犯罪片",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "犯罪片",
+      "夜景",
+      "霓虹",
+      "硬汉",
+      "noir",
+      "crime"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "crime film still, sparse hard light sources, cold blue with dark red, smoke, trench coat, tense framing",
+    "contentHints": "车里点烟的男人，脸被火苗照亮一秒",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-04"
+  },
+  {
+    "id": "fm-05",
+    "title": "公路片",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "公路",
+      "荒野",
+      "车",
+      "辽阔",
+      "road-movie",
+      "road-trip"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "road movie still, endless highway, desert or fields, dusty warm light, high sky",
+    "contentHints": "一辆旧车停在无人的公路边，远处是落日",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-05"
+  },
+  {
+    "id": "fm-06",
+    "title": "动画电影质感",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "动画电影",
+      "三维",
+      "光影",
+      "景深",
+      "柔和",
+      "soft"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "幻想"
+    ],
+    "styleModifiers": "animated feature look, stylized 3d, simplified materials, soft light, shallow dof, clean palette",
+    "contentHints": "动画电影里的森林小径，光斑透过树叶落在小路上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-06"
+  },
+  {
+    "id": "fm-07",
+    "title": "黑白电影",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "黑白",
+      "老电影",
+      "银盐",
+      "对比",
+      "classic",
+      "怀旧"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "black and white film still, high contrast, hard window light, silver tones, soft vintage focus",
+    "contentHints": "黑白画面里女人在窗边回头，光只打在她的侧脸上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-07"
+  },
+  {
+    "id": "fm-08",
+    "title": "预告片视觉",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "预告片",
+      "大字",
+      "剪辑感",
+      "冲击",
+      "promo",
+      "trailer"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "trailer key visual, frozen action beat, giant title overlay, motion blur, saturated, poster-grade frames",
+    "contentHints": "爆炸瞬间定格，画面中央压着一行巨大的白色标题",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-08"
+  },
+  {
+    "id": "fm-09",
+    "title": "长镜头风景",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "长镜头",
+      "远景",
+      "气势",
+      "环境",
+      "long-take",
+      "landscape"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "long-take landscape, extreme wide shot, tiny human figure, layered depth, natural light, muted realism",
+    "contentHints": "雪原上只有一个小小的黑色人影在走",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-09"
+  },
+  {
+    "id": "fm-10",
+    "title": "独立电影",
+    "category": "电影",
+    "tags": [
+      "电影",
+      "独立片",
+      "手持",
+      "自然光",
+      "生活感",
+      "indie",
+      "handheld"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "indie film look, handheld imperfection, available light, ordinary locations, grey-green grade, naturalistic acting",
+    "contentHints": "便利店门口抽烟的人，头顶日光灯有点闪",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "film-10"
+  },
+  {
+    "id": "tc-01",
+    "title": "产品渲染",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "产品",
+      "渲染",
+      "棚拍",
+      "材质",
+      "3d",
+      "柔和"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "tech product render, seamless background, anodized metal and glass, crisp edge light, clean reflections",
+    "contentHints": "深灰背景里一只金属质感的耳机，边缘一道细高光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-01"
+  },
+  {
+    "id": "tc-02",
+    "title": "数据可视化",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "数据",
+      "图表",
+      "线条",
+      "深色",
+      "data-viz",
+      "dashboard"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "data visualization, dark background, glowing lines and nodes, cyan magenta accents, subtle grid, high density",
+    "contentHints": "深蓝背景上的发光折线图，节点亮着青色的点",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-02"
+  },
+  {
+    "id": "tc-03",
+    "title": "芯片电路",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "芯片",
+      "电路",
+      "微距",
+      "金属",
+      "chip",
+      "circuit"
+    ],
+    "themes": [
+      "动物",
+      "城市",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "chip macro, transistor arrays, gold traces, shallow dof, cool tone with warm metal highlights",
+    "contentHints": "芯片表面的一小块，走线像城市的鸟瞰图",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-03"
+  },
+  {
+    "id": "tc-04",
+    "title": "全息投影",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "全息",
+      "透明",
+      "光",
+      "悬浮",
+      "hologram",
+      "projection"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "城市",
+      "静物"
+    ],
+    "styleModifiers": "hologram projection, translucent geometry, light lines and particles, cyan magenta, projection cone, floating",
+    "contentHints": "一只手托着一枚悬浮旋转的透明全息地球",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-04"
+  },
+  {
+    "id": "tc-05",
+    "title": "蓝色科技感",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "蓝色",
+      "网格",
+      "洁净",
+      "tech-blue",
+      "渐变",
+      "gradient"
+    ],
+    "themes": [
+      "静物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "tech blue aesthetic, deep to cyan gradient, fine grid lines, volumetric light, glossy geometry",
+    "contentHints": "深蓝空间里悬浮的立方体，表面反射着网格光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-05"
+  },
+  {
+    "id": "tc-06",
+    "title": "AI 神经网络",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "神经网络",
+      "节点",
+      "连接",
+      "发光",
+      "brain",
+      "network"
+    ],
+    "themes": [
+      "抽象"
+    ],
+    "styleModifiers": "ai neural network, glowing nodes and connections, pulsing light along links, deep black field, blue to magenta",
+    "contentHints": "一团发光的神经网络悬浮着，光脉冲在节点间流动",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-06"
+  },
+  {
+    "id": "tc-07",
+    "title": "航天工程",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "航天",
+      "火箭",
+      "工业",
+      "金属",
+      "space",
+      "rocket"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "aerospace engineering, huge metal structures, rivets and pipes, wide sky, human scale",
+    "contentHints": "火箭立在发射架上，底部翻起白色蒸汽",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-07"
+  },
+  {
+    "id": "tc-08",
+    "title": "代码界面",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "代码",
+      "终端",
+      "深色",
+      "开发者",
+      "code",
+      "terminal"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "code editor screen, dark theme, monospaced syntax highlighting, terminal logs, screen as only light source",
+    "contentHints": "黑底编辑器里一段代码被高亮，光标停在行尾",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-08"
+  },
+  {
+    "id": "tc-09",
+    "title": "机械结构",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "机械",
+      "齿轮",
+      "金属",
+      "精密",
+      "mechanism",
+      "gears"
+    ],
+    "themes": [
+      "动物",
+      "静物",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "mechanical assembly, interlocking gears and bearings, machining marks, cold steel with brass, raking light",
+    "contentHints": "一组黄铜齿轮咬合转动，油光在齿面上反光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-09"
+  },
+  {
+    "id": "tc-10",
+    "title": "量子抽象",
+    "category": "科技",
+    "tags": [
+      "科技",
+      "量子",
+      "粒子",
+      "轨迹",
+      "概率",
+      "quantum",
+      "particles"
+    ],
+    "themes": [
+      "抽象",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "quantum abstraction, particle trails with overlapping afterimages, blue violet and cyan, interference fringes",
+    "contentHints": "一团粒子留下多条可能的轨迹，像同时存在的残影",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "tech-10"
+  },
+  {
+    "id": "tr-01",
+    "title": "街头涂鸦",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "涂鸦",
+      "喷漆",
+      "墙面",
+      "街头",
+      "graffiti",
+      "street-art"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "spray paint on rough wall, drips and overspray, distorted lettering, saturated clash colors",
+    "contentHints": "砖墙上喷着一行变形字母，边缘还在往下滴漆",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-01"
+  },
+  {
+    "id": "tr-02",
+    "title": "赛博潮牌",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "潮牌",
+      "机能",
+      "荧光",
+      "硬照",
+      "streetwear",
+      "techwear"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "techwear streetwear, utility jacket with straps, fluorescent green and industrial grey, hard flash, concrete",
+    "contentHints": "模特穿黑色机能外套站在水泥墙前，反光条被闪光照亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-02"
+  },
+  {
+    "id": "tr-03",
+    "title": "Y2K 千禧",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "Y2K",
+      "千禧",
+      "金属",
+      "亮片",
+      "2000s",
+      "明亮"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "y2k aesthetic, metallic and pearlescent textures, sequins, transparent plastic, pink silver and acid green, flash",
+    "contentHints": "银色亮片上衣的女孩在闪光灯下，背景是粉色渐变",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-03"
+  },
+  {
+    "id": "tr-04",
+    "title": "蒸汽波",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "蒸汽波",
+      "紫粉",
+      "棕榈",
+      "网格",
+      "vaporwave",
+      "80s"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "vaporwave, pink gradient sky, palm silhouettes, classical bust, retro grid floor, vhs overlay",
+    "contentHints": "粉色渐变的天空下，一尊石膏像与棕榈树剪影",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-04"
+  },
+  {
+    "id": "tr-05",
+    "title": "滑板文化",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "滑板",
+      "街头",
+      "动作",
+      "颗粒",
+      "skate",
+      "urban"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "skate culture, low angle near ground, action peak, urban stairs and rails, motion blur, flash grain",
+    "contentHints": "滑手在台阶上方腾空，板底图案正对镜头",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-05"
+  },
+  {
+    "id": "tr-06",
+    "title": "杂志封面",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "封面",
+      "大字",
+      "模特",
+      "版式",
+      "fashion",
+      "构图"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "magazine cover, model filling frame, masthead overlapping head, side coverlines in margins, soft studio light",
+    "contentHints": "模特侧身站在纯色背景前，刊名压在她头顶",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-06"
+  },
+  {
+    "id": "tr-07",
+    "title": "潮玩公仔",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "潮玩",
+      "公仔",
+      "塑料",
+      "可爱",
+      "art-toy",
+      "figure"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "art toy figure, vinyl and plastic, spray gradient, exaggerated proportions, seamless gradient backdrop, clean shadow",
+    "contentHints": "一只大头的搪胶公仔站在渐变背景前，鞋底很厚",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-07"
+  },
+  {
+    "id": "tr-08",
+    "title": "运动潮流",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "运动",
+      "球鞋",
+      "动感",
+      "速度",
+      "sneaker",
+      "sport"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "sports fashion, sneaker or athlete mid-frame, speed lines, arena blur, material detail, cold white with warm accent",
+    "contentHints": "一只球鞋悬在空中，鞋底纹路清晰，背后是速度线",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-08"
+  },
+  {
+    "id": "tr-09",
+    "title": "酸性设计",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "酸性",
+      "金属",
+      "扭曲",
+      "亮色",
+      "acid-graphic",
+      "chrome"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "acid graphic, chrome liquid metal forms, rainbow specular, distorted type, fluorescent green and violet on black",
+    "contentHints": "一团液态金属质感的扭曲字形悬浮在黑色背景上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-09"
+  },
+  {
+    "id": "tr-10",
+    "title": "复古海报",
+    "category": "潮流",
+    "tags": [
+      "潮流",
+      "复古",
+      "印刷",
+      "网点",
+      "套色",
+      "retro-poster",
+      "print"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "retro print poster, silkscreen misregistration, aged paper with creases, bold serif or hand lettering, centered",
+    "contentHints": "一张泛黄的旅行海报，红色与青色有轻微错位",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "trend-10"
+  },
+  {
+    "id": "pt-01",
+    "title": "棚拍人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "棚拍",
+      "柔光",
+      "干净",
+      "肖像",
+      "softbox",
+      "渐变"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "studio portrait, seamless backdrop, softbox key light, smooth shadow falloff, hair light, catchlights",
+    "contentHints": "女生在灰背景前正面平视，眼神里有两个柔光箱的反光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-01"
+  },
+  {
+    "id": "pt-02",
+    "title": "环境人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "环境",
+      "故事",
+      "场景",
+      "人物",
+      "质感",
+      "texture"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "environmental portrait, subject within real workspace, context occupying half the frame, available light, unposed",
+    "contentHints": "木工师傅站在堆满刨花的工作台前，窗光从侧面照进来",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-02"
+  },
+  {
+    "id": "pt-03",
+    "title": "黑白人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "黑白",
+      "质感",
+      "皮肤",
+      "光影",
+      "texture",
+      "构图"
+    ],
+    "themes": [
+      "人物",
+      "抽象"
+    ],
+    "styleModifiers": "black and white portrait, skin texture emphasized, high contrast with midtones, darkened background, direct gaze",
+    "contentHints": "老人脸上的皱纹被侧光一条条勾出来",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-03"
+  },
+  {
+    "id": "pt-04",
+    "title": "情绪人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "情绪",
+      "低调",
+      "模糊",
+      "孤独",
+      "moody",
+      "颗粒"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "emotional portrait, turned away or obscured, low key with one bright area, slight blur, desaturated cool tone",
+    "contentHints": "一个人背对着窗站着，脸完全在暗处",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-04"
+  },
+  {
+    "id": "pt-05",
+    "title": "职业形象照",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "商务",
+      "职业",
+      "干净",
+      "正式",
+      "corporate",
+      "柔和"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "幻想"
+    ],
+    "styleModifiers": "corporate headshot, three-quarter turn, straight shoulders, light grey or brand backdrop, even light, confident",
+    "contentHints": "穿深色西装的女士正面微笑，背景是浅灰渐变",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-05"
+  },
+  {
+    "id": "pt-06",
+    "title": "舞台人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "舞台",
+      "追光",
+      "烟",
+      "演出",
+      "spotlight",
+      "构图"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "stage portrait, single spotlight, black surroundings, visible beams through haze, peak emotional pose",
+    "contentHints": "歌手在追光下抬头，烟雾把光切成一束",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-06"
+  },
+  {
+    "id": "pt-07",
+    "title": "胶片人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "胶片",
+      "颗粒",
+      "肤色",
+      "暖",
+      "analog",
+      "柔和"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "film portrait, warm skin with slight green cast, visible grain, soft halation, wide aperture bokeh, candid",
+    "contentHints": "阳光下的女孩回头笑，头发边缘被光晕柔化",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-07"
+  },
+  {
+    "id": "pt-08",
+    "title": "双人互动",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "双人",
+      "互动",
+      "关系",
+      "自然",
+      "two-people",
+      "interaction"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "clear gesture or gaze between subjects, triangular composition, depth via focus planes",
+    "contentHints": "父女俩在厨房里一起揉面，面粉落在台面上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-08"
+  },
+  {
+    "id": "pt-09",
+    "title": "儿童人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "儿童",
+      "天真",
+      "柔光",
+      "活泼",
+      "children",
+      "soft"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "children portrait, soft window light, candid mid-action, bright but gentle color",
+    "contentHints": "小男孩蹲在地上看蚂蚁，光从侧面照在脸上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-09"
+  },
+  {
+    "id": "pt-10",
+    "title": "银发人像",
+    "category": "人像",
+    "tags": [
+      "人像",
+      "老人",
+      "银发",
+      "皱纹",
+      "温和",
+      "elderly",
+      "wrinkles"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "elderly portrait, silver hair with texture, real wrinkles and spots unretouched, soft warm light, calm gaze",
+    "contentHints": "老奶奶坐在窗边织毛衣，银发在逆光里发亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "portrait-10"
+  },
+  {
+    "id": "ar-01",
+    "title": "现代主义建筑",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "现代",
+      "混凝土",
+      "几何",
+      "极简",
+      "modernism",
+      "concrete"
+    ],
+    "themes": [
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "modernist architecture, concrete steel and glass, clean geometry, structural proportion, hard shadow planes",
+    "contentHints": "清水混凝土的立面，一道斜光把墙面切成两半",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-01"
+  },
+  {
+    "id": "ar-02",
+    "title": "古典建筑",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "古典",
+      "柱式",
+      "对称",
+      "石材",
+      "classical",
+      "columns"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "classical architecture, columns arches and pediments, symmetric facade, weathered stone, low sun raking",
+    "contentHints": "一排科林斯柱在夕阳下投出长影",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-02"
+  },
+  {
+    "id": "ar-03",
+    "title": "混凝土粗野",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "粗野",
+      "混凝土",
+      "厚重",
+      "brutalism",
+      "raw-concrete",
+      "thick-paint"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "brutalist architecture, massive raw concrete, formwork grain and pores, heavy cantilever, harsh shadow",
+    "contentHints": "巨大的混凝土悬挑结构压在头顶，阴影很深",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-03"
+  },
+  {
+    "id": "ar-04",
+    "title": "传统民居",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "民居",
+      "木构",
+      "瓦",
+      "地方",
+      "vernacular",
+      "wood"
+    ],
+    "themes": [
+      "城市",
+      "静物",
+      "日常",
+      "传统"
+    ],
+    "styleModifiers": "vernacular dwelling, timber frame, grey tile and white or rammed-earth wall, lattice windows, lived-in courtyard",
+    "contentHints": "白墙青瓦的小院，木门上贴着褪色的门神",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-04"
+  },
+  {
+    "id": "ar-05",
+    "title": "室内空间",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "室内",
+      "家具",
+      "光",
+      "材质",
+      "interior",
+      "space"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "interior space, daylight-led, wood stone linen and metal, simple furniture, soft gradient light, depth",
+    "contentHints": "午后阳光从落地窗照进客厅，木地板上有窗格影子",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-05"
+  },
+  {
+    "id": "ar-06",
+    "title": "城市天际线",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "天际线",
+      "高层",
+      "远景",
+      "skyline",
+      "city",
+      "构图"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "city skyline, distant view, staggered high-rises with one landmark, gradient sky, water reflection, haze",
+    "contentHints": "黄昏的城市天际线，玻璃幕墙反射着橙色天空",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-06"
+  },
+  {
+    "id": "ar-07",
+    "title": "参数化建筑",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "参数化",
+      "曲面",
+      "网格",
+      "未来",
+      "parametric",
+      "curved"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "parametric architecture, repeating curved cells, flowing shell, visible seams and structure, upward view",
+    "contentHints": "仰视一座曲面网壳建筑，分格线像鳞片一样排开",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-07"
+  },
+  {
+    "id": "ar-08",
+    "title": "废墟建筑",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "废墟",
+      "破败",
+      "自然入侵",
+      "荒废",
+      "ruins",
+      "abandoned"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "ruined architecture, peeling walls, empty windows, plants through cracks, light shafts through gaps, mossy grey",
+    "contentHints": "废弃工厂的窗洞透进一束光，地上长满了草",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-08"
+  },
+  {
+    "id": "ar-09",
+    "title": "建筑模型",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "模型",
+      "手工",
+      "纸板",
+      "微缩",
+      "maquette",
+      "model"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "architectural model, cardboard and wood, visible cuts and glue, tools on desk, hard top light, workspace",
+    "contentHints": "纸板做的建筑模型放在桌上，旁边是刻刀与胶水",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-09"
+  },
+  {
+    "id": "ar-10",
+    "title": "夜景建筑",
+    "category": "建筑",
+    "tags": [
+      "建筑",
+      "夜景",
+      "灯光",
+      "玻璃",
+      "倒影",
+      "优雅",
+      "elegant"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "night architecture, interior glow through glass, subtle facade wash, wet ground reflections, deep blue sky",
+    "contentHints": "玻璃大楼的每一层都亮着灯，倒映在前面的水池里",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "architecture-10"
+  },
+  {
+    "id": "fd-01",
+    "title": "美食特写",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "特写",
+      "微距",
+      "质感",
+      "热气",
+      "food-closeup",
+      "macro"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "macro lens, focus on the appetizing detail, steam and sheen, side-back light, soft background",
+    "contentHints": "刚出炉的面包被掰开，热气从切面冒出来",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-01"
+  },
+  {
+    "id": "fd-02",
+    "title": "俯拍平铺",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "俯拍",
+      "平铺",
+      "摆盘",
+      "桌面",
+      "flat-lay",
+      "overhead"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "overhead flat lay, vertical top-down, rhythmic grid of plates and props, negative space, even soft light",
+    "contentHints": "木桌上俯拍的一餐：盘子、面包、咖啡与餐巾",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-02"
+  },
+  {
+    "id": "fd-03",
+    "title": "餐厅氛围",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "餐厅",
+      "氛围",
+      "暖光",
+      "就餐",
+      "dining",
+      "ambience"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "restaurant ambience, warm pendant and candle light, reflective tabletop, blurred diners, dining mood",
+    "contentHints": "夜晚的小酒馆，暖黄吊灯下桌上摆着酒与面包",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-03"
+  },
+  {
+    "id": "fd-04",
+    "title": "食材静物",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "食材",
+      "新鲜",
+      "原味",
+      "静物",
+      "ingredients",
+      "still-life"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "ingredient still life, fresh produce and herbs, water droplets, wood or linen ground, side light, natural palette",
+    "contentHints": "木板上排着番茄、大蒜、罗勒与橄榄油",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-04"
+  },
+  {
+    "id": "fd-05",
+    "title": "烘焙甜点",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "甜点",
+      "烘焙",
+      "奶油",
+      "粉色",
+      "dessert",
+      "bakery"
+    ],
+    "themes": [
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "bakery dessert, visible cream and jam layers, pink white caramel palette, powdered sugar, soft bright light",
+    "contentHints": "一块草莓蛋糕切面朝前，奶油与果酱分层明显",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-05"
+  },
+  {
+    "id": "fd-06",
+    "title": "中式家常菜",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "家常菜",
+      "热气",
+      "餐桌",
+      "中式",
+      "home-cooking",
+      "chinese-food"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "chinese home cooking, steaming dishes on wooden table, white porcelain and chopsticks, warm household light",
+    "contentHints": "一桌刚做好的家常菜，米饭还冒着白气",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-06"
+  },
+  {
+    "id": "fd-07",
+    "title": "火锅烧烤",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "火锅",
+      "烧烤",
+      "烟火",
+      "热闹",
+      "bbq",
+      "hotpot"
+    ],
+    "themes": [
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "live charcoal or bubbling oil, fat sizzle and smoke, glossy table, hands at frame edge",
+    "contentHints": "炭火上的肉串滋滋冒油，火星跳起来",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-07"
+  },
+  {
+    "id": "fd-08",
+    "title": "咖啡拉花",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "咖啡",
+      "拉花",
+      "奶泡",
+      "俯拍",
+      "coffee",
+      "latte-art"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "latte art, top-down cup, clear milk pattern, ceramic sheen, wood or stone table, soft light, faint steam",
+    "contentHints": "白色杯子里一片叶子形状的拉花，边缘泛着奶泡光",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-08"
+  },
+  {
+    "id": "fd-09",
+    "title": "面食汤面",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "面",
+      "汤",
+      "热气",
+      "碗",
+      "noodles",
+      "soup"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "日常"
+    ],
+    "styleModifiers": "noodle soup, dark broth white noodles green onion red chili oil, rising steam, chopsticks lifting noodles",
+    "contentHints": "筷子从碗里挑起面条，热气糊住了镜头",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-09"
+  },
+  {
+    "id": "fd-10",
+    "title": "摆盘高级料理",
+    "category": "美食",
+    "tags": [
+      "美食",
+      "摆盘",
+      "精致",
+      "留白",
+      "高级",
+      "plating",
+      "fine-dining"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "fine dining plating, sparse composition off-center, sauce dots and sweeps, edible flowers, precise light",
+    "contentHints": "深色盘里一块煎鱼，旁边一道酱汁与几片花瓣",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "food-10"
+  },
+  {
+    "id": "nt-01",
+    "title": "极光星空",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "极光",
+      "星空",
+      "雪",
+      "寂静",
+      "aurora",
+      "night-sky"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "aurora over snowfield, green violet curtains of light, star field, reflective snow, silhouette foreground",
+    "contentHints": "雪原上空翻卷着绿色极光，远处一棵孤树",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-01"
+  },
+  {
+    "id": "nt-02",
+    "title": "雪山冰川",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "雪山",
+      "冰川",
+      "蓝冰",
+      "宏大",
+      "glacier",
+      "明亮"
+    ],
+    "themes": [
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "snow mountains and glacier, sharp ridges, translucent blue ice, cold clear sky, golden light on summit",
+    "contentHints": "冰川湖上一座雪峰，峰顶被夕阳染成金色",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-02"
+  },
+  {
+    "id": "nt-03",
+    "title": "森林晨雾",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "森林",
+      "雾",
+      "光束",
+      "绿",
+      "forest",
+      "fog"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "forest morning fog, vertical trunks, horizontal mist, sun beams, moss and leaves, layered depth",
+    "contentHints": "晨雾中的松林，几道阳光斜穿过树干",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-03"
+  },
+  {
+    "id": "nt-04",
+    "title": "海洋浪花",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "海浪",
+      "泡沫",
+      "蓝绿",
+      "力量",
+      "ocean",
+      "waves"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "ocean wave, translucent teal water, white foam, backlit spray, low angle, dynamic power",
+    "contentHints": "巨浪卷起的一瞬，浪壁透出青绿色",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-04"
+  },
+  {
+    "id": "nt-05",
+    "title": "沙漠沙丘",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "沙漠",
+      "沙丘",
+      "曲线",
+      "炎热",
+      "desert",
+      "dunes"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "desert dunes, sweeping curves, hard light division, golden lit faces and cool shadowed faces, wind ripples",
+    "contentHints": "沙丘的脊线把画面分成金色与深棕两半",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-05"
+  },
+  {
+    "id": "nt-06",
+    "title": "雨季湿地",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "湿地",
+      "雨",
+      "芦苇",
+      "倒影",
+      "wetland",
+      "rain"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "wetland in rain, water and land interleaved, reeds bent by wind, dense ripples, broken reflections, grey sky",
+    "contentHints": "雨中芦苇荡，水面全是细密的涟漪",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-06"
+  },
+  {
+    "id": "nt-07",
+    "title": "火山地貌",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "火山",
+      "岩",
+      "熔岩",
+      "荒凉",
+      "volcano",
+      "lava"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "幻想",
+      "游戏"
+    ],
+    "styleModifiers": "volcanic terrain, black basalt, cracked ground, sulfur deposits, heat haze, red glow in fissures",
+    "contentHints": "黑色火山岩上裂出暗红色的岩浆纹路",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-07"
+  },
+  {
+    "id": "nt-08",
+    "title": "花海草原",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "花海",
+      "草原",
+      "春天",
+      "色彩",
+      "flower-field",
+      "meadow"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "single dominant color, wind waves, distant hills, low horizon, vast color area",
+    "contentHints": "紫色花田一直铺到远山脚下，风把花吹成波浪",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-08"
+  },
+  {
+    "id": "nt-09",
+    "title": "瀑布溪流",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "瀑布",
+      "长曝",
+      "丝滑",
+      "溪流",
+      "waterfall",
+      "光晕"
+    ],
+    "themes": [
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "waterfall long exposure, silky water, wet mossy rocks, mist glowing, rocky foreground frame",
+    "contentHints": "长曝的瀑布像一条白绸，落在黑色岩石上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-09"
+  },
+  {
+    "id": "nt-10",
+    "title": "微观自然",
+    "category": "自然",
+    "tags": [
+      "自然",
+      "微距",
+      "昆虫",
+      "露珠",
+      "细节",
+      "macro",
+      "nature"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "日常"
+    ],
+    "styleModifiers": "nature macro, insect detail, razor-thin dof, backlit edges, color-blur background",
+    "contentHints": "草叶上的一颗露珠，里面倒映着整片天空",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "nature-10"
+  },
+  {
+    "id": "td-01",
+    "title": "三维卡通",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "卡通",
+      "3D",
+      "圆润",
+      "可爱",
+      "stylized-3d",
+      "cartoon"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "stylized 3d cartoon, rounded exaggerated forms, matte plastic or clay material, soft light, subsurface warmth",
+    "contentHints": "一个圆滚滚的橙色小机器人站在奶油色背景前",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-01"
+  },
+  {
+    "id": "td-02",
+    "title": "三维写实",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "写实",
+      "材质",
+      "物理",
+      "photoreal",
+      "3d-realistic",
+      "层次感"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "photoreal 3d render, accurate roughness and normals, global illumination, real reflections, photographic dof",
+    "contentHints": "一只不锈钢水壶放在灶台上，表面倒映着厨房",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-02"
+  },
+  {
+    "id": "td-03",
+    "title": "黏土质感",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "黏土",
+      "手工",
+      "软",
+      "指痕",
+      "clay-render",
+      "柔和"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "clay render, fingerprint dents, low saturation pastel, soft edges, no hard specular, stop-motion feel",
+    "contentHints": "黏土做的小房子，墙面上还留着指印",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-03"
+  },
+  {
+    "id": "td-04",
+    "title": "玻璃材质",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "玻璃",
+      "透明",
+      "折射",
+      "清透",
+      "glass",
+      "refraction"
+    ],
+    "themes": [
+      "静物",
+      "抽象",
+      "日常"
+    ],
+    "styleModifiers": "thick glass material, refraction and dispersion, colored edge fringes, caustics, distorted background",
+    "contentHints": "一只厚壁玻璃杯，背景的橙色被折射成亮斑",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-04"
+  },
+  {
+    "id": "td-05",
+    "title": "金属材质",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "金属",
+      "拉丝",
+      "反光",
+      "工业",
+      "metal",
+      "brushed"
+    ],
+    "themes": [
+      "静物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "brushed metal, fine surface grain, softened reflections of softboxes, crisp bevel highlights, cool grey",
+    "contentHints": "拉丝铝的面板反射出一条长长的柔光箱",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-05"
+  },
+  {
+    "id": "td-06",
+    "title": "毛绒材质",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "毛绒",
+      "柔软",
+      "纤维",
+      "可爱",
+      "fur",
+      "fuzzy"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "fuzzy fur material, fine hair strands, rim-lit fuzz, direction following form, contrast with glossy eyes",
+    "contentHints": "一只毛绒小熊，绒毛在逆光下根根透亮",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-06"
+  },
+  {
+    "id": "td-07",
+    "title": "低多边形",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "低多边形",
+      "切面",
+      "简约",
+      "low-poly",
+      "faceted",
+      "渐变"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "low poly, visible triangular facets, flat shading, geometric simplicity",
+    "contentHints": "低多边形的山脉，每个三角面都清晰可见",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-07"
+  },
+  {
+    "id": "td-08",
+    "title": "等距场景",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "等距",
+      "微缩",
+      "场景",
+      "isometric",
+      "miniature",
+      "柔和"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "isometric 3d scene, miniature diorama, diamond base, grid placement, consistent shadow direction",
+    "contentHints": "等距视角的小岛，上面有小屋、树和一条河",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-08"
+  },
+  {
+    "id": "td-09",
+    "title": "抽象三维",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "抽象",
+      "几何",
+      "液态",
+      "超现实",
+      "abstract-3d",
+      "shapes"
+    ],
+    "themes": [
+      "抽象",
+      "幻想",
+      "日常",
+      "未来"
+    ],
+    "styleModifiers": "abstract 3d, intersecting geometry and liquid metal, deforming meshes, mirror or translucent materials, gradient void",
+    "contentHints": "一团结构不断扭曲的镜面液体，悬浮在粉色空间里",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-09"
+  },
+  {
+    "id": "td-10",
+    "title": "产品爆炸图",
+    "category": "3D渲染",
+    "tags": [
+      "3D渲染",
+      "爆炸图",
+      "结构",
+      "拆解",
+      "说明",
+      "product",
+      "层次感"
+    ],
+    "themes": [
+      "静物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "exploded view, parts pulled apart along an axis, floating components, uniform light, callout lines",
+    "contentHints": "耳机被拆成耳罩、单元、头梁和线缆，沿中轴排开",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "threed-10"
+  },
+  {
+    "id": "ea-01",
+    "title": "宋式雅致",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "宋代",
+      "雅致",
+      "素净",
+      "器物",
+      "song-dynasty",
+      "refined"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "song dynasty refined aesthetic, restrained forms, celadon and moon white, generous blank space, glaze and silk",
+    "contentHints": "一只天青釉的茶盏放在素绢上，旁边一枝梅",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-01"
+  },
+  {
+    "id": "ea-02",
+    "title": "水墨留白",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "水墨",
+      "留白",
+      "墨色",
+      "意境",
+      "ink-wash",
+      "negative"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "ink wash painting, graded ink tones, wet bleeding edges, vast untouched white, implied mist and water",
+    "contentHints": "几笔墨写出远山，其余全白，像雾里看山",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-02"
+  },
+  {
+    "id": "ea-03",
+    "title": "工笔重彩",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "工笔",
+      "重彩",
+      "细腻",
+      "勾勒",
+      "gongbi",
+      "层次感"
+    ],
+    "themes": [
+      "动物",
+      "人物",
+      "自然",
+      "风景"
+    ],
+    "styleModifiers": "gongbi painting, fine even outlines, layered mineral pigments, exquisite detail, silk ground",
+    "contentHints": "工笔画的孔雀尾羽，每一根都勾了线并罩了石绿",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-03"
+  },
+  {
+    "id": "ea-04",
+    "title": "石青重彩山水",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "青绿",
+      "山水",
+      "矿物色",
+      "层峦",
+      "层次感",
+      "layered"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "blue-green landscape, mineral azurite and malachite, layered peaks, gold outlines, white cloud bands",
+    "contentHints": "层叠的青绿山峦之间，一条白色的云带横过",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-04"
+  },
+  {
+    "id": "ea-05",
+    "title": "禅意空间",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "禅意",
+      "极简",
+      "木",
+      "枯山水",
+      "zen",
+      "quiet"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "zen space, wood stone paper bamboo, minimal objects, soft light through paper screens, profound quiet",
+    "contentHints": "纸窗透进的白光落在榻榻米上，墙角只有一块石头",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-05"
+  },
+  {
+    "id": "ea-06",
+    "title": "敦煌重彩",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "敦煌",
+      "壁画",
+      "土红",
+      "飞天",
+      "dunhuang",
+      "mural"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "dunhuang mural, earth red malachite ochre and gold, bold elastic lines, peeling and smoke-stained wall, flying apsaras",
+    "contentHints": "斑驳的墙面上，飞天的飘带绕成一个圆",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-06"
+  },
+  {
+    "id": "ea-07",
+    "title": "汉服唐风",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "汉服",
+      "唐风",
+      "织锦",
+      "妆容",
+      "hanfu",
+      "tang"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "日常"
+    ],
+    "styleModifiers": "tang dynasty hanfu, full figure, high bun and forehead ornament, chest-high skirt and shawl, rich red yellow blue",
+    "contentHints": "身着绯红齐胸襦裙的女子立在宫墙前，披帛垂地",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-07"
+  },
+  {
+    "id": "ea-08",
+    "title": "园林窗景",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "园林",
+      "漏窗",
+      "借景",
+      "竹影",
+      "garden",
+      "window"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "garden framed view, lattice window or moon gate, bamboo and rock beyond, white wall as paper, layered depth",
+    "contentHints": "月洞门里框着一丛竹子和一块太湖石",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-08"
+  },
+  {
+    "id": "ea-09",
+    "title": "书法篆刻",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "书法",
+      "篆刻",
+      "印章",
+      "墨",
+      "笔锋",
+      "calligraphy"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "calligraphy, dry and wet ink, visible brush pressure, fibrous paper with bleed, vermilion seal with chipped edges",
+    "contentHints": "一行行书在宣纸上，末尾盖着一枚朱红印章",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-09"
+  },
+  {
+    "id": "ea-10",
+    "title": "东方奇幻",
+    "category": "东方美学",
+    "tags": [
+      "东方美学",
+      "东方奇幻",
+      "仙侠",
+      "云雾",
+      "光",
+      "xianxia",
+      "神秘"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "oriental fantasy, floating peaks above cloud sea, waterfall into clouds, flowing robes, soft gold and cyan glow",
+    "contentHints": "云海之上浮着一座仙山，一道瀑布垂进云里",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "eastern-10"
+  },
+  {
+    "id": "dk-01",
+    "title": "哥特建筑",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "哥特",
+      "尖拱",
+      "飞扶壁",
+      "阴森",
+      "gothic",
+      "cathedral"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "gothic architecture, pointed arches and flying buttresses, weathered stone, dim interior, stained glass light",
+    "contentHints": "哥特教堂内部，彩色玻璃把光切成红蓝碎片",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-01"
+  },
+  {
+    "id": "dk-02",
+    "title": "黑魔法",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "黑魔法",
+      "仪式",
+      "烛光",
+      "符文",
+      "dark-magic",
+      "ritual"
+    ],
+    "themes": [
+      "动物",
+      "抽象",
+      "幻想",
+      "未来"
+    ],
+    "styleModifiers": "dark magic ritual, candlelight and glowing runes, intricate circle on floor, smoke and ash, black red violet",
+    "contentHints": "烛光下的地面上画着血红色的法阵，烟雾贴着地面爬",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-02"
+  },
+  {
+    "id": "dk-03",
+    "title": "废墟恐怖",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "废墟",
+      "恐怖",
+      "诡异",
+      "阴影",
+      "ruins",
+      "horror"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "ruined horror, decayed walls, damp floor, unstable single light, ambiguous shapes in shadow, cold green rust red",
+    "contentHints": "手电光扫过走廊尽头，墙上有一道抓痕",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-03"
+  },
+  {
+    "id": "dk-04",
+    "title": "吸血鬼",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "吸血鬼",
+      "苍白",
+      "红酒",
+      "古堡",
+      "vampire",
+      "pale"
+    ],
+    "themes": [
+      "人物",
+      "抽象",
+      "幻想",
+      "传统"
+    ],
+    "styleModifiers": "vampire, pale skin, dark lips, victorian lace and velvet, castle and candelabra, cold light with blood red accent",
+    "contentHints": "苍白的贵族靠在暗红天鹅绒椅背上，手里一杯红酒",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-04"
+  },
+  {
+    "id": "dk-05",
+    "title": "骷髅美学",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "骷髅",
+      "骨头",
+      "花纹",
+      "对称",
+      "skull",
+      "memento"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "skull aesthetic, bone white with cracks, symmetric ornament, dried roses and vines, black velvet ground",
+    "contentHints": "一枚骨白的骷髅头上缠着干枯的玫瑰藤",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-05"
+  },
+  {
+    "id": "dk-06",
+    "title": "暗黑森林",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "森林",
+      "雾",
+      "枯树",
+      "幽暗",
+      "dark-forest",
+      "fog"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "dark forest, dense bare trunks like fingers, thick fog, single cold light shaft",
+    "contentHints": "雾里的枯树林，只有最近的几棵树能看清",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-06"
+  },
+  {
+    "id": "dk-07",
+    "title": "宗教象征",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "十字",
+      "圣像",
+      "烛",
+      "仪式",
+      "religious",
+      "symbol"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "religious symbolism, crosses icons and rosary, flaking gilt and candle wax, raking light from above, solemn",
+    "contentHints": "剥落的镀金十字架前点着一排蜡烛",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-07"
+  },
+  {
+    "id": "dk-08",
+    "title": "维多利亚哀悼",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "维多利亚",
+      "黑纱",
+      "哀悼",
+      "蕾丝",
+      "victorian",
+      "mourning"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "victorian mourning, black high-collar gown and veil, jet and silver jewelry, heavy velvet and lace, faded wallpaper",
+    "contentHints": "穿黑纱长裙的女子站在褪色墙纸前，手里握着一束干花",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-08"
+  },
+  {
+    "id": "dk-09",
+    "title": "炼金术",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "炼金",
+      "烧瓶",
+      "符号",
+      "烟雾",
+      "alchemy",
+      "flask"
+    ],
+    "themes": [
+      "静物",
+      "抽象",
+      "幻想",
+      "日常"
+    ],
+    "styleModifiers": "alchemy, glass flasks and copper apparatus, glowing liquid, rising vapor, old books and powders, self-lit",
+    "contentHints": "烧瓶里的绿色液体在冒泡发光，旁边摊着写满符号的纸",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-09"
+  },
+  {
+    "id": "dk-10",
+    "title": "暗黑童话",
+    "category": "暗黑哥特",
+    "tags": [
+      "暗黑哥特",
+      "童话",
+      "扭曲",
+      "森林",
+      "孩子",
+      "illustration",
+      "神秘"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "dark fairytale, familiar motifs subverted, hollow expressions, aged storybook illustration, one saturated red",
+    "contentHints": "穿红斗篷的小女孩站在巨大的黑色树影前",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "gothic-10"
+  },
+  {
+    "id": "jp-01",
+    "title": "日系日常",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "日常",
+      "自然光",
+      "温和",
+      "生活感",
+      "soft",
+      "柔和"
+    ],
+    "themes": [
+      "动物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "japanese daily life, ordinary rooms and tables, available light, low contrast, slight overexposure, soft focus",
+    "contentHints": "午后窗帘被风吹起，桌上的玻璃杯里有一杯水",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-01"
+  },
+  {
+    "id": "jp-02",
+    "title": "樱花季",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "樱花",
+      "粉色",
+      "春天",
+      "柔",
+      "sakura",
+      "spring"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "cherry blossom season, pale pink clouds of bloom, falling petals, bright sky, slight blue cast, partial figures",
+    "contentHints": "樱花树下落满花瓣，风把几片吹向镜头",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-02"
+  },
+  {
+    "id": "jp-03",
+    "title": "夏日祭",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "夏日祭",
+      "浴衣",
+      "灯笼",
+      "夜市",
+      "yukata",
+      "暖色"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "summer festival, paper lanterns stringing warm light, yukata figures, fireworks, night-grain realism",
+    "contentHints": "穿浴衣的女孩在灯笼下回头，身后是人群",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-03"
+  },
+  {
+    "id": "jp-04",
+    "title": "校园青春",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "校园",
+      "青春",
+      "制服",
+      "光",
+      "teen",
+      "school"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "japanese school youth, classrooms and rooftops, uniforms, slanting window light with dust, bright airy tone",
+    "contentHints": "夕阳下的教室，课桌上还放着没收起来的笔记本",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-04"
+  },
+  {
+    "id": "jp-05",
+    "title": "喫茶店",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "喫茶店",
+      "复古",
+      "深色木",
+      "咖啡",
+      "kissaten",
+      "retro-cafe"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "日常"
+    ],
+    "styleModifiers": "japanese kissaten, dark wood interior, red velvet seats, brass fixtures, siphon coffee, warm brown and deep red",
+    "contentHints": "喫茶店里一位老人看着报纸，虹吸壶在冒泡",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-05"
+  },
+  {
+    "id": "jp-06",
+    "title": "みずいろ水色",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "水色",
+      "蓝",
+      "通透",
+      "空气感",
+      "light-blue",
+      "airy"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "幻想"
+    ],
+    "styleModifiers": "pale blue airy tone, sky water glass and white walls, bright light without hard shadows, light quiet mood",
+    "contentHints": "白色的走廊尽头是一扇窗，外面全是浅蓝的天空",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-06"
+  },
+  {
+    "id": "jp-07",
+    "title": "面包店",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "面包",
+      "木",
+      "暖光",
+      "香气",
+      "bakery",
+      "warm"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "japanese bakery, wooden shelves, wicker baskets and linen, warm overhead light, cream and light wood",
+    "contentHints": "木架上摆满刚出炉的面包，灯光暖暖的",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-07"
+  },
+  {
+    "id": "jp-08",
+    "title": "海边电车",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "海边",
+      "电车",
+      "铁路",
+      "夏日",
+      "seaside",
+      "train"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "seaside train, rails along the coast, bright blue sea and clouds, wooden interior, summer travel memory",
+    "contentHints": "电车沿着海岸线行驶，车窗里映出一片海",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-08"
+  },
+  {
+    "id": "jp-09",
+    "title": "四季庭院",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "庭院",
+      "四季",
+      "苔藓",
+      "枫",
+      "garden",
+      "seasons"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "幻想"
+    ],
+    "styleModifiers": "japanese garden, moss stone lanterns and maples, small carefully composed space, seasonal palette, quiet restraint",
+    "contentHints": "秋日的庭院里，红枫落在青苔上的石阶上",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-09"
+  },
+  {
+    "id": "jp-10",
+    "title": "胶片日常",
+    "category": "日系清新",
+    "tags": [
+      "日系清新",
+      "胶片",
+      "日常",
+      "颗粒",
+      "柔和",
+      "film-daily",
+      "nostalgic"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "城市"
+    ],
+    "styleModifiers": "film daily snapshots, grain and light leaks, cyan or yellow cast, imperfect framing, soft nostalgic realism",
+    "contentHints": "晾在阳台上的白衬衫被风吹起，背景是蓝天",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "japanfresh-10"
+  },
+  {
+    "id": "ps-01",
+    "title": "大字报式",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "大字",
+      "粗体",
+      "冲击",
+      "海报",
+      "big-type",
+      "impact"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "big type poster, one giant word dominating, tight tracking, small secondary copy at edges, three-color limit",
+    "contentHints": "一个巨大的“燃”字压在画面上，右下角一行小字",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-01"
+  },
+  {
+    "id": "ps-02",
+    "title": "网格系统",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "网格",
+      "对齐",
+      "瑞士",
+      "秩序",
+      "grid-system",
+      "swiss"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "swiss grid system, strict columns, everything aligned to grid, clear type hierarchy, generous white space",
+    "contentHints": "六栏网格上排着标题、图片块与一段段说明文字",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-02"
+  },
+  {
+    "id": "ps-03",
+    "title": "拼贴海报",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "拼贴",
+      "剪贴",
+      "撕裂",
+      "混搭",
+      "collage",
+      "cut-paper"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "城市",
+      "抽象"
+    ],
+    "styleModifiers": "collage poster, torn paper and photo fragments, tape and cut edges, mismatched scale, chaotic but anchored",
+    "contentHints": "撕开的旧报纸、照片与色纸叠在一起，用胶带粘住",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-03"
+  },
+  {
+    "id": "ps-04",
+    "title": "极简展览",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "展览",
+      "极简",
+      "信息",
+      "留白",
+      "exhibition",
+      "minimal"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "minimal exhibition poster, vast white space, title date venue and one small image, thin type, margin-aligned",
+    "contentHints": "白底上只有一行展览标题、一行日期和一张很小的图",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-04"
+  },
+  {
+    "id": "ps-05",
+    "title": "电影海报",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "电影",
+      "主视觉",
+      "标题",
+      "人物",
+      "movie-poster",
+      "keyvisual"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "抽象"
+    ],
+    "styleModifiers": "movie poster, strong single key visual, title at lower third, dense credit block at bottom, cinematic contrast",
+    "contentHints": "人物剪影占满画面，片名用金色衬线字压在下方",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-05"
+  },
+  {
+    "id": "ps-06",
+    "title": "音乐节海报",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "音乐节",
+      "线框",
+      "色块",
+      "阵容",
+      "lineup",
+      "高饱和"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "传统"
+    ],
+    "styleModifiers": "music festival poster, dense lineup typography sized by billing, saturated color blocks, retro print texture",
+    "contentHints": "荧光橙背景上密密麻麻的乐队名单，头部几组特别大",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-06"
+  },
+  {
+    "id": "ps-07",
+    "title": "杂志内页",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "内页",
+      "图文",
+      "分栏",
+      "专栏",
+      "columns",
+      "留白"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "幻想"
+    ],
+    "styleModifiers": "magazine spread, cross-page image, two or three text columns, drop cap, clear caption hierarchy, paper texture",
+    "contentHints": "跨页的大图上方压着一行标题，下方是分栏的正文",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-07"
+  },
+  {
+    "id": "ps-08",
+    "title": "信息图海报",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "信息图",
+      "图表",
+      "数据",
+      "图标",
+      "infographic",
+      "data"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "静物",
+      "抽象"
+    ],
+    "styleModifiers": "infographic poster, data turned into charts and icons, clear color zoning, guide lines and annotations, readable",
+    "contentHints": "一张海报上用环形图、时间轴与图标讲清一件事",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-08"
+  },
+  {
+    "id": "ps-09",
+    "title": "复古演出单",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "演出单",
+      "丝网",
+      "双色",
+      "复古",
+      "gig-poster",
+      "screenprint"
+    ],
+    "themes": [
+      "自然",
+      "风景",
+      "抽象",
+      "传统"
+    ],
+    "styleModifiers": "vintage gig poster, two-color screenprint, slight misregistration, hand-lettered bold type, aged folded paper",
+    "contentHints": "黑与橙双色印的演出单，字体歪斜、边缘有错位",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-09"
+  },
+  {
+    "id": "ps-10",
+    "title": "社交方图",
+    "category": "海报版式",
+    "tags": [
+      "海报版式",
+      "方图",
+      "社交",
+      "信息",
+      "克制",
+      "feed",
+      "高对比"
+    ],
+    "themes": [
+      "人物",
+      "自然",
+      "风景",
+      "静物"
+    ],
+    "styleModifiers": "social square post, centered subject, brand and caption at bottom, readable at small size",
+    "contentHints": "正方形画面中央一句话，四角留白，底部一个小 logo",
+    "negative": "photo, realistic, 3d render",
+    "source": "本次新增",
+    "styleKey": "poster-10"
   }
 ]
