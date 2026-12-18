@@ -2,6 +2,7 @@ import { detectCasualIntent } from '~/utils/styles'
 import type { StyleSuggestion } from '~/utils/styleSuggestions'
 import { useTTS } from '~/composables/useTTS'
 import { online } from '~/composables/useOnline'
+import { classifyGenerateError, durationBucket, trackEvent } from '~/utils/analytics'
 
 /** /api/agent 的响应，契约见 docs/api.md 第 1 节 */
 export interface AgentReply {
@@ -272,7 +273,10 @@ export function useAgent() {
       }
 
       case 'generate_image': {
-        if (!online.value) return '生成失败：当前离线，联网后才能生成作品'
+        if (!online.value) {
+          void trackEvent('generate_fail', { reason: 'offline' })
+          return '生成失败：当前离线，联网后才能生成作品'
+        }
         // 换风格重绘会传 lastSketchBase64，复用生成当前作品的那张草图；
         // 普通入口没传时才现场导出（导出的图已经裁白边 + 二值化，适合模型识别）。
         const providedSketch = typeof args.sketchBase64 === 'string'
@@ -314,6 +318,7 @@ export function useAgent() {
           : undefined
 
         store.setGenerating(true)
+        const startedAt = Date.now()
 
         try {
           const res = await $fetch<GenerateResponse>('/api/generate', {
@@ -337,10 +342,27 @@ export function useAgent() {
             store.setLastGeneratedStyleId(finalKey)
           }
 
+          const duration = durationBucket(startedAt)
+          if (res.fallback) {
+            void trackEvent('generate_fail', { reason: 'fallback', duration })
+          }
+          else {
+            void trackEvent('generate_ok', { duration })
+          }
+
           const label = matched?.title ? `「${matched.title}」` : ''
           return res.fallback
             ? `生成服务没成功（${res.reason ?? '未知原因'}），先用占位图顶上`
             : `生成完成${label}，用时 ${res.costMs} ms`
+        }
+        catch (err) {
+          if (!(err instanceof DOMException && err.name === 'AbortError')) {
+            void trackEvent('generate_fail', {
+              reason: classifyGenerateError(err),
+              duration: durationBucket(startedAt),
+            })
+          }
+          throw err
         }
         finally {
           store.setGenerating(false)
@@ -373,6 +395,8 @@ export function useAgent() {
         })
 
         if (!res.success || !res.data) return '看图失败：AI 没有返回解读结果'
+
+        void trackEvent('ai_prompt', { degraded: Boolean(res.data.degrade) })
 
         // 推荐直接进 store：之后 👍/空闲气泡不指定风格时，generate_image 会默认用第一条
         store.setCurrentSuggestions(res.data.styleSuggestions ?? [])

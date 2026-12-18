@@ -3,6 +3,7 @@ import { defineStore } from 'pinia'
 const SENSORY_STORAGE_KEY = 'sensory'
 const AUTO_START_CAMERA_KEY = 'autoStartCamera'
 const AUTO_CAMERA_ENTERED_KEY = 'autoCameraEntered'
+const ANONYMOUS_STATS_KEY = 'anonymousStats'
 
 /**
  * 应用级偏好。
@@ -28,6 +29,9 @@ export const useAppStore = defineStore('app', {
      * 欢迎页确认权限后置 true，CameraPreview 挂载时消费并启动摄像头。
      */
     autoCameraRequested: false,
+    /** 匿名使用计数默认开启，只在本机记录，可关闭；关闭后不再写入新事件 */
+    anonymousStats: true,
+    anonymousStatsLoaded: false,
   }),
   actions: {
     /** 只在客户端调用；读到非法值/存储被禁用时安静地保持默认关闭 */
@@ -85,6 +89,35 @@ export const useAppStore = defineStore('app', {
       catch {
         // 存不下就只对当前会话生效
       }
+    },
+
+    initAnonymousStats() {
+      if (this.anonymousStatsLoaded || typeof window === 'undefined') return
+
+      try {
+        this.anonymousStats = window.localStorage.getItem(ANONYMOUS_STATS_KEY) !== 'false'
+      }
+      catch {
+        this.anonymousStats = true
+      }
+
+      this.anonymousStatsLoaded = true
+    },
+
+    setAnonymousStats(value: boolean) {
+      this.anonymousStats = value
+
+      if (typeof window === 'undefined') return
+      try {
+        window.localStorage.setItem(ANONYMOUS_STATS_KEY, String(value))
+      }
+      catch {
+        // 存不下时只对当前页面生效
+      }
+    },
+
+    toggleAnonymousStats() {
+      this.setAnonymousStats(!this.anonymousStats)
     },
 
     requestAutoCamera() {

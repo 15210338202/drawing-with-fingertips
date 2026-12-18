@@ -75,6 +75,10 @@
               </template>
             </span>
           </p>
+
+          <p class="mt-2 max-w-md text-xs leading-5 text-muted">
+            我们只在你的浏览器里记录匿名使用计数（例如“今天有多少人画了第一笔”），不记录你画了什么、不上传，可一键清除。
+          </p>
         </section>
 
         <section class="relative mx-auto w-full max-w-[25.875rem]" aria-label="画室预览">
@@ -152,9 +156,11 @@
 import AppHeader from '~/components/AppHeader.vue'
 import { useAppStore } from '~/stores/app'
 import { useUIStore } from '~/stores/ui'
+import { trackEvent } from '~/utils/analytics'
 
 const app = useAppStore()
 const ui = useUIStore()
+const route = useRoute()
 
 const entering = ref(false)
 const autoRedirecting = ref(false)
@@ -254,6 +260,8 @@ async function enterStudio() {
         app.requestAutoCamera()
       }
       else {
+        const unsupported = typeof navigator === 'undefined' || !navigator.mediaDevices?.getUserMedia
+        void trackEvent('grant_camera', { result: unsupported ? 'unsupported' : 'deny' })
         // 拒绝授权不能死锁：画布本身支持鼠标/触控板
         ui.showToast('摄像头没有开启，已进入鼠标/触控板绘画模式。')
       }
@@ -275,6 +283,8 @@ async function enterStudio() {
 }
 
 onMounted(() => {
+  const source = route.query.from === 'share' || route.query.source === 'share' ? 'share' : 'direct'
+  void trackEvent('enter', { source })
   void autoEnterIfAllowed()
 })
 </script>

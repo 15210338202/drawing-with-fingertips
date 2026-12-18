@@ -159,6 +159,7 @@ import { useAppStore } from '~/stores/app'
 import { useUIStore } from '~/stores/ui'
 import { useTTS } from '~/composables/useTTS'
 import { OneEuroFilter } from '~/utils/oneEuroFilter'
+import { trackEvent } from '~/utils/analytics'
 
 const gesture = useGestureStore()
 const calibration = useCalibrationStore()
@@ -586,6 +587,7 @@ async function startCamera() {
 
   // file:// 或非安全上下文下 navigator.mediaDevices 直接不存在
   if (!navigator.mediaDevices?.getUserMedia) {
+    void trackEvent('grant_camera', { result: 'unsupported' })
     errorMessage.value = '当前环境不支持摄像头采集，请用 http://localhost 或 https:// 打开页面'
     isStarting.value = false
     return
@@ -605,6 +607,7 @@ async function startCamera() {
     })
 
     stream.value = mediaStream
+    void trackEvent('grant_camera', { result: 'allow' })
 
     if (videoEl.value) {
       videoEl.value.srcObject = mediaStream
@@ -620,6 +623,7 @@ async function startCamera() {
     // 摄像头通了才开始识别：先等 Worker 把模型加载完，再起逐帧循环
     await startTracking()
   } catch (err) {
+    void trackEvent('grant_camera', { result: 'deny' })
     releaseStream()
     errorMessage.value = describeCameraError(err)
   } finally {

@@ -157,6 +157,7 @@ import { useUIStore } from '~/stores/ui'
 import { useInputStore } from '~/stores/input'
 import { downloadStoryCardDataUrl } from '~/utils/storyCard'
 import type { ShareCardFormat } from '~/utils/storyCard'
+import { trackEvent } from '~/utils/analytics'
 
 interface CanvasHandle {
   clear: () => void
@@ -275,6 +276,7 @@ async function prepareShare(format: ShareCardFormat) {
 }
 
 function openShare() {
+  void trackEvent('share', { tier: 'image' })
   shareCache.clear()
   shareFormat.value = 'portrait'
   shareData.value = null

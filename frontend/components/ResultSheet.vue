@@ -143,6 +143,7 @@ import { computed, nextTick, onUnmounted, ref, watch } from 'vue'
 import { useAgentStore } from '~/stores/agent'
 import { useAgent } from '~/composables/useAgent'
 import { useUIStore } from '~/stores/ui'
+import { trackEvent } from '~/utils/analytics'
 
 const emit = defineEmits<{
   attach: []
@@ -180,6 +181,11 @@ async function regenerate(styleKey: string) {
   if (!sketch) {
     ui.setResultError('找不到这张作品的草图，请重新生成一次。')
     return
+  }
+
+  const suggestionIndex = suggestions.value.findIndex(item => item.styleKey === styleKey) + 1
+  if (suggestionIndex > 0) {
+    void trackEvent('style_pick', { index: suggestionIndex })
   }
 
   isRegenerating.value = true
