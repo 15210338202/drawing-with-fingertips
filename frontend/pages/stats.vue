@@ -124,7 +124,7 @@ onMounted(() => {
           <p class="text-[11px] font-semibold uppercase tracking-[0.24em] text-sage-strong">LOCAL INSIGHTS</p>
           <h1 class="mt-2 text-2xl font-semibold sm:text-3xl">本机使用统计</h1>
           <p class="mt-2 max-w-2xl text-sm leading-6 text-muted">
-            数据只保存在这台设备的浏览器里，不上传。只记录动作与时间，不记录画面、文件名、提示词或账号。
+            本页只展示这台设备浏览器里的记录；同样的匿名事件也会汇总到运营看板。只记录动作与时间，不记录画面、文件名、提示词或账号。
           </p>
         </div>
         <div class="flex flex-wrap items-center gap-2">

@@ -2,7 +2,8 @@
  * P1 匿名使用计数。
  *
  * 只记录“做了什么动作、何时、属于哪个临时会话”，不记录画面内容、文件名、
- * 提示词、账号或设备指纹。数据只存在当前浏览器的 IndexedDB，不上传。
+ * 提示词、账号或设备指纹。事件先写入本机 IndexedDB，同时以同样的白名单字段
+ * 上报到运营看板（可在设置中关闭匿名统计）。看板不保存作品或个人信息。
  */
 
 import { createLocalId, EVENTS_STORE_NAME, openLocalDatabase, requestResult } from '~/utils/localDb'
@@ -221,6 +222,9 @@ export async function trackEvent(name: AnalyticsEventName, fields: AnalyticsEven
     ...sanitizeFields(fields),
   }
 
+  // 本机统计与线上运营看板并行；上报失败绝不影响本机记录或绘画流程。
+  reportAnalyticsEvent(event)
+
   try {
     const db = await openLocalDatabase()
     try {
@@ -259,6 +263,18 @@ export async function trackEvent(name: AnalyticsEventName, fields: AnalyticsEven
     // 匿名计数是旁路能力，失败不能影响主流程
     console.warn('[analytics] 写入失败（已忽略）：', err)
   }
+}
+
+function reportAnalyticsEvent(event: AnalyticsEvent) {
+  if (typeof window === 'undefined' || navigator.onLine === false) return
+  void fetch('/api/analytics/collect', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify(event),
+    keepalive: true,
+  }).catch(() => {
+    // 看板是旁路能力，失败不提示、不影响主流程
+  })
 }
 
 export async function listAnalyticsEvents(): Promise<AnalyticsEvent[]> {
