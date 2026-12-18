@@ -30,7 +30,7 @@ export const useAppStore = defineStore('app', {
      * 欢迎页确认权限后置 true，CameraPreview 挂载时消费并启动摄像头。
      */
     autoCameraRequested: false,
-    /** 匿名使用计数默认开启，只在本机记录，可关闭；关闭后不再写入新事件 */
+    /** 匿名使用计数默认开启；本机记录并匿名汇总到运营看板，可关闭；关闭后不再写入或上报新事件 */
     anonymousStats: true,
     anonymousStatsLoaded: false,
     /** 课堂/机构模式：首页显示加入课堂入口，存档标记房间号 */

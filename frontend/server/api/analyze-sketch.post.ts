@@ -1,12 +1,12 @@
 import {
   buildInsightPrompt, extractJson, FALLBACK_INSIGHT,
-  normalizeInsight, normalizeTone,
+  normalizeInsight, normalizeTone, resolveInsightPromptVersion,
 } from '~/utils/insight'
-import type { Insight } from '~/utils/insight'
+import type { Insight, InsightPromptVersion } from '~/utils/insight'
 import stylesData from '../data/styles.json'
 import { buildStyleCatalog, selectStyleCandidates } from '~/utils/styles'
 import type { StyleLike } from '~/utils/styles'
-import { fallbackStyleSuggestions, normalizeStyleSuggestions } from '~/utils/styleSuggestions'
+import { fallbackStyleSuggestions, normalizeStyleSuggestions, rerankStyleSuggestions } from '~/utils/styleSuggestions'
 import type { StyleSuggestion } from '~/utils/styleSuggestions'
 import { extractVisualKeywords } from '../utils/vision'
 
@@ -42,6 +42,8 @@ interface AnalyzePayload extends Insight {
   keywords: string
   /** AI 从风格库里挑的 Top 3；模型失败时用本地关键词排序兜底 */
   styleSuggestions: StyleSuggestion[]
+  /** 本次使用的提示词版本，便于同图对比与线上排查 */
+  promptVersion: InsightPromptVersion
   /** 降级情况：none=全链路正常 */
   degrade: 'none' | 'llava' | 'deepseek' | 'both'
   /** 降级原因（给控制台和 UI 提示） */
@@ -80,7 +82,8 @@ export default defineEventHandler(async (event): Promise<{ success: true, data: 
   // 两段式注入：300 条风格不全部塞进 prompt，先按视觉关键词粗筛 40 条候选。
   const candidateStyles = selectStyleCandidates(STYLES, keywords, 40)
   const styleCatalog = buildStyleCatalog(candidateStyles, 6)
-  const writing = await composeInsight(tone, keywords, styleCatalog)
+  const promptVersion = resolveInsightPromptVersion(process.env.INSIGHT_PROMPT_VERSION)
+  const writing = await composeInsight(tone, keywords, styleCatalog, promptVersion)
 
   // 解析失败（模型没给 JSON）时就当这一步降级，用兜底文案
   const parsed = writing.raw ? extractJson(writing.raw) : null
@@ -90,7 +93,9 @@ export default defineEventHandler(async (event): Promise<{ success: true, data: 
 
   // 风格建议独立兜底：文案可能是兜底，但推荐仍然要基于 keywords 给出可用结果。
   const styleSuggestions = parsed
-    ? normalizeStyleSuggestions(parsed.styleSuggestions, candidateStyles, keywords, 3)
+    ? (promptVersion === 'v2'
+        ? rerankStyleSuggestions(parsed.styleSuggestions, candidateStyles, keywords, 3, 6)
+        : normalizeStyleSuggestions(parsed.styleSuggestions, candidateStyles, keywords, 3))
     : fallbackStyleSuggestions(STYLES, keywords, 3)
 
   const degrade: AnalyzePayload['degrade']
@@ -107,6 +112,7 @@ export default defineEventHandler(async (event): Promise<{ success: true, data: 
       ...insight,
       keywords,
       styleSuggestions,
+      promptVersion,
       degrade,
       reason: reasons.length ? reasons.join(' / ') : undefined,
       costMs: Date.now() - startedAt,
@@ -128,6 +134,7 @@ async function composeInsight(
   tone: Parameters<typeof buildInsightPrompt>[0],
   keywords: string,
   styleCatalog: string,
+  promptVersion: InsightPromptVersion,
 ) {
   const apiKey = process.env.DEEPSEEK_API_KEY
 
@@ -145,7 +152,7 @@ async function composeInsight(
       },
       body: {
         model: DEEPSEEK_MODEL,
-        messages: [{ role: 'system', content: buildInsightPrompt(tone, keywords, styleCatalog) }],
+        messages: [{ role: 'system', content: buildInsightPrompt(tone, keywords, styleCatalog, promptVersion) }],
         // 强制 JSON，少一层解析容错
         response_format: { type: 'json_object' },
         // 风格打分需要稳定、可复现的排序；文案仍保留一点温度
