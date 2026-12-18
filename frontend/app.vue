@@ -14,6 +14,7 @@ onMounted(() => {
   appStore.initSensoryMode()
   appStore.initAutoStartCamera()
   appStore.initAnonymousStats()
+  appStore.initClassroomMode()
   inputStore.initMode()
 })
 </script>

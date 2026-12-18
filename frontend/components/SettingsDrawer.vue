@@ -76,6 +76,26 @@
                 />
               </span>
             </button>
+            <button
+              class="flex w-full items-center justify-between gap-4 rounded-2xl border border-line bg-surface-2/60 px-4 py-3 text-left transition-colors hover:bg-surface-2"
+              role="switch"
+              :aria-checked="app.classroomMode"
+              @click="app.toggleClassroomMode()"
+            >
+              <span>
+                <span class="block text-sm font-medium text-ink">课堂模式</span>
+                <span class="mt-0.5 block text-xs leading-5 text-muted">首页显示“加入课堂”入口；作品不进入公开作品墙，只在课堂房间内提交和查看。</span>
+              </span>
+              <span
+                class="relative h-6 w-11 shrink-0 rounded-full transition-colors"
+                :class="app.classroomMode ? 'bg-sage' : 'bg-line'"
+              >
+                <span
+                  class="absolute top-1 h-4 w-4 rounded-full bg-white shadow-sm transition-all"
+                  :class="app.classroomMode ? 'left-6' : 'left-1'"
+                />
+              </span>
+            </button>
           </section>
 
           <section class="space-y-3">

@@ -139,6 +139,7 @@ const brush = useBrushStore()
 const inputAdapter = useCanvasInput()
 const agent = useAgentStore()
 const ui = useUIStore()
+const classroom = useClassroomStore()
 
 const emit = defineEmits<{ history: [state: { canUndo: boolean; canRedo: boolean }] }>()
 
@@ -964,7 +965,10 @@ async function archiveStoryCard(): Promise<boolean> {
     const card = await buildStoryCard()
     if (!card) return false
 
-    await saveStoryCardToArchive(card)
+    await saveStoryCardToArchive({
+      ...card,
+      roomCode: classroom.code || undefined,
+    })
     void trackEvent('save_card', { first: claimFirstSave() })
     ui.showToast('已存入「档案」，想拿原图时去那里点下载')
     ui.flashArchive()

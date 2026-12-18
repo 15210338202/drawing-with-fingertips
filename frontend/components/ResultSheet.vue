@@ -99,7 +99,7 @@
           </div>
 
           <footer class="shrink-0 border-t border-line px-6 pb-[calc(1rem+env(safe-area-inset-bottom))] pt-4 sm:px-8">
-            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
+            <div class="flex flex-col-reverse gap-2 sm:flex-row sm:flex-wrap sm:justify-end">
               <button
                 class="min-h-11 rounded-xl border border-line bg-surface-2 px-5 text-sm font-medium text-ink transition-colors hover:bg-line/50"
                 @click="ui.closeResult()"
@@ -121,6 +121,14 @@
                 贴回画布
               </button>
               <button
+                v-if="classroomCode"
+                class="min-h-11 rounded-xl border border-sage/30 bg-sage-soft px-5 text-sm font-medium text-sage-strong transition-colors hover:bg-sage-soft/80 disabled:opacity-50"
+                :disabled="isRegenerating || ui.resultSaving || classroomSubmitting"
+                @click="emit('submit-classroom')"
+              >
+                {{ classroomSubmitting ? '提交到课堂中…' : '提交到课堂墙' }}
+              </button>
+              <button
                 class="min-h-11 rounded-xl bg-sage px-5 text-sm font-medium text-white shadow-md transition-colors hover:bg-sage-strong disabled:opacity-50"
                 :disabled="isRegenerating || ui.resultSaving"
                 @click="emit('save')"
@@ -129,7 +137,9 @@
               </button>
             </div>
             <p class="mt-3 text-center text-[11px] text-muted sm:text-left">
-              故事卡会存入本机「档案」，可在档案页下载，不会上传到云端。
+              {{ classroomCode
+                ? `课堂模式：作品只会提交到教室房间 ${classroomCode} 的作品墙，不会进入公开作品墙。`
+                : '故事卡会存入本机「档案」，可在档案页下载，不会上传到云端。' }}
             </p>
           </footer>
         </section>
@@ -145,10 +155,19 @@ import { useAgent } from '~/composables/useAgent'
 import { useUIStore } from '~/stores/ui'
 import { trackEvent } from '~/utils/analytics'
 
+withDefaults(defineProps<{
+  classroomCode?: string
+  classroomSubmitting?: boolean
+}>(), {
+  classroomCode: '',
+  classroomSubmitting: false,
+})
+
 const emit = defineEmits<{
   attach: []
   save: []
   share: []
+  'submit-classroom': []
 }>()
 
 const ui = useUIStore()

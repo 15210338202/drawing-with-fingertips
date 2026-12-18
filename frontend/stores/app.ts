@@ -4,6 +4,7 @@ const SENSORY_STORAGE_KEY = 'sensory'
 const AUTO_START_CAMERA_KEY = 'autoStartCamera'
 const AUTO_CAMERA_ENTERED_KEY = 'autoCameraEntered'
 const ANONYMOUS_STATS_KEY = 'anonymousStats'
+const CLASSROOM_MODE_KEY = 'classroomMode'
 
 /**
  * 应用级偏好。
@@ -32,6 +33,9 @@ export const useAppStore = defineStore('app', {
     /** 匿名使用计数默认开启，只在本机记录，可关闭；关闭后不再写入新事件 */
     anonymousStats: true,
     anonymousStatsLoaded: false,
+    /** 课堂/机构模式：首页显示加入课堂入口，存档标记房间号 */
+    classroomMode: false,
+    classroomModeLoaded: false,
   }),
   actions: {
     /** 只在客户端调用；读到非法值/存储被禁用时安静地保持默认关闭 */
@@ -118,6 +122,35 @@ export const useAppStore = defineStore('app', {
 
     toggleAnonymousStats() {
       this.setAnonymousStats(!this.anonymousStats)
+    },
+
+    initClassroomMode() {
+      if (this.classroomModeLoaded || typeof window === 'undefined') return
+
+      try {
+        this.classroomMode = window.localStorage.getItem(CLASSROOM_MODE_KEY) === 'true'
+      }
+      catch {
+        // 隐私模式/禁用存储时保持关闭
+      }
+
+      this.classroomModeLoaded = true
+    },
+
+    setClassroomMode(value: boolean) {
+      this.classroomMode = value
+
+      if (typeof window === 'undefined') return
+      try {
+        window.localStorage.setItem(CLASSROOM_MODE_KEY, String(value))
+      }
+      catch {
+        // 只对当前会话生效
+      }
+    },
+
+    toggleClassroomMode() {
+      this.setClassroomMode(!this.classroomMode)
     },
 
     requestAutoCamera() {

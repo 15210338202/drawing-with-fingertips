@@ -24,6 +24,19 @@
       </template>
     </AppHeader>
 
+    <div
+      v-if="classroom.code"
+      class="mx-auto mt-3 flex max-w-[min(1350px,90vw)] flex-wrap items-center gap-2 rounded-2xl border border-sage/25 bg-sage-soft px-3 py-2 text-xs text-sage-strong"
+    >
+      <span class="font-semibold">课堂模式</span>
+      <span class="rounded-full bg-surface/80 px-2 py-0.5 font-mono tracking-[0.18em]">房间 {{ classroom.code }}</span>
+      <span v-if="classroom.nickname">· {{ classroom.nickname }}</span>
+      <span class="text-sage-strong/75">作品只提交到课堂墙，不进入公开作品墙</span>
+      <button type="button" class="ml-auto min-h-8 rounded-full border border-sage/25 bg-surface px-3 text-xs font-medium text-ink" @click="leaveClassroom">
+        退出课堂
+      </button>
+    </div>
+
     <main class="mx-auto max-w-[min(1350px,90vw)] px-4 pb-28 pt-4 xl:grid xl:grid-cols-[17.5rem_minmax(0,1fr)_21.25rem] xl:items-start xl:gap-4 xl:pb-4">
       <!-- 桌面左栏：工具、输入方式、摄像头；移动端收进底部“工具”抽屉 -->
       <div v-if="isDesktop" class="flex flex-col gap-3 xl:sticky xl:top-20">
@@ -136,9 +149,12 @@
     />
     <SettingsDrawer />
     <ResultSheet
+      :classroom-code="classroom.code"
+      :classroom-submitting="classroomSubmitting"
       @save="saveResult"
       @attach="attachResult"
       @share="openShare"
+      @submit-classroom="submitResultToClassroom"
     />
   </div>
 </template>
@@ -155,8 +171,10 @@ import ResultSheet from '~/components/ResultSheet.vue'
 import ShareSheet from '~/components/ShareSheet.vue'
 import { useUIStore } from '~/stores/ui'
 import { useInputStore } from '~/stores/input'
+import { useClassroomStore } from '~/stores/classroom'
 import { downloadStoryCardDataUrl } from '~/utils/storyCard'
 import type { ShareCardFormat } from '~/utils/storyCard'
+import { compressClassroomImage, errorMessage, makeRandomNickname, normalizeRoomCode } from '~/utils/classroom'
 import { trackEvent } from '~/utils/analytics'
 
 interface CanvasHandle {
@@ -169,9 +187,13 @@ interface CanvasHandle {
   buildShareCard: (format: ShareCardFormat) => Promise<{ dataUrl: string, styleTitle: string, caption: string } | null>
 }
 
+const route = useRoute()
+const router = useRouter()
 const ui = useUIStore()
 const agent = useAgentStore()
 const inputStore = useInputStore()
+const classroom = useClassroomStore()
+const classroomSubmitting = ref(false)
 // 首屏 SSR 与客户端都先按移动布局渲染，挂载后再读取断点，
 // 避免桌面浏览器在 hydration 阶段出现左右栏节点不一致。
 const isDesktop = ref(false)
@@ -179,11 +201,20 @@ let desktopQuery: MediaQueryList | null = null
 function updateDesktop(event?: MediaQueryListEvent) {
   isDesktop.value = event?.matches ?? desktopQuery?.matches ?? false
 }
+function applyRoomQuery() {
+  const raw = Array.isArray(route.query.room) ? route.query.room[0] : route.query.room
+  if (!raw) return
+  const code = normalizeRoomCode(raw)
+  if (code) classroom.enterRoom(code)
+}
+
 onMounted(() => {
   desktopQuery = window.matchMedia('(min-width: 1280px)')
   updateDesktop()
   desktopQuery.addEventListener('change', updateDesktop)
+  applyRoomQuery()
 })
+watch(() => route.query.room, () => applyRoomQuery())
 onBeforeUnmount(() => {
   desktopQuery?.removeEventListener('change', updateDesktop)
 })
@@ -235,6 +266,34 @@ async function saveResult() {
 
 function viewResult() {
   if (agent.generatedImage) ui.openResult(agent.generatedImage)
+}
+
+function leaveClassroom() {
+  classroom.leaveRoom()
+  router.replace({ query: {} })
+  ui.showToast('已退出课堂，可以回到普通画室继续创作')
+}
+
+async function submitResultToClassroom() {
+  if (!classroom.code || !agent.generatedImage || classroomSubmitting.value) return
+  classroomSubmitting.value = true
+  ui.setResultError('')
+  try {
+    const image = await compressClassroomImage(agent.generatedImage)
+    const styleTitle = agent.styleResults.find(item => item.id === agent.lastStyleKey)?.title || '自由创作'
+    const nickname = classroom.nickname || makeRandomNickname()
+    await $fetch(`/api/classroom/room/${classroom.code}/submit`, {
+      method: 'POST',
+      body: { nickname, styleTitle, image },
+    })
+    ui.showToast('已提交到课堂作品墙，老师那边马上就能看到')
+  }
+  catch (err) {
+    ui.setResultError(errorMessage(err, '提交失败，请检查课堂房间是否仍开放'))
+  }
+  finally {
+    classroomSubmitting.value = false
+  }
 }
 
 async function importImage(file: File) {
